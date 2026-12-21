@@ -1,0 +1,4 @@
+set -eu
+bash "$(dirname "$0")/flow73" "$1"
+python3 ctrl72 "$1" 'tap 155 14 0' 'move 98 50' 'pause 1' dump
+python3 "$(dirname "$0")/hud73.py" "$1"

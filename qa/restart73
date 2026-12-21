@@ -1,0 +1,3 @@
+set -eu
+python3 ctrl72 "$1" start dump 'shot restart'
+cp "$1/plan.json" "$1/restart.json"

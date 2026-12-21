@@ -1,0 +1,10 @@
+PASS open jei acb3103c2de95eac0cdac7846e09b6131424cf6c365dc07a61939866fc129b39
+PASS open emi acb3103c2de95eac0cdac7846e09b6131424cf6c365dc07a61939866fc129b39
+PASS open both acb3103c2de95eac0cdac7846e09b6131424cf6c365dc07a61939866fc129b39
+PASS theme selected and saved in Settings
+PASS 4 pistons, 4 ingots, credited 2 remaining 2
+PASS 4 pistons, 4 ingots, credited 0 remaining 4
+PASS fire in main tree and recipe chooser, palette 5
+PASS fire in main tree and recipe chooser, palette 6
+PASS fire in main tree and recipe chooser, palette 7
+PASS different flame frames observed: 4

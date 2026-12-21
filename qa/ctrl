@@ -1,0 +1,25 @@
+from pathlib import Path
+import sys,time,json,shutil
+d=Path(sys.argv[1])
+def stamp(k):return (d/k).stat().st_mtime_ns if (d/k).exists() else -1
+def wait(check,t=65):
+ for i in range(t*5):
+  if check():return
+  time.sleep(.2)
+ raise TimeoutError(d)
+def send(v):
+ wait(lambda:not (d/'control').exists())
+ print(v,flush=True)
+ x=d/'cmdtmp';x.write_text(v);x.rename(d/'control')
+ wait(lambda:not (d/'control').exists())
+ time.sleep(.38)
+for v in sys.argv[2:]:
+ if v=='start':wait(lambda:stamp('plan.json')>0,900);continue
+ if v.startswith('copy '):
+  name=v.split()[1]
+  shutil.copy(d/'initial.png',d/(name+'.png'));shutil.copy(d/'plan.json',d/(name+'.json'));shutil.copy(d/'viewer.png',d/(name+'-viewer.png'))
+  p=json.load(open(d/'plan.json'));print('RESULT',p['root'],str(p['locked'])[:130],len(p['steps']),p['incomplete'],flush=True)
+ elif v.startswith('open ') or v=='dump':
+  t=stamp('plan.json');send(v);wait(lambda:stamp('plan.json')>t);time.sleep(.4)
+ elif v.startswith('pause '):time.sleep(float(v.split()[1]))
+ else:send(v)

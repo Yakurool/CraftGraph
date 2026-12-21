@@ -1,0 +1,7 @@
+set -eu
+d=$1
+python3 ctrl $d start 'copy Casing' 'move 450 46' 'shot lock' 'stage add' 'pause 4' dump 'shot unlock'
+cp $d/plan.json $d/unlock.json
+python3 ctrl $d 'stage remove' 'pause 4' dump 'shot relock'
+cp $d/plan.json $d/relock.json
+python3 ctrl $d 'open modern_industrialization:assembler ftb:ae2_me/ae2_item_storage_cell_64k' 'copy Cell' expand 'shot opened' pin70 'pause 2' 'frame70 pinned' hotkey 'pause 1' 'tap 790 13 0' 'frame70 folded'

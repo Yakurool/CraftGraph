@@ -1,0 +1,16 @@
+set -eu
+d=$1
+python3 ctrl72 $d start "palette71 3" "opts72 curve 1" "copy Casing" 'move 450 46' 'shot lock' 'stage add' 'pause 4' dump 'shot unlock'
+cp $d/plan.json $d/unlock.json
+python3 ctrl72 $d "preview71 root" "shot efab71" back
+python3 ctrl72 $d 'stage remove' 'pause 4' dump 'shot relock'
+cp $d/plan.json $d/relock.json
+python3 ctrl72 $d "preview71 root" "shot locked71" back
+python3 ctrl72 "$d" 'open modern_industrialization:assembler ftb:ae2_me/ae2_item_storage_cell_64k' 'copy Cell' expand 'shot opened' "preview71 root" "shot cell71" back
+bash "$(dirname "$0")/ore73" "$d"
+python3 ctrl72 "$d" 'tab tfmg:electric_motor' 'pref tfmg:electric_motor tfmg:sequenced_assembly/motor' 'move 455 28' 'shot motor' 'pause 0.3' 'shot motor2' dump
+cp "$d/plan.json" "$d/motor.json"
+python3 ctrl72 "$d" "preview71 root" "shot assembly71" "pause 0.45" "shot assemblyNEXT71" back
+python3 ctrl72 "$d" 'tab ftb:flint_shard' 'move 98 50' 'loot73 minecraft:gravel' 'pause 0.6' dump 'shot shard'
+cp "$d/plan.json" "$d/shard.json"
+bash "$(dirname "$0")/ali73" "$d"

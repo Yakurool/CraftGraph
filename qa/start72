@@ -1,0 +1,4 @@
+set -eu
+d=$1
+python3 ctrl72 "$d" start 'palette71 3' 'move 450 27' 'pref minecraft:iron_ingot minecraft:iron_ingot_from_blasting_iron_ore' 'pref planks minecraft:oak_planks' 'pref minecraft:oak_planks minecraft:oak_planks' 'pref minecraft:iron_ore raw' 'pref minecraft:redstone raw' 'pref minecraft:cobblestone raw' expand 'pause 1' dump 'shot tree'
+cp "$d/plan.json" "$d/tree.json"

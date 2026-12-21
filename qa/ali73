@@ -1,0 +1,4 @@
+set -eu
+d=$1
+python3 ctrl72 "$d" 'open block73 minecraft:iron_ore' 'copy mining' 'move 98 50' expand 'pause 0.6' dump 'shot direct'
+cp "$d/plan.json" "$d/direct.json"

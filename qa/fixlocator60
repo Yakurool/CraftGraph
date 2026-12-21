@@ -1,0 +1,6 @@
+set -eu
+d=$1
+bash smoke50 "$d"
+python3 ctrl "$d" 'click 758 246' 'move 46 49' 'shot located' 'click 352 195' 'pause 1' 'shot marker' show
+bash more50 "$d"
+python3 ctrl "$d" show 'tab minecraft:ladder' 'pref minecraft:stick minecraft:stick' 'click 647 15' expand remember 'click 158 481' 'click 310 170' back hide 'preset 3' 'pause 1' 'stock projected' 'shot project'

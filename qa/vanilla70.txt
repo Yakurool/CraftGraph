@@ -1,0 +1,20 @@
+PASS final70_jei viewer button 051921c4f45882f2fdb905393a1192c01e33820f6ca72ae53bffe0f8447b5777
+PASS final70_jei branch / partial credit / inventory removal
+PASS final70_jei scroll / independent resizing / folding
+PASS final70_jei slot background [(102, 184, 188), (55, 55, 55)]
+PASS final70_jei linked chest, deduplication, inventory switch
+PASS final70_emi viewer button 051921c4f45882f2fdb905393a1192c01e33820f6ca72ae53bffe0f8447b5777
+PASS final70_emi branch / partial credit / inventory removal
+PASS final70_emi scroll / independent resizing / folding
+PASS final70_emi slot background [(102, 184, 188), (55, 55, 55)]
+PASS final70_emi complete and return to partial
+PASS final70_both viewer button 051921c4f45882f2fdb905393a1192c01e33820f6ca72ae53bffe0f8447b5777
+PASS final70_both branch / partial credit / inventory removal
+PASS final70_both scroll / independent resizing / folding
+PASS final70_both slot background [(102, 184, 188), (55, 55, 55)]
+PASS final70_both panning / reset
+PASS final70_both picker / blasting / live HUD update
+PASS JEI to EMI restart, smelting selection, marked ingots, HUD dimensions and moving panels
+PASS checkonly 0 green pixels of 6
+PASS green 6 green pixels of 6
+PASS stripe 2 green pixels of 6

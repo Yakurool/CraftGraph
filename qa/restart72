@@ -1,0 +1,2 @@
+set -eu
+python3 ctrl72 "$1" start 'move 450 27' legacy72 dump 'shot reload'

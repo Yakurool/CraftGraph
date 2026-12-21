@@ -1,0 +1,5 @@
+set -eu
+d="$1"
+mkdir -p "$d/config"
+echo '{"enabled":false}' >"$d/config/craftgraph-storage.json"
+python3 ctrl $d start 'stock first' 'request 2' 'world prepare' hide 'world left' 'pause 1' 'stock blocked' close

@@ -1,0 +1,3 @@
+set -eu
+d=$1
+python3 ctrl $d start 'pause 1' 'stock deferred' hide 'world resume' 'world right' 'pause 1' 'stock rejoined' 'shot rejoined' link 'pause 1' 'stock removed' close

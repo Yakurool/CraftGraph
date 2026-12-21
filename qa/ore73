@@ -1,0 +1,7 @@
+set -eu
+d=$1
+for pair in 'raw_iron iron_ore' 'flint gravel' 'clay_ball clay' 'oak_sapling oak_leaves';do
+ set -- $pair
+ python3 ctrl72 "$d" "tab minecraft:$1" 'move 98 50' 'preview71 root' "shot pick$1" back "loot73 minecraft:$2" 'move 98 50' 'pause 0.6' dump "shot $1" 'pause 0.36' "shot ${1}2"
+ cp "$d/plan.json" "$d/$1.json"
+done

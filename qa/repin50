@@ -1,0 +1,3 @@
+set -eu
+d=$1
+python3 ctrl $d 'request 1' 'world left' 'pause 1' 'stock empty' link 'pause 1' 'stock repinned' close 'pause 1' 'stock saved'

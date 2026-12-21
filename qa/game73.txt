@@ -1,0 +1,62 @@
+SHA256 711bfdfa67d8edeb6fc26707ce663b34a69bfc5f8a13d84eed445198acdf9a96
+PASS f73_jei client JAR matches build
+PASS f73_jei viewer button, no CraftGraph test errors, shutdown
+PASS f73_jei 42 game screenshots 1800x1024
+PASS f73_jei piston bill and 7 cards
+PASS f73_jei raw root via context menu and undo
+PASS f73_jei expand all via context menu
+PASS f73_jei session esc
+PASS f73_jei session exit
+PASS f73_jei only selected tab closed and stays closed
+PASS f73_jei four additional pistons with zero or two ready
+PASS f73_jei four directions
+PASS f73_jei dye recipe selected on second page
+PASS f73_jei direct JEI Block Drops button
+PASS f73_jei raw_iron via iron_ore chance 1
+PASS f73_jei flint via gravel chance 0.1
+PASS f73_jei clay_ball via clay chance 1
+PASS f73_jei oak_sapling via oak_leaves chance -1
+PASS f73_emi client JAR matches build
+PASS f73_emi viewer button, no CraftGraph test errors, shutdown
+PASS f73_emi 44 game screenshots 1800x1024
+PASS f73_emi piston bill and 7 cards
+PASS f73_emi raw root via context menu and undo
+PASS f73_emi expand all via context menu
+PASS f73_emi session esc
+PASS f73_emi session exit
+PASS f73_emi only selected tab closed and stays closed
+PASS f73_emi four additional pistons with zero or two ready
+PASS f73_emi four directions
+PASS f73_emi dye recipe selected on second page
+PASS f73_emi mini tree fold and expand all
+PASS f73_emi raw_iron via iron_ore chance 1
+PASS f73_emi flint via gravel chance 0.1
+PASS f73_emi clay_ball via clay chance 1
+PASS f73_emi oak_sapling via oak_leaves chance -1
+PASS f73_both client JAR matches build
+PASS f73_both viewer button, no CraftGraph test errors, shutdown
+PASS f73_both 6 game screenshots 1800x1024
+PASS f73_both piston bill and 7 cards
+PASS f73_both piston restored before adding ore tab
+PASS f73_both raw_iron via iron_ore chance 1
+PASS f73_both flint via gravel chance 0.1
+PASS r73_emi client JAR matches build
+PASS r73_emi viewer button, no CraftGraph test errors, shutdown
+PASS r73_emi 3 game screenshots 1800x1024
+PASS r73_emi reopened piston, tabs and choices across clients
+PASS c73_emi client JAR matches build
+PASS c73_emi viewer button, no CraftGraph test errors, shutdown
+PASS c73_emi 5 game screenshots 1800x1024
+PASS c73_emi clay cycle, explicit raw block, 2 runs for 5 balls and 3 left
+PASS pack_release73 client JAR matches build
+PASS pack_release73 viewer button, no CraftGraph test errors, shutdown
+PASS pack_release73 33 game screenshots 1800x1024
+PASS pack_release73 Reality Casing, stage locked, unlocked, relocked
+PASS pack_release73 64k item storage cell via MI assembler
+PASS pack_release73 TFMG motor
+PASS pack_release73 direct JEI Block Drops button
+PASS pack_release73 raw_iron via iron_ore chance 1
+PASS pack_release73 gravel does not give vanilla flint in this pack
+PASS pack_release73 12% for two flint shards in FTB
+PASS pack_release73 clay_ball via clay chance 1
+PASS pack_release73 oak_sapling via oak_leaves chance -1

@@ -1,0 +1,6 @@
+set -eu
+d=$1
+for n in 1 2 3 4 0; do
+ python3 ctrl "$d" "palette71 $n" "shot tree-$n" 'preview71 root' "shot picker-$n" back
+done
+python3 ctrl "$d" 'scale71 3' 'preview71 root' 'shot scale3' back 'scale71 4' 'preview71 root' 'shot scale4' back 'scale71 2' 'palette71 3' pin70 'pause 1' 'frame70 me71' show 'palette71 0' status71 stop

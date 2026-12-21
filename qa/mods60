@@ -1,0 +1,4 @@
+set -eu
+d=$1
+python3 ctrl $d start 'move 450 46' 'stock first' 'world prepare' remember 'click 158 481' 'click 310 129' 'click 535 129' 'click 321 170' 'move 66 64' 'stock ready' back hide
+bash adapters60 "$d"

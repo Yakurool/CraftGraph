@@ -1,0 +1,3 @@
+set -eu
+bash "$(dirname "$0")/flow73" "$1"
+bash "$(dirname "$0")/ali73" "$1"

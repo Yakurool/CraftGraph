@@ -1,0 +1,5 @@
+set -eu
+d=$1
+python3 ctrl $d 'open ars_nouveau:imbuement ars_nouveau:imbuement_air_essence' 'copy air' 'move 450 46' 'shot airs' 'pause 0.3' 'shot airs2' 'amount 8' dump 'shot eight'
+cp "$d/plan.json" "$d/eight.json"
+python3 ctrl $d 'open ars_nouveau:enchanting_apparatus ars_nouveau:belt_of_levitation' 'copy belt' 'move 450 46' 'shot belts' 'open ars_nouveau:imbuement ars_nouveau:imbuement_amethyst' 'copy gem' 'move 450 46' 'shot gems'

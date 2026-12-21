@@ -1,0 +1,7 @@
+set -eu
+d="$1"
+bash smoke50 "$d"
+python3 ctrl "$d" 'click 758 326' 'move 46 49' 'shot located' 'click 352 195' 'pause 1' 'shot marker' show 'tab minecraft:oak_planks' 'click 158 481' 'click 486 363' 'stock second' 'click 337 361' 'move 46 49' 'shot orders' 'click 362 244' 'stock reordered' 'shot promoted' back 'click 204 363' 'click 330 472' 'right 450 472' 'click 545 472' huddrag 'move 500 302' 'shot editor' back back hide 'pause 1.2' 'stock custom' 'shot tracked'
+python3 ctrl "$d" show 'click 158 481' 'click 325 363' 'click 327 495' back 'click 219 170' 'click 316 170' back hide 'stock resetHud'
+bash more50 "$d"
+python3 ctrl "$d" show 'tab minecraft:ladder' 'pref minecraft:stick minecraft:stick' 'click 647 15' expand remember 'click 158 481' 'click 310 170' back hide 'preset 3' 'pause 1' 'stock projected' 'shot project'

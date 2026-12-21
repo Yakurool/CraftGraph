@@ -1,0 +1,4 @@
+set -eu
+d=$1
+python3 ctrl "$d" show 'click 695 14' 'click 558 162' 'move 46 49' 'shot exchange' 'click 635 188' 'click 635 188' dump 'move 46 49' 'shot imported' remember hide
+cp "$d/plan.json" "$d/imported.json"

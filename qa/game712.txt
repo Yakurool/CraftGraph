@@ -1,0 +1,25 @@
+PASS open jei a6abd40e27b1a53f37800c9b8f212f14205ead9d8893c49f2e6197f45f883511
+PASS open emi a6abd40e27b1a53f37800c9b8f212f14205ead9d8893c49f2e6197f45f883511
+PASS JEI -> EMI: theme, pin, preferred recipe and star
+PASS open both a6abd40e27b1a53f37800c9b8f212f14205ead9d8893c49f2e6197f45f883511
+PASS three legacy palette profiles
+PASS migrated bdcbd9
+PASS theme0 080f20
+PASS theme1 959595
+PASS theme2 1b1410
+PASS theme3 bdcbd9
+PASS theme4 100b1f
+PASS theme5 08151b
+PASS theme6 090e13
+PASS theme7 110e21
+PASS warm flame in ['Quartz', 'theme3', 'four', 'balance'] distinct samples 2
+PASS warm flame in ['furnace', 'favorite'] distinct samples 2
+PASS piston grid 3x3; pistons 1 iron stock 0 smelt 1
+PASS four grid 3x3; pistons 4 iron stock 0 smelt 4
+PASS half grid 3x3; pistons 4 iron stock 2 smelt 2
+PASS plan grid 3x3; pistons 4 iron stock 2 smelt 2
+PASS FTB JEI button a6abd40e27b1a53f37800c9b8f212f14205ead9d8893c49f2e6197f45f883511
+PASS FTB stage locked -> unlocked -> locked
+PASS ae2:item_storage_cell_64k steps 11 pending 14
+PASS tfmg:electric_motor steps 3 pending 8
+PASS FTB motor frame changes in center (173, 325, 988, 413)

@@ -1,0 +1,52 @@
+PASS final72_both viewer button, commands, shutdown
+PASS final72_jei viewer button, commands, shutdown
+PASS final72_emi viewer button, commands, shutdown
+PASS JEI selected recipe persisted
+PASS EMI settings screen applied speed preset
+PASS layout 0 orientation, no overlapping cards
+PASS layout 1 orientation, no overlapping cards
+PASS layout 2 orientation, no overlapping cards
+PASS layout 3 orientation, no overlapping cards
+PASS compact zoom
+PASS transition frames differ
+PASS rectangle + Ctrl, rigid translation
+PASS 8 unit snap
+PASS group = undone including camera
+PASS dragged = redone including camera
+PASS pinned = repin including camera
+PASS folded = refold including camera
+PASS pinned = less including camera
+PASS larger = again including camera
+PASS again = unmark including camera
+PASS mark = remark including camera
+PASS beforeSwap = backSwap including camera
+PASS backSwap = undoReset including camera
+PASS saved = restored including camera
+PASS restored = unfold including camera
+PASS pin remains fixed
+PASS 4 pistons need 4 iron, 2 marked -> 2 ore
+PASS new recipe anchored to original center
+PASS full reset and fold
+MEDIAN 100 solve, layout, GUI (ms) 1.38 1.138 23.378
+MEDIAN 500 solve, layout, GUI (ms) 3.711 2.67 40.081
+MEDIAN 1000 solve, layout, GUI (ms) 6.884 5.835 53.57
+MEDIAN 3000 solve, layout, GUI (ms) 13.392 11.576 59.877
+PASS previous72_jei viewer button, commands, shutdown
+PASS migration_final72_emi viewer button, commands, shutdown
+PASS restart_final72_emi viewer button, commands, shutdown
+PASS 0.7.1.2 JEI -> 0.7.2 EMI project, custom wheel, palette and quantity
+PASS same production and raw materials across viewers
+PASS 8 distinct palette frames
+PASS three performance presets
+PASS saved project camera after restart
+PASS pack_final72 viewer button, commands, shutdown
+PASS FTB stage locked, unlocked, locked again
+PASS Casing steps and pending = (0, 0)
+PASS unlock steps and pending = (2, 4)
+PASS relock steps and pending = (0, 0)
+PASS Cell steps and pending = (11, 14)
+PASS motor steps and pending = (3, 8)
+PASS FTB AE2 item cell 64k
+PASS FTB TFMG sequenced assembly
+PASS assembly frames differ inside preview
+PASS identical 0.7.2 JAR 34fe8fcf4fb926fab23aa3738bef5011d2ea11b10a88986269a2e95e7c89ed13

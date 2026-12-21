@@ -1,0 +1,395 @@
+{
+  "Casing": {
+    "root": "continuum2:reality_casing",
+    "count": 1,
+    "need": {
+      "continuum2:reality_casing": 1
+    },
+    "steps": [],
+    "pending": [],
+    "pins": {},
+    "offsets": {},
+    "taken": {},
+    "raw": {},
+    "zoom": 1.3,
+    "dx": 474.3,
+    "dy": 263.0,
+    "runs": {},
+    "expanded": [],
+    "cards": {
+      "raw/continuum2:reality_casing": {
+        "id": "raw/continuum2:reality_casing",
+        "key": "continuum2:reality_casing",
+        "x": -172,
+        "y": -52,
+        "w": 172,
+        "h": 104
+      }
+    },
+    "group": [],
+    "opts": {},
+    "dir": 0,
+    "incomplete": false,
+    "locked": {
+      "raw/continuum2:reality_casing": "Проект Дайсона • 50 %"
+    },
+    "overrides": {}
+  },
+  "unlock": {
+    "root": "continuum2:reality_casing",
+    "count": 1,
+    "need": {
+      "continuum2:reality_casing": 1,
+      "modern_industrialization:quantum_machine_casing": 2,
+      "modern_industrialization:iridium_plate": 4,
+      "dysoncubeproject:beam": 2,
+      "modern_industrialization:tungsten_steel_rod": 6,
+      "modern_industrialization:tungsten_steel_plate": 3
+    },
+    "steps": [
+      "ftb:efab/mk3/reality_casing#3028f2ed-c0dc-3eeb-a240-6ae3deef34c3",
+      "ftb:dysoncubeproject/beam_iv#79007c14-231f-3c16-b8b8-f19eee7600e9"
+    ],
+    "pending": [
+      "modern_industrialization:quantum_machine_casing",
+      "modern_industrialization:iridium_plate",
+      "modern_industrialization:tungsten_steel_rod",
+      "modern_industrialization:tungsten_steel_plate"
+    ],
+    "pins": {},
+    "offsets": {},
+    "taken": {},
+    "raw": {},
+    "zoom": 1.3,
+    "dx": 474.3,
+    "dy": 263.0,
+    "runs": {
+      "ftb:efab/mk3/reality_casing#3028f2ed-c0dc-3eeb-a240-6ae3deef34c3": 1,
+      "ftb:dysoncubeproject/beam_iv#79007c14-231f-3c16-b8b8-f19eee7600e9": 1
+    },
+    "expanded": [],
+    "cards": {
+      "ftb:efab/mk3/reality_casing#3028f2ed-c0dc-3eeb-a240-6ae3deef34c3": {
+        "id": "ftb:efab/mk3/reality_casing#3028f2ed-c0dc-3eeb-a240-6ae3deef34c3",
+        "key": "continuum2:reality_casing",
+        "x": -229,
+        "y": -93,
+        "w": 229,
+        "h": 186
+      }
+    },
+    "group": [],
+    "opts": {
+      "accent": 1460908,
+      "active": 12047098,
+      "back": 12438489,
+      "card": 15725820,
+      "curve": 1,
+      "edge": 6519705,
+      "gold": 8732690,
+      "header": 14148599,
+      "muted": 3427436,
+      "paletteRev": 1,
+      "text": 1386823,
+      "theme": 3
+    },
+    "dir": 0,
+    "incomplete": false,
+    "locked": {},
+    "overrides": {}
+  },
+  "relock": {
+    "root": "continuum2:reality_casing",
+    "count": 1,
+    "need": {
+      "continuum2:reality_casing": 1
+    },
+    "steps": [],
+    "pending": [],
+    "pins": {},
+    "offsets": {},
+    "taken": {},
+    "raw": {},
+    "zoom": 1.3,
+    "dx": 474.3,
+    "dy": 263.0,
+    "runs": {},
+    "expanded": [],
+    "cards": {
+      "raw/continuum2:reality_casing": {
+        "id": "raw/continuum2:reality_casing",
+        "key": "continuum2:reality_casing",
+        "x": -172,
+        "y": -52,
+        "w": 172,
+        "h": 104
+      }
+    },
+    "group": [],
+    "opts": {
+      "accent": 1460908,
+      "active": 12047098,
+      "back": 12438489,
+      "card": 15725820,
+      "curve": 1,
+      "edge": 6519705,
+      "gold": 8732690,
+      "header": 14148599,
+      "muted": 3427436,
+      "paletteRev": 1,
+      "text": 1386823,
+      "theme": 3
+    },
+    "dir": 0,
+    "incomplete": false,
+    "locked": {
+      "raw/continuum2:reality_casing": "Проект Дайсона • 50 %"
+    },
+    "overrides": {}
+  },
+  "Cell": {
+    "root": "ae2:item_storage_cell_64k",
+    "count": 1,
+    "need": {
+      "ae2:item_storage_cell_64k": 1,
+      "ae2:quartz_glass": 18,
+      "modern_industrialization:copper_fine_wire": 3,
+      "modern_industrialization:aluminum_plate": 2,
+      "modern_industrialization:copper_wire": 2,
+      "ae2:cell_component_64k": 1,
+      "modern_industrialization:resistor": 3,
+      "modern_industrialization:certus_quartz_dust": 25,
+      "group/0f5d727d-5c25-39e4-8b0c-8d3b719b65f8": 20,
+      "modern_industrialization:copper_plate": 1,
+      "ae2:calculation_processor": 13,
+      "ae2:cell_component_16k": 3,
+      "modern_industrialization:random_access_memory": 1,
+      "ae2:printed_calculation_processor": 13,
+      "ae2:printed_silicon": 52,
+      "fluid/modern_industrialization:molten_redstone": 3600,
+      "ae2:cell_component_4k": 9,
+      "modern_industrialization:capacitor": 144,
+      "ae2:cell_component_1k": 27,
+      "group/86d405ae-357f-350f-b7f3-dffbe59f09df": 108,
+      "ae2:logic_processor": 27,
+      "ae2:printed_logic_processor": 27,
+      "modern_industrialization:silicon_wafer": 1,
+      "modern_industrialization:antimony_dust": 1,
+      "modern_industrialization:aluminum_dust": 1,
+      "fluid/modern_industrialization:argon": 250,
+      "fluid/modern_industrialization:styrene_butadiene_rubber": 500
+    },
+    "steps": [
+      "ftb:ae2_me/ae2_item_storage_cell_64k#df7c663f-27a0-3d30-b981-d535fe8e647c",
+      "ae2:decorative/quartz_glass#3ce5d615-ee06-3222-a81e-db3354678263",
+      "modern_industrialization:materials/copper/wiremill/fine_wire#a95f4ccc-4920-3f28-b0c0-55543d97b932",
+      "ftb:unification/modern_industrialization/wiremill/plate_to_wire/copper#0fa868c3-78f1-3936-b461-195b555387e8",
+      "ftb:ae2_me/ae2_cell_component_64k#a4f96d92-010c-3916-b2a1-f80c80d61024",
+      "modern_industrialization:compat/ae2/calculation_processor#15796b49-7bab-36e0-88e3-f77d00888bfe",
+      "ftb:ae2_me/ae2_cell_component_16k#ae073e55-eb89-3997-bfd1-66039b3844d0",
+      "ftb:ae2_me/ae2_cell_component_4k#dfaaf4fa-2809-3020-a1d6-474a5ca36735",
+      "ftb:ae2_me/ae2_cell_component_1k#08351682-49e4-3904-874d-6802bcbfb04f",
+      "modern_industrialization:compat/ae2/logic_processor#e9c8508e-7efd-3510-9935-5d2f3f04f1e4",
+      "modern_industrialization:electric_age/component/chemical_reactor/random_acces_memory#c706c488-b084-3562-b703-97903c725e6b"
+    ],
+    "pending": [
+      "modern_industrialization:certus_quartz_dust",
+      "modern_industrialization:copper_plate",
+      "modern_industrialization:aluminum_plate",
+      "ae2:printed_calculation_processor",
+      "ae2:printed_silicon",
+      "fluid/modern_industrialization:molten_redstone",
+      "modern_industrialization:capacitor",
+      "ae2:printed_logic_processor",
+      "modern_industrialization:silicon_wafer",
+      "modern_industrialization:antimony_dust",
+      "modern_industrialization:aluminum_dust",
+      "fluid/modern_industrialization:argon",
+      "fluid/modern_industrialization:styrene_butadiene_rubber",
+      "modern_industrialization:resistor"
+    ],
+    "pins": {},
+    "offsets": {},
+    "taken": {},
+    "raw": {
+      "group/0f5d727d-5c25-39e4-8b0c-8d3b719b65f8": 20,
+      "group/86d405ae-357f-350f-b7f3-dffbe59f09df": 108
+    },
+    "zoom": 1.3,
+    "dx": 515.9,
+    "dy": 263.0,
+    "runs": {
+      "ftb:ae2_me/ae2_item_storage_cell_64k#df7c663f-27a0-3d30-b981-d535fe8e647c": 1,
+      "ae2:decorative/quartz_glass#3ce5d615-ee06-3222-a81e-db3354678263": 5,
+      "modern_industrialization:materials/copper/wiremill/fine_wire#a95f4ccc-4920-3f28-b0c0-55543d97b932": 1,
+      "ftb:unification/modern_industrialization/wiremill/plate_to_wire/copper#0fa868c3-78f1-3936-b461-195b555387e8": 1,
+      "ftb:ae2_me/ae2_cell_component_64k#a4f96d92-010c-3916-b2a1-f80c80d61024": 1,
+      "modern_industrialization:compat/ae2/calculation_processor#15796b49-7bab-36e0-88e3-f77d00888bfe": 13,
+      "ftb:ae2_me/ae2_cell_component_16k#ae073e55-eb89-3997-bfd1-66039b3844d0": 3,
+      "modern_industrialization:electric_age/component/chemical_reactor/random_acces_memory#c706c488-b084-3562-b703-97903c725e6b": 1,
+      "ftb:ae2_me/ae2_cell_component_4k#dfaaf4fa-2809-3020-a1d6-474a5ca36735": 9,
+      "ftb:ae2_me/ae2_cell_component_1k#08351682-49e4-3904-874d-6802bcbfb04f": 27,
+      "modern_industrialization:compat/ae2/logic_processor#e9c8508e-7efd-3510-9935-5d2f3f04f1e4": 27
+    },
+    "expanded": [],
+    "cards": {
+      "ftb:ae2_me/ae2_item_storage_cell_64k#df7c663f-27a0-3d30-b981-d535fe8e647c": {
+        "id": "ftb:ae2_me/ae2_item_storage_cell_64k#df7c663f-27a0-3d30-b981-d535fe8e647c",
+        "key": "ae2:item_storage_cell_64k",
+        "x": -236,
+        "y": -75,
+        "w": 236,
+        "h": 150
+      }
+    },
+    "group": [],
+    "opts": {
+      "accent": 1460908,
+      "active": 12047098,
+      "back": 12438489,
+      "card": 15725820,
+      "curve": 1,
+      "edge": 6519705,
+      "gold": 8732690,
+      "header": 14148599,
+      "muted": 3427436,
+      "paletteRev": 1,
+      "text": 1386823,
+      "theme": 3
+    },
+    "dir": 0,
+    "incomplete": false,
+    "locked": {},
+    "overrides": {}
+  },
+  "motor": {
+    "root": "tfmg:electric_motor",
+    "count": 1,
+    "need": {
+      "tfmg:electric_motor": 1,
+      "group/72f1c19f-6509-3455-aa2e-b077fdcc17ef": 1,
+      "tfmg:copper_spool{tfmg:spool_amount=>75}": 3,
+      "tfmg:magnet": 3,
+      "tfmg:steel_mechanism": 3,
+      "modern_industrialization:magnetic_alloy_ingot": 3,
+      "modern_industrialization:steel_plate": 3,
+      "createtiers:cogwheel_improved": 3,
+      "modern_industrialization:nickel_plate": 3,
+      "createtiers:large_cogwheel_improved": 3,
+      "modern_industrialization:lead_plate": 3,
+      "tfmg:screw": 3,
+      "tfmg:screwdriver": 1
+    },
+    "steps": [
+      "tfmg:sequenced_assembly/motor#977b25e4-2586-317e-9252-a4495d83450b",
+      "ftb:modern_industrialization/polarizer/magnet#a39db001-62e3-3531-b769-27752cb9a027",
+      "ftb:modern_industrialization/assembler/steel_mechanism#083d30ab-7a59-3e2d-baa5-0fdb15825a0c"
+    ],
+    "pending": [
+      "modern_industrialization:magnetic_alloy_ingot",
+      "modern_industrialization:steel_plate",
+      "createtiers:cogwheel_improved",
+      "modern_industrialization:nickel_plate",
+      "createtiers:large_cogwheel_improved",
+      "modern_industrialization:lead_plate",
+      "tfmg:screw",
+      "tfmg:screwdriver"
+    ],
+    "pins": {},
+    "offsets": {
+      "tfmg:sequenced_assembly/motor#977b25e4-2586-317e-9252-a4495d83450b": [
+        192,
+        60
+      ]
+    },
+    "taken": {},
+    "raw": {
+      "group/72f1c19f-6509-3455-aa2e-b077fdcc17ef": 1,
+      "tfmg:copper_spool{tfmg:spool_amount=>75}": 3
+    },
+    "zoom": 1.3,
+    "dx": 323.5,
+    "dy": 184.35000000000002,
+    "runs": {
+      "tfmg:sequenced_assembly/motor#977b25e4-2586-317e-9252-a4495d83450b": 1,
+      "ftb:modern_industrialization/polarizer/magnet#a39db001-62e3-3531-b769-27752cb9a027": 3,
+      "ftb:modern_industrialization/assembler/steel_mechanism#083d30ab-7a59-3e2d-baa5-0fdb15825a0c": 3
+    },
+    "expanded": [
+      "tfmg:sequenced_assembly/motor#977b25e4-2586-317e-9252-a4495d83450b"
+    ],
+    "cards": {
+      "tfmg:sequenced_assembly/motor#977b25e4-2586-317e-9252-a4495d83450b": {
+        "id": "tfmg:sequenced_assembly/motor#977b25e4-2586-317e-9252-a4495d83450b",
+        "key": "tfmg:electric_motor",
+        "x": -132,
+        "y": -27,
+        "w": 324,
+        "h": 175
+      },
+      "raw/group/72f1c19f-6509-3455-aa2e-b077fdcc17ef": {
+        "id": "raw/group/72f1c19f-6509-3455-aa2e-b077fdcc17ef",
+        "key": "group/72f1c19f-6509-3455-aa2e-b077fdcc17ef",
+        "x": -504,
+        "y": -256,
+        "w": 132,
+        "h": 43
+      },
+      "raw/tfmg:copper_spool{tfmg:spool_amount=>75}": {
+        "id": "raw/tfmg:copper_spool{tfmg:spool_amount=>75}",
+        "key": "tfmg:copper_spool{tfmg:spool_amount=>75}",
+        "x": -504,
+        "y": -195,
+        "w": 132,
+        "h": 43
+      },
+      "ftb:modern_industrialization/polarizer/magnet#a39db001-62e3-3531-b769-27752cb9a027": {
+        "id": "ftb:modern_industrialization/polarizer/magnet#a39db001-62e3-3531-b769-27752cb9a027",
+        "key": "tfmg:magnet",
+        "x": -601,
+        "y": -134,
+        "w": 229,
+        "h": 150
+      },
+      "ftb:modern_industrialization/assembler/steel_mechanism#083d30ab-7a59-3e2d-baa5-0fdb15825a0c": {
+        "id": "ftb:modern_industrialization/assembler/steel_mechanism#083d30ab-7a59-3e2d-baa5-0fdb15825a0c",
+        "key": "tfmg:steel_mechanism",
+        "x": -608,
+        "y": 34,
+        "w": 236,
+        "h": 150
+      },
+      "raw/tfmg:screwdriver": {
+        "id": "raw/tfmg:screwdriver",
+        "key": "tfmg:screwdriver",
+        "x": -504,
+        "y": 202,
+        "w": 132,
+        "h": 55
+      }
+    },
+    "group": [],
+    "opts": {
+      "accent": 1460908,
+      "active": 12047098,
+      "back": 12438489,
+      "card": 15725820,
+      "curve": 1,
+      "edge": 6519705,
+      "fold0": 1,
+      "gold": 8732690,
+      "header": 14148599,
+      "magnify": 100,
+      "muted": 3427436,
+      "paletteRev": 1,
+      "panX": 0,
+      "panY": 0,
+      "text": 1386823,
+      "theme": 3
+    },
+    "dir": 0,
+    "incomplete": false,
+    "locked": {},
+    "overrides": {}
+  }
+}

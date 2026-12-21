@@ -1,0 +1,4 @@
+set -eu
+d=$1
+bash ../../cg72/qa/start72 "$1"
+python3 ctrl72 "$d" 'amount 4' 'opts72 wheel 19' write72 save72 dump 'shot original'

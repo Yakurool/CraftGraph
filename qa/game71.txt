@@ -1,0 +1,14 @@
+PASS final71_both viewer button f0a79947a9eb7155585984777d4ccd0c5a53cee86d3bd802ec877dd47ca4fdde
+PASS final71_both branch / partial credit / inventory removal
+PASS final71_both scroll / independent resizing / folding
+PASS final71_both slot background [(102, 184, 188), (55, 55, 55)]
+PASS final71_both complete and return to partial
+PASS final71_both opened through viewer f0a79947a9eb7155585984777d4ccd0c5a53cee86d3bd802ec877dd47ca4fdde
+PASS final71_jei opened through viewer f0a79947a9eb7155585984777d4ccd0c5a53cee86d3bd802ec877dd47ca4fdde
+PASS final71_emi opened through viewer f0a79947a9eb7155585984777d4ccd0c5a53cee86d3bd802ec877dd47ca4fdde
+PASS final71_both station, favorite, selection, two runs
+PASS final71_jei station, favorite, selection, two runs
+PASS JEI to EMI with restored HUD and favorite minecraft:iron_ingot_from_blasting_deepslate_iron_ore#1d12511e-ff5e-361a-b533-0131fbacaaf3
+PASS five different backgrounds and three GUI scale captures
+PASS pack_last71 opened through viewer f0a79947a9eb7155585984777d4ccd0c5a53cee86d3bd802ec877dd47ca4fdde
+PASS FTB gate, cell, motor and animation frames

@@ -1,0 +1,4 @@
+set -eu
+bash smoke50 "$1"
+bash more50 "$1"
+python3 ctrl "$1" show 'tab minecraft:ladder' 'pref minecraft:stick minecraft:stick' 'click 647 15' expand remember 'click 158 481' 'click 310 170' back hide 'preset 3' 'pause 1' 'stock projected' 'shot project'

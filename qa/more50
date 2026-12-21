@@ -1,0 +1,5 @@
+set -eu
+d=$1
+python3 ctrl $d hide 'request 2' 'world barrel' 'pause 1' 'stock barrel' close 'world box' 'pause 1' 'stock box' close 'world transfer' 'pause 2' 'stock transferred'
+for n in 0 1 2 3 4 5; do python3 ctrl $d "preset $n" "shot hud$n" "stock preset$n";done
+python3 ctrl $d show 'click 158 481' 'move 68 55' 'shot optionsfull' back hide 'world far' 'pause 2' 'stock far' 'shot far' 'world near' 'pause 2' 'stock near' 'world break' 'pause 2' 'stock broken' 'world finish' 'pause 2' 'stock finished' 'shot finished' 'request 4' 'pause 1' 'stock cleared'

@@ -1,0 +1,13 @@
+set -eu
+bash "$(dirname "$0")/start72" "$1"
+if [[ $1 = f73_both ]];then
+ python3 ctrl72 "$1" 'amount 4' 'save73' 'esc73' 'resume73' dump 'shot both' 'tab minecraft:raw_iron' 'loot73 minecraft:iron_ore' 'move 98 50' 'pause 0.6' dump 'shot raw_iron'
+ cp "$1/plan.json" "$1/raw_iron.json"
+ python3 ctrl72 "$1" 'tab minecraft:flint' 'loot73 minecraft:gravel' 'move 98 50' 'pause 0.6' dump 'shot flint'
+ cp "$1/plan.json" "$1/flint.json"
+ exit 0
+fi
+python3 "$(dirname "$0")/actions73.py" "$1"
+bash "$(dirname "$0")/ore73" "$1"
+python3 ctrl72 "$1" 'tab minecraft:light_gray_dye' 'move 98 50' 'preview71 root' 'shot dye1' 'scroll70 462 253 -1' 'shot dye2' 'tap 451 112 0' 'pause 0.6' dump 'shot dyechosen'
+cp "$1/plan.json" "$1/dyechosen.json"

@@ -1,0 +1,123 @@
+{
+  "plan": {
+    "root": "minecraft:piston",
+    "count": 1,
+    "need": {
+      "minecraft:piston": 1,
+      "group/5f1c6ad4-4e66-31a4-92cb-c5d0ce79b711": 3,
+      "minecraft:cobblestone": 4,
+      "minecraft:iron_ingot": 1,
+      "minecraft:redstone": 1,
+      "fluid/minecraft:lava": 1000,
+      "fluid/minecraft:water": 1000
+    },
+    "steps": [
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511",
+      "emi:/world/fluid_interaction/minecraft/cobblestone#9829d932-414f-3b57-9001-2ce38409cfd8"
+    ],
+    "pending": [
+      "minecraft:iron_ingot",
+      "minecraft:redstone"
+    ],
+    "pins": {},
+    "offsets": {},
+    "taken": {},
+    "raw": {
+      "group/5f1c6ad4-4e66-31a4-92cb-c5d0ce79b711": 3,
+      "fluid/minecraft:lava": 1000,
+      "fluid/minecraft:water": 1000
+    },
+    "zoom": 1.1513513513513514,
+    "dx": 682.0,
+    "dy": 255.5162162162162,
+    "runs": {
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511": 1,
+      "emi:/world/fluid_interaction/minecraft/cobblestone#9829d932-414f-3b57-9001-2ce38409cfd8": 4
+    },
+    "expanded": [
+      "emi:/world/fluid_interaction/minecraft/cobblestone#9829d932-414f-3b57-9001-2ce38409cfd8",
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511"
+    ],
+    "cards": {
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511": {
+        "id": "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511",
+        "key": "minecraft:piston",
+        "x": -145,
+        "y": -51,
+        "w": 145,
+        "h": 103
+      },
+      "emi:/world/fluid_interaction/minecraft/cobblestone#9829d932-414f-3b57-9001-2ce38409cfd8": {
+        "id": "emi:/world/fluid_interaction/minecraft/cobblestone#9829d932-414f-3b57-9001-2ce38409cfd8",
+        "key": "minecraft:cobblestone",
+        "x": -351,
+        "y": -52,
+        "w": 158,
+        "h": 104
+      },
+      "raw/fluid/minecraft:water": {
+        "id": "raw/fluid/minecraft:water",
+        "key": "fluid/minecraft:water",
+        "x": -555,
+        "y": -155,
+        "w": 156,
+        "h": 43
+      },
+      "raw/fluid/minecraft:lava": {
+        "id": "raw/fluid/minecraft:lava",
+        "key": "fluid/minecraft:lava",
+        "x": -555,
+        "y": -94,
+        "w": 156,
+        "h": 43
+      },
+      "raw/group/5f1c6ad4-4e66-31a4-92cb-c5d0ce79b711": {
+        "id": "raw/group/5f1c6ad4-4e66-31a4-92cb-c5d0ce79b711",
+        "key": "group/5f1c6ad4-4e66-31a4-92cb-c5d0ce79b711",
+        "x": -531,
+        "y": -33,
+        "w": 132,
+        "h": 43
+      },
+      "raw/minecraft:iron_ingot": {
+        "id": "raw/minecraft:iron_ingot",
+        "key": "minecraft:iron_ingot",
+        "x": -531,
+        "y": 28,
+        "w": 132,
+        "h": 55
+      },
+      "raw/minecraft:redstone": {
+        "id": "raw/minecraft:redstone",
+        "key": "minecraft:redstone",
+        "x": -531,
+        "y": 101,
+        "w": 132,
+        "h": 55
+      }
+    },
+    "group": [],
+    "opts": {
+      "animate": 0,
+      "arrows": 0,
+      "cache72": 8,
+      "create": 0,
+      "detailSteps": 4,
+      "limit": 40,
+      "lod": 55,
+      "miniMotion": 0,
+      "motion": 0,
+      "perf": 2,
+      "refresh": 100,
+      "shine": 0,
+      "slide": 0,
+      "speed": 100,
+      "tick": 10,
+      "transitionLimit": 200
+    },
+    "dir": 0,
+    "incomplete": false,
+    "locked": {},
+    "overrides": {}
+  }
+}

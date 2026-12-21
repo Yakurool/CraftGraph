@@ -1,0 +1,14 @@
+PASS 1 snap in both quadrants
+PASS 2 east
+PASS 3 west
+PASS 4 south
+PASS 5 north
+PASS 6 rigid nearest placement
+PASS 7 400 deterministic groups, nearest empty grid spot
+PASS 8 shared upstream depth beside a cycle
+PASS 9 highlight downstream
+PASS 10 folded branch
+PASS 11 95 transition positions, direction 0
+PASS 12 95 transition positions, direction 1
+PASS 13 95 transition positions, direction 2
+PASS 14 95 transition positions, direction 3

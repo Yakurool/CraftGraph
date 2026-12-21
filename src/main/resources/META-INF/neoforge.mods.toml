@@ -1,0 +1,32 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="craftgraph"
+version="0.7.3"
+displayName="CraftGraph"
+description='''Дерево изготовления по рецептам JEI и EMI. Для работы нужен хотя бы один просмотрщик.'''
+[[dependencies.craftgraph]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.268,21.2)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.craftgraph]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"
+[[dependencies.craftgraph]]
+modId="jei"
+type="optional"
+versionRange="[19.76,20)"
+ordering="AFTER"
+side="CLIENT"
+[[dependencies.craftgraph]]
+modId="emi"
+type="optional"
+versionRange="[1.1,2)"
+ordering="AFTER"
+side="CLIENT"

@@ -1,0 +1,2 @@
+set -eu
+python3 ctrl72 "$1" start 'move 450 27' 'shot opened' bench72 'pause 1' expand 'pause 1' 'shot expanded' 'preview71 root' 'shot picker' back 'tap 606 15 0' 'tap 153 261 0' 'shot perf' 'tap 780 120 0' 'shot perfFast' 'tap 719 438 0' 'move 450 27' 'shot after' dump

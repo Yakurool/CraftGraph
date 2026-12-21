@@ -1,0 +1,9 @@
+set -eu
+d=$1
+python3 ctrl "$d" start 'world prepare' 'amount 4' 'pref minecraft:iron_ingot minecraft:iron_ingot_from_blasting_iron_ore' 'pref planks minecraft:oak_planks' 'pref minecraft:oak_planks minecraft:oak_planks' 'pref minecraft:iron_ore raw' 'pref minecraft:redstone raw' 'item70 2' expand 'pause 4' 'move 450 27' dump
+cp "$d/plan.json" "$d/half.json"
+for n in 5 6 7;do
+ python3 ctrl "$d" "palette71 $n" "shot me$n" 'hover minecraft:iron_ingot' "shot focus$n" 'move 450 27' 'preview71 minecraft:iron_ingot' "shot furnace$n" 'pause 0.21' "shot fire$n" back
+done
+python3 ctrl "$d" 'item70 0' 'pause 1' 'move 450 27' dump 'shot full' 
+python3 ctrl "$d" stop

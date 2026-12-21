@@ -1,0 +1,178 @@
+PASS 1 one grouped input
+PASS 2 shared batch
+PASS 3 one producer, two consumers
+PASS 4 round up
+PASS 5 reserve exact before grouped
+PASS 6 co-products same recipe
+PASS 7 credit byproduct to another chain
+PASS 8 chance does not inflate attempts
+PASS 9 unknown chance
+PASS 10 no guaranteed random credit
+PASS 11 cycle, full path and independent sibling
+PASS 12 self loop
+PASS 13 reusable tool, returned container and fluid
+PASS 14 surplus fills only one alternative after exact demand
+PASS 15 partial stock before batch rounding
+PASS 16 optional output on same item doesn't increase base yield
+PASS 17 non-numeric chance stays unknown
+PASS 18 one existing die, no copy loop
+PASS 19 use mined metal, not decompression
+PASS 20 wait for explicit choice
+PASS 21 unavailable choice
+PASS 22 lock transitive including root
+PASS 23 secret ingredients absent
+PASS 24 independent branch remains available
+PASS 25 sufficient stock removes blocked path
+PASS 26 partial stock still blocked
+PASS 27 alternative bypasses lock
+PASS 28 unlock recomputes demand
+PASS 29 energy across two machines
+PASS 30 fractional costs and outputs kept separate
+PASS 31 independent category switch
+PASS 32 no costs from locked machine
+PASS 33 inventory at root
+PASS 34 both users of a locked item and their consumers
+PASS 35 one remaining lock keeps only its own chain blocked
+PASS 36 locked co-product also blocks its consumer
+PASS 37 unlocked co-product counted once
+PASS 38 one piston leaves one plank
+PASS 39 no excess for exact batches
+PASS 40 stock reserved before surplus
+PASS 41 ignore old inventory
+PASS 42 target batch extra
+PASS 43 shared production consumes full batch
+PASS 44 group only credited once
+PASS 45 return containers less usage
+PASS 46 only deterministic surplus and fluid
+PASS 47 no hidden outputs
+PASS 48 no propagated locked batch
+PASS 49 independent surplus despite loop
+PASS 50 two goals, one batch
+PASS 51 common node linked to both consumers
+PASS 52 same stock cannot be reused
+PASS 53 stock covers all
+PASS 54 goal consumed by another goal
+PASS 55 fluid and solid share machine
+PASS 56 loop in separate goal
+PASS 57 lock isolated
+PASS 58 co-product between goals
+PASS 59 stock on goal before downstream demand
+PASS 60 reject empty project
+PASS 61 reject zero order
+PASS 62 HUD weighted equally per goal
+PASS 63 HUD missing materials
+PASS 64 HUD runs
+PASS 65 HUD target progress
+PASS 66 HUD stock
+PASS 67 HUD summary
+PASS 68 HUD missing source data
+PASS 69 HUD stage concealment
+PASS 70 HUD cycle warning
+PASS 71 HUD unfinished
+PASS 72 HUD completed
+PASS 73 reserve grouped variants only once
+PASS 74 next project sees no duplicated stock
+PASS 75 locations of alternatives
+PASS 76 reservations skip previous orders
+PASS 77 priority is deterministic
+PASS 78 fluid lookup
+PASS 79 large count safe
+PASS 80 no duplicate stock in separate orders
+PASS 81 large network items
+PASS 1 40 of 100 count once
+PASS 2 same amount after sorting stacks
+PASS 3 partial deposit
+PASS 4 deposit retains credit
+PASS 5 8 stored plus 4 carried
+PASS 6 remaining components before raw balance
+PASS 7 smaller order
+PASS 8 larger order
+PASS 9 remove mark
+PASS 10 held plus linked storage
+PASS 11 partial move into linked storage
+PASS 12 complete move into linked storage
+PASS 13 larger linked stock after deposit
+PASS 14 marks only
+PASS 15 two branches one credit
+PASS 16 five stages with two complete plus half
+PASS 17 all complete
+PASS 18 empty progress
+PASS 19 completed links to both consumers
+PASS 20 coalesced branch inventory
+PASS 21 partial not ready
+PASS 1 partial return delayed storage
+PASS 2 full return delayed bag
+PASS 3 new production remains independent
+PASS 4 stations without aggregate
+PASS 5 duplicate viewer entry
+PASS 6 favorite first
+PASS 7 conceal station
+PASS 8 blocked entry
+PASS 9 grid station canonicalization
+PASS 10 selected page
+PASS 11 preferred station
+PASS 12 clamp restored page
+PASS 13 stale cursor
+PASS 14 no recipes
+PASS 15 unique theme 0
+PASS 16 preserve layout 0
+PASS 17 distinct foreground 0
+PASS 18 unique theme 1
+PASS 19 preserve layout 1
+PASS 20 distinct foreground 1
+PASS 21 unique theme 2
+PASS 22 preserve layout 2
+PASS 23 distinct foreground 2
+PASS 24 unique theme 3
+PASS 25 preserve layout 3
+PASS 26 distinct foreground 3
+PASS 27 unique theme 4
+PASS 28 preserve layout 4
+PASS 29 distinct foreground 4
+PASS 30 unique theme 5
+PASS 31 preserve layout 5
+PASS 32 distinct foreground 5
+PASS 33 unique theme 6
+PASS 34 preserve layout 6
+PASS 35 distinct foreground 6
+PASS 36 unique theme 7
+PASS 37 preserve layout 7
+PASS 38 distinct foreground 7
+PASS 39 official Quartz
+PASS 40 ME defaults to Quartz
+PASS 41 layout survives migration
+PASS 42 custom graphite preserved
+PASS 43 edited preview preserved
+PASS 44 stable profile 0
+PASS 45 stable profile 1
+PASS 46 stable profile 2
+PASS 47 stable profile 3
+PASS 48 stable profile 4
+PASS 49 stable profile 5
+PASS 50 stable profile 6
+PASS 51 stable profile 7
+PASS 52 initial overlap
+PASS 53 manual deposit
+PASS 54 linked deposit
+PASS 55 partial withdrawal
+PASS 56 complete withdrawal
+PASS 57 additional ingot
+PASS 58 separate manual stock
+PASS 59 saturating counts
+PASS 60 5150 splits of the same stock
+PASS 1 compact icons contained at 10 to 75 percent, 264 sizes
+PASS 2 snap in both quadrants
+PASS 3 east
+PASS 4 west
+PASS 5 south
+PASS 6 north
+PASS 7 rigid nearest placement
+PASS 8 400 deterministic groups, nearest empty grid spot
+PASS 9 shared upstream depth beside a cycle
+PASS 10 highlight downstream
+PASS 11 folded branch
+PASS 12 95 transition positions, direction 0
+PASS 13 95 transition positions, direction 1
+PASS 14 95 transition positions, direction 2
+PASS 15 95 transition positions, direction 3
+PASS 5000 single and 5000 multi-goal DAG cases with reversed order, seed 1201211. Demand, stock, runs, raw, surplus.

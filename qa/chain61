@@ -1,0 +1,4 @@
+set -eu
+d=$1
+python3 ctrl $d start 'world prepare' remember hide 'request 2' 'world test-make' 'world test-drawers' 'pause 5' 'world test-fill' 'world test-load' 'world test-box' 'pause 1' 'stock drawer' 'shot drawer' close 'world test-liquid' 'pause 1' 'stock liquid' 'shot liquid' close 'world test-terminal' 'pause 1.5' 'stock combined' close show 'click 158 481' 'move 46 49' 'shot merged' back hide 'world test-inspect' 'world test-bus' 'pause 6' 'world test-inspect' 'stock bus' show 'click 158 481' 'move 46 49' 'shot protected' back hide 'priority 1' 'pause 1' 'stock local'
+python3 ctrl "$d" 'request 4' 'pause 1' 'world test-liquid' close 'world test-terminal' 'pause 2' 'stock hidden' close show 'click 158 481' 'move 46 49' 'shot fallback' back hide 'world test-box' 'pause 1' 'stock seen' close 'world test-off' 'pause 5' 'stock nobattery' 'world test-on' 'pause 6' 'stock powered'

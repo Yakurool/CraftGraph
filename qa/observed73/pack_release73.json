@@ -1,0 +1,1443 @@
+{
+  "raw_iron": {
+    "root": "minecraft:raw_iron",
+    "goals": {
+      "minecraft:raw_iron": 1
+    },
+    "need": {
+      "minecraft:raw_iron": 1,
+      "minecraft:iron_ore": 1
+    },
+    "taken": {},
+    "raw": {},
+    "leftover": {},
+    "random": [],
+    "locked": {},
+    "cycles": [],
+    "pending": [
+      "minecraft:iron_ore"
+    ],
+    "steps": {
+      "craftgraph:block_drop/minecraft:iron_ore/minecraft:raw_iron#8ca86e12-471a-3c61-ad8c-427a2227dd78": {
+        "id": "craftgraph:block_drop/minecraft:iron_ore/minecraft:raw_iron#8ca86e12-471a-3c61-ad8c-427a2227dd78",
+        "method": "Добыча блока",
+        "station": "minecraft:stone_pickaxe",
+        "grid": false,
+        "inputs": [
+          {
+            "key": "minecraft:iron_ore",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:raw_iron",
+            "count": 1,
+            "chance": 1.0
+          }
+        ]
+      }
+    },
+    "dir": 0,
+    "count": 1,
+    "dx": 565.3,
+    "dy": 212.3,
+    "zoom": 1.3,
+    "tabs": [
+      "ae2:item_storage_cell_64k",
+      "minecraft:raw_iron"
+    ],
+    "expanded": [
+      "craftgraph:block_drop/minecraft:iron_ore/minecraft:raw_iron#8ca86e12-471a-3c61-ad8c-427a2227dd78"
+    ],
+    "cards": {
+      "craftgraph:block_drop/minecraft:iron_ore/minecraft:raw_iron#8ca86e12-471a-3c61-ad8c-427a2227dd78": {
+        "id": "craftgraph:block_drop/minecraft:iron_ore/minecraft:raw_iron#8ca86e12-471a-3c61-ad8c-427a2227dd78",
+        "key": "minecraft:raw_iron",
+        "x": -132,
+        "y": -27,
+        "w": 218,
+        "h": 132
+      },
+      "raw/minecraft:iron_ore": {
+        "id": "raw/minecraft:iron_ore",
+        "key": "minecraft:iron_ore",
+        "x": -398,
+        "y": -27,
+        "w": 132,
+        "h": 55
+      }
+    },
+    "incomplete": false,
+    "runs": {
+      "craftgraph:block_drop/minecraft:iron_ore/minecraft:raw_iron#8ca86e12-471a-3c61-ad8c-427a2227dd78": 1
+    }
+  },
+  "flint": {
+    "root": "minecraft:flint",
+    "goals": {
+      "minecraft:flint": 1
+    },
+    "need": {
+      "minecraft:flint": 1
+    },
+    "taken": {},
+    "raw": {},
+    "leftover": {},
+    "random": [],
+    "locked": {},
+    "cycles": [],
+    "pending": [
+      "minecraft:flint"
+    ],
+    "steps": {},
+    "dir": 0,
+    "count": 1,
+    "dx": 448.3,
+    "dy": 262.35,
+    "zoom": 1.3,
+    "tabs": [
+      "ae2:item_storage_cell_64k",
+      "minecraft:raw_iron",
+      "minecraft:flint"
+    ],
+    "expanded": [],
+    "cards": {
+      "raw/minecraft:flint": {
+        "id": "raw/minecraft:flint",
+        "key": "minecraft:flint",
+        "x": -132,
+        "y": -27,
+        "w": 132,
+        "h": 55
+      }
+    },
+    "incomplete": false,
+    "runs": {}
+  },
+  "clay_ball": {
+    "root": "minecraft:clay_ball",
+    "goals": {
+      "minecraft:clay_ball": 1
+    },
+    "need": {
+      "minecraft:clay_ball": 1,
+      "minecraft:clay": 1
+    },
+    "taken": {},
+    "raw": {},
+    "leftover": {
+      "minecraft:clay_ball": 3
+    },
+    "random": [],
+    "locked": {},
+    "cycles": [],
+    "pending": [
+      "minecraft:clay"
+    ],
+    "steps": {
+      "craftgraph:block_drop/minecraft:clay/minecraft:clay_ball#92368b35-1906-3423-bc25-e300937859e5": {
+        "id": "craftgraph:block_drop/minecraft:clay/minecraft:clay_ball#92368b35-1906-3423-bc25-e300937859e5",
+        "method": "Добыча блока",
+        "station": "minecraft:iron_shovel",
+        "grid": false,
+        "inputs": [
+          {
+            "key": "minecraft:clay",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:clay_ball",
+            "count": 4,
+            "chance": 1.0
+          }
+        ]
+      }
+    },
+    "dir": 0,
+    "count": 1,
+    "dx": 565.3,
+    "dy": 212.3,
+    "zoom": 1.3,
+    "tabs": [
+      "ae2:item_storage_cell_64k",
+      "minecraft:raw_iron",
+      "minecraft:flint",
+      "minecraft:clay_ball"
+    ],
+    "expanded": [
+      "craftgraph:block_drop/minecraft:clay/minecraft:clay_ball#92368b35-1906-3423-bc25-e300937859e5"
+    ],
+    "cards": {
+      "craftgraph:block_drop/minecraft:clay/minecraft:clay_ball#92368b35-1906-3423-bc25-e300937859e5": {
+        "id": "craftgraph:block_drop/minecraft:clay/minecraft:clay_ball#92368b35-1906-3423-bc25-e300937859e5",
+        "key": "minecraft:clay_ball",
+        "x": -132,
+        "y": -27,
+        "w": 218,
+        "h": 132
+      },
+      "raw/minecraft:clay": {
+        "id": "raw/minecraft:clay",
+        "key": "minecraft:clay",
+        "x": -398,
+        "y": -27,
+        "w": 132,
+        "h": 55
+      }
+    },
+    "incomplete": false,
+    "runs": {
+      "craftgraph:block_drop/minecraft:clay/minecraft:clay_ball#92368b35-1906-3423-bc25-e300937859e5": 1
+    }
+  },
+  "oak_sapling": {
+    "root": "minecraft:oak_sapling",
+    "goals": {
+      "minecraft:oak_sapling": 1
+    },
+    "need": {
+      "minecraft:oak_sapling": 1,
+      "minecraft:oak_leaves": 1
+    },
+    "taken": {},
+    "raw": {},
+    "leftover": {},
+    "random": [
+      "minecraft:oak_sapling"
+    ],
+    "locked": {},
+    "cycles": [],
+    "pending": [
+      "minecraft:oak_leaves"
+    ],
+    "steps": {
+      "craftgraph:block_drop/minecraft:oak_leaves/minecraft:oak_sapling#cac0a1dd-8c99-3a80-9e7a-172f874774c5": {
+        "id": "craftgraph:block_drop/minecraft:oak_leaves/minecraft:oak_sapling#cac0a1dd-8c99-3a80-9e7a-172f874774c5",
+        "method": "Добыча блока",
+        "station": "",
+        "grid": false,
+        "inputs": [
+          {
+            "key": "minecraft:oak_leaves",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:oak_sapling",
+            "count": 1,
+            "chance": -1.0
+          }
+        ]
+      }
+    },
+    "dir": 0,
+    "count": 1,
+    "dx": 565.3,
+    "dy": 212.3,
+    "zoom": 1.3,
+    "tabs": [
+      "ae2:item_storage_cell_64k",
+      "minecraft:raw_iron",
+      "minecraft:flint",
+      "minecraft:clay_ball",
+      "minecraft:oak_sapling"
+    ],
+    "expanded": [
+      "craftgraph:block_drop/minecraft:oak_leaves/minecraft:oak_sapling#cac0a1dd-8c99-3a80-9e7a-172f874774c5"
+    ],
+    "cards": {
+      "craftgraph:block_drop/minecraft:oak_leaves/minecraft:oak_sapling#cac0a1dd-8c99-3a80-9e7a-172f874774c5": {
+        "id": "craftgraph:block_drop/minecraft:oak_leaves/minecraft:oak_sapling#cac0a1dd-8c99-3a80-9e7a-172f874774c5",
+        "key": "minecraft:oak_sapling",
+        "x": -132,
+        "y": -27,
+        "w": 218,
+        "h": 132
+      },
+      "raw/minecraft:oak_leaves": {
+        "id": "raw/minecraft:oak_leaves",
+        "key": "minecraft:oak_leaves",
+        "x": -398,
+        "y": -27,
+        "w": 132,
+        "h": 55
+      }
+    },
+    "incomplete": false,
+    "runs": {
+      "craftgraph:block_drop/minecraft:oak_leaves/minecraft:oak_sapling#cac0a1dd-8c99-3a80-9e7a-172f874774c5": 1
+    }
+  },
+  "direct": {
+    "root": "minecraft:raw_iron",
+    "goals": {
+      "minecraft:raw_iron": 1
+    },
+    "need": {
+      "minecraft:raw_iron": 1,
+      "minecraft:iron_ore": 1
+    },
+    "taken": {},
+    "raw": {},
+    "leftover": {},
+    "random": [],
+    "locked": {},
+    "cycles": [],
+    "pending": [
+      "minecraft:iron_ore"
+    ],
+    "steps": {
+      "craftgraph:block_drop/minecraft:iron_ore/minecraft:raw_iron#8ca86e12-471a-3c61-ad8c-427a2227dd78": {
+        "id": "craftgraph:block_drop/minecraft:iron_ore/minecraft:raw_iron#8ca86e12-471a-3c61-ad8c-427a2227dd78",
+        "method": "Добыча блока",
+        "station": "minecraft:stone_pickaxe",
+        "grid": false,
+        "inputs": [
+          {
+            "key": "minecraft:iron_ore",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:raw_iron",
+            "count": 1,
+            "chance": 1.0
+          }
+        ]
+      }
+    },
+    "dir": 0,
+    "count": 1,
+    "dx": 621.2,
+    "dy": 263.0,
+    "zoom": 1.3,
+    "tabs": [
+      "minecraft:raw_iron"
+    ],
+    "expanded": [
+      "craftgraph:block_drop/minecraft:iron_ore/minecraft:raw_iron#8ca86e12-471a-3c61-ad8c-427a2227dd78"
+    ],
+    "cards": {
+      "craftgraph:block_drop/minecraft:iron_ore/minecraft:raw_iron#8ca86e12-471a-3c61-ad8c-427a2227dd78": {
+        "id": "craftgraph:block_drop/minecraft:iron_ore/minecraft:raw_iron#8ca86e12-471a-3c61-ad8c-427a2227dd78",
+        "key": "minecraft:raw_iron",
+        "x": -218,
+        "y": -66,
+        "w": 218,
+        "h": 132
+      },
+      "raw/minecraft:iron_ore": {
+        "id": "raw/minecraft:iron_ore",
+        "key": "minecraft:iron_ore",
+        "x": -398,
+        "y": -27,
+        "w": 132,
+        "h": 55
+      }
+    },
+    "incomplete": false,
+    "runs": {
+      "craftgraph:block_drop/minecraft:iron_ore/minecraft:raw_iron#8ca86e12-471a-3c61-ad8c-427a2227dd78": 1
+    }
+  },
+  "Casing": {
+    "root": "continuum2:reality_casing",
+    "goals": {
+      "continuum2:reality_casing": 1
+    },
+    "need": {
+      "continuum2:reality_casing": 1
+    },
+    "taken": {},
+    "raw": {},
+    "leftover": {},
+    "random": [],
+    "locked": {
+      "raw/continuum2:reality_casing": "Проект Дайсона • 50 %"
+    },
+    "cycles": [],
+    "pending": [],
+    "steps": {},
+    "dir": 0,
+    "count": 1,
+    "dx": 474.3,
+    "dy": 263.0,
+    "zoom": 1.3,
+    "tabs": [
+      "continuum2:reality_casing"
+    ],
+    "expanded": [],
+    "cards": {
+      "raw/continuum2:reality_casing": {
+        "id": "raw/continuum2:reality_casing",
+        "key": "continuum2:reality_casing",
+        "x": -172,
+        "y": -52,
+        "w": 172,
+        "h": 104
+      }
+    },
+    "incomplete": false,
+    "runs": {}
+  },
+  "unlock": {
+    "root": "continuum2:reality_casing",
+    "goals": {
+      "continuum2:reality_casing": 1
+    },
+    "need": {
+      "continuum2:reality_casing": 1,
+      "modern_industrialization:quantum_machine_casing": 2,
+      "modern_industrialization:iridium_plate": 4,
+      "dysoncubeproject:beam": 2,
+      "modern_industrialization:tungsten_steel_rod": 6,
+      "modern_industrialization:tungsten_steel_plate": 3
+    },
+    "taken": {},
+    "raw": {},
+    "leftover": {
+      "continuum2:reality_casing": 3,
+      "dysoncubeproject:beam": 6
+    },
+    "random": [],
+    "locked": {},
+    "cycles": [],
+    "pending": [
+      "modern_industrialization:quantum_machine_casing",
+      "modern_industrialization:iridium_plate",
+      "modern_industrialization:tungsten_steel_rod",
+      "modern_industrialization:tungsten_steel_plate"
+    ],
+    "steps": {
+      "ftb:efab/mk3/reality_casing#3028f2ed-c0dc-3eeb-a240-6ae3deef34c3": {
+        "id": "ftb:efab/mk3/reality_casing#3028f2ed-c0dc-3eeb-a240-6ae3deef34c3",
+        "method": "Entangled Fabricator Mk III",
+        "station": "modern_industrialization:efab_mk3",
+        "grid": false,
+        "inputs": [
+          {
+            "key": "modern_industrialization:quantum_machine_casing",
+            "count": 2,
+            "cell": 0,
+            "tool": false
+          },
+          {
+            "key": "modern_industrialization:iridium_plate",
+            "count": 4,
+            "cell": 1,
+            "tool": false
+          },
+          {
+            "key": "dysoncubeproject:beam",
+            "count": 2,
+            "cell": 2,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "continuum2:reality_casing",
+            "count": 4,
+            "chance": 1.0
+          }
+        ]
+      },
+      "ftb:dysoncubeproject/beam_iv#79007c14-231f-3c16-b8b8-f19eee7600e9": {
+        "id": "ftb:dysoncubeproject/beam_iv#79007c14-231f-3c16-b8b8-f19eee7600e9",
+        "method": "Верстак",
+        "station": "minecraft:crafting_table",
+        "grid": true,
+        "inputs": [
+          {
+            "key": "modern_industrialization:tungsten_steel_rod",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          },
+          {
+            "key": "modern_industrialization:tungsten_steel_plate",
+            "count": 1,
+            "cell": 1,
+            "tool": false
+          },
+          {
+            "key": "modern_industrialization:tungsten_steel_rod",
+            "count": 1,
+            "cell": 2,
+            "tool": false
+          },
+          {
+            "key": "modern_industrialization:tungsten_steel_rod",
+            "count": 1,
+            "cell": 3,
+            "tool": false
+          },
+          {
+            "key": "modern_industrialization:tungsten_steel_plate",
+            "count": 1,
+            "cell": 4,
+            "tool": false
+          },
+          {
+            "key": "modern_industrialization:tungsten_steel_rod",
+            "count": 1,
+            "cell": 5,
+            "tool": false
+          },
+          {
+            "key": "modern_industrialization:tungsten_steel_rod",
+            "count": 1,
+            "cell": 6,
+            "tool": false
+          },
+          {
+            "key": "modern_industrialization:tungsten_steel_plate",
+            "count": 1,
+            "cell": 7,
+            "tool": false
+          },
+          {
+            "key": "modern_industrialization:tungsten_steel_rod",
+            "count": 1,
+            "cell": 8,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "dysoncubeproject:beam",
+            "count": 8,
+            "chance": 1.0
+          }
+        ]
+      }
+    },
+    "dir": 0,
+    "count": 1,
+    "dx": 474.3,
+    "dy": 263.0,
+    "zoom": 1.3,
+    "tabs": [
+      "continuum2:reality_casing"
+    ],
+    "expanded": [],
+    "cards": {
+      "ftb:efab/mk3/reality_casing#3028f2ed-c0dc-3eeb-a240-6ae3deef34c3": {
+        "id": "ftb:efab/mk3/reality_casing#3028f2ed-c0dc-3eeb-a240-6ae3deef34c3",
+        "key": "continuum2:reality_casing",
+        "x": -229,
+        "y": -93,
+        "w": 229,
+        "h": 186
+      }
+    },
+    "incomplete": false,
+    "runs": {
+      "ftb:efab/mk3/reality_casing#3028f2ed-c0dc-3eeb-a240-6ae3deef34c3": 1,
+      "ftb:dysoncubeproject/beam_iv#79007c14-231f-3c16-b8b8-f19eee7600e9": 1
+    }
+  },
+  "relock": {
+    "root": "continuum2:reality_casing",
+    "goals": {
+      "continuum2:reality_casing": 1
+    },
+    "need": {
+      "continuum2:reality_casing": 1
+    },
+    "taken": {},
+    "raw": {},
+    "leftover": {},
+    "random": [],
+    "locked": {
+      "raw/continuum2:reality_casing": "Проект Дайсона • 50 %"
+    },
+    "cycles": [],
+    "pending": [],
+    "steps": {},
+    "dir": 0,
+    "count": 1,
+    "dx": 474.3,
+    "dy": 263.0,
+    "zoom": 1.3,
+    "tabs": [
+      "continuum2:reality_casing"
+    ],
+    "expanded": [],
+    "cards": {
+      "raw/continuum2:reality_casing": {
+        "id": "raw/continuum2:reality_casing",
+        "key": "continuum2:reality_casing",
+        "x": -172,
+        "y": -52,
+        "w": 172,
+        "h": 104
+      }
+    },
+    "incomplete": false,
+    "runs": {}
+  },
+  "Cell": {
+    "root": "ae2:item_storage_cell_64k",
+    "goals": {
+      "ae2:item_storage_cell_64k": 1
+    },
+    "need": {
+      "ae2:item_storage_cell_64k": 1,
+      "ae2:quartz_glass": 18,
+      "modern_industrialization:copper_fine_wire": 3,
+      "modern_industrialization:aluminum_plate": 2,
+      "modern_industrialization:copper_wire": 2,
+      "ae2:cell_component_64k": 1,
+      "modern_industrialization:resistor": 3,
+      "modern_industrialization:certus_quartz_dust": 25,
+      "group/0f5d727d-5c25-39e4-8b0c-8d3b719b65f8": 20,
+      "modern_industrialization:copper_plate": 1,
+      "ae2:calculation_processor": 13,
+      "ae2:cell_component_16k": 3,
+      "modern_industrialization:random_access_memory": 1,
+      "ae2:printed_calculation_processor": 13,
+      "ae2:printed_silicon": 52,
+      "fluid/modern_industrialization:molten_redstone": 3600,
+      "ae2:cell_component_4k": 9,
+      "modern_industrialization:capacitor": 144,
+      "ae2:cell_component_1k": 27,
+      "group/86d405ae-357f-350f-b7f3-dffbe59f09df": 108,
+      "ae2:logic_processor": 27,
+      "ae2:printed_logic_processor": 27,
+      "modern_industrialization:silicon_wafer": 1,
+      "modern_industrialization:antimony_dust": 1,
+      "modern_industrialization:aluminum_dust": 1,
+      "fluid/modern_industrialization:argon": 250,
+      "fluid/modern_industrialization:styrene_butadiene_rubber": 500
+    },
+    "taken": {},
+    "raw": {
+      "group/0f5d727d-5c25-39e4-8b0c-8d3b719b65f8": 20,
+      "group/86d405ae-357f-350f-b7f3-dffbe59f09df": 108
+    },
+    "leftover": {
+      "ae2:quartz_glass": 2,
+      "modern_industrialization:copper_fine_wire": 1,
+      "modern_industrialization:random_access_memory": 1
+    },
+    "random": [],
+    "locked": {},
+    "cycles": [],
+    "pending": [
+      "modern_industrialization:certus_quartz_dust",
+      "modern_industrialization:copper_plate",
+      "modern_industrialization:aluminum_plate",
+      "ae2:printed_calculation_processor",
+      "ae2:printed_silicon",
+      "fluid/modern_industrialization:molten_redstone",
+      "modern_industrialization:capacitor",
+      "ae2:printed_logic_processor",
+      "modern_industrialization:silicon_wafer",
+      "modern_industrialization:antimony_dust",
+      "modern_industrialization:aluminum_dust",
+      "fluid/modern_industrialization:argon",
+      "fluid/modern_industrialization:styrene_butadiene_rubber",
+      "modern_industrialization:resistor"
+    ],
+    "steps": {
+      "ftb:ae2_me/ae2_item_storage_cell_64k#df7c663f-27a0-3d30-b981-d535fe8e647c": {
+        "id": "ftb:ae2_me/ae2_item_storage_cell_64k#df7c663f-27a0-3d30-b981-d535fe8e647c",
+        "method": "Сборочно-монтажная установка",
+        "station": "modern_industrialization:assembler",
+        "grid": false,
+        "inputs": [
+          {
+            "key": "ae2:quartz_glass",
+            "count": 2,
+            "cell": 0,
+            "tool": false
+          },
+          {
+            "key": "modern_industrialization:copper_fine_wire",
+            "count": 3,
+            "cell": 1,
+            "tool": false
+          },
+          {
+            "key": "modern_industrialization:aluminum_plate",
+            "count": 2,
+            "cell": 2,
+            "tool": false
+          },
+          {
+            "key": "modern_industrialization:copper_wire",
+            "count": 1,
+            "cell": 3,
+            "tool": false
+          },
+          {
+            "key": "ae2:cell_component_64k",
+            "count": 1,
+            "cell": 4,
+            "tool": false
+          },
+          {
+            "key": "modern_industrialization:resistor",
+            "count": 3,
+            "cell": 5,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "ae2:item_storage_cell_64k",
+            "count": 1,
+            "chance": 1.0
+          }
+        ]
+      },
+      "ae2:decorative/quartz_glass#3ce5d615-ee06-3222-a81e-db3354678263": {
+        "id": "ae2:decorative/quartz_glass#3ce5d615-ee06-3222-a81e-db3354678263",
+        "method": "Верстак",
+        "station": "minecraft:crafting_table",
+        "grid": true,
+        "inputs": [
+          {
+            "key": "modern_industrialization:certus_quartz_dust",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          },
+          {
+            "key": "group/0f5d727d-5c25-39e4-8b0c-8d3b719b65f8",
+            "count": 1,
+            "cell": 1,
+            "tool": false
+          },
+          {
+            "key": "modern_industrialization:certus_quartz_dust",
+            "count": 1,
+            "cell": 2,
+            "tool": false
+          },
+          {
+            "key": "group/0f5d727d-5c25-39e4-8b0c-8d3b719b65f8",
+            "count": 1,
+            "cell": 3,
+            "tool": false
+          },
+          {
+            "key": "modern_industrialization:certus_quartz_dust",
+            "count": 1,
+            "cell": 4,
+            "tool": false
+          },
+          {
+            "key": "group/0f5d727d-5c25-39e4-8b0c-8d3b719b65f8",
+            "count": 1,
+            "cell": 5,
+            "tool": false
+          },
+          {
+            "key": "modern_industrialization:certus_quartz_dust",
+            "count": 1,
+            "cell": 6,
+            "tool": false
+          },
+          {
+            "key": "group/0f5d727d-5c25-39e4-8b0c-8d3b719b65f8",
+            "count": 1,
+            "cell": 7,
+            "tool": false
+          },
+          {
+            "key": "modern_industrialization:certus_quartz_dust",
+            "count": 1,
+            "cell": 8,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "ae2:quartz_glass",
+            "count": 4,
+            "chance": 1.0
+          }
+        ]
+      },
+      "modern_industrialization:materials/copper/wiremill/fine_wire#a95f4ccc-4920-3f28-b0c0-55543d97b932": {
+        "id": "modern_industrialization:materials/copper/wiremill/fine_wire#a95f4ccc-4920-3f28-b0c0-55543d97b932",
+        "method": "Проволочно-прокатный механизм",
+        "station": "modern_industrialization:steel_wiremill",
+        "grid": false,
+        "inputs": [
+          {
+            "key": "modern_industrialization:copper_wire",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "modern_industrialization:copper_fine_wire",
+            "count": 4,
+            "chance": 1.0
+          }
+        ]
+      },
+      "ftb:unification/modern_industrialization/wiremill/plate_to_wire/copper#0fa868c3-78f1-3936-b461-195b555387e8": {
+        "id": "ftb:unification/modern_industrialization/wiremill/plate_to_wire/copper#0fa868c3-78f1-3936-b461-195b555387e8",
+        "method": "Проволочно-прокатный механизм",
+        "station": "modern_industrialization:steel_wiremill",
+        "grid": false,
+        "inputs": [
+          {
+            "key": "modern_industrialization:copper_plate",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "modern_industrialization:copper_wire",
+            "count": 2,
+            "chance": 1.0
+          }
+        ]
+      },
+      "ftb:ae2_me/ae2_cell_component_64k#a4f96d92-010c-3916-b2a1-f80c80d61024": {
+        "id": "ftb:ae2_me/ae2_cell_component_64k#a4f96d92-010c-3916-b2a1-f80c80d61024",
+        "method": "Сборочно-монтажная установка",
+        "station": "modern_industrialization:assembler",
+        "grid": false,
+        "inputs": [
+          {
+            "key": "ae2:quartz_glass",
+            "count": 4,
+            "cell": 0,
+            "tool": false
+          },
+          {
+            "key": "ae2:calculation_processor",
+            "count": 1,
+            "cell": 1,
+            "tool": false
+          },
+          {
+            "key": "ae2:cell_component_16k",
+            "count": 3,
+            "cell": 2,
+            "tool": false
+          },
+          {
+            "key": "modern_industrialization:random_access_memory",
+            "count": 1,
+            "cell": 3,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "ae2:cell_component_64k",
+            "count": 1,
+            "chance": 1.0
+          }
+        ]
+      },
+      "modern_industrialization:compat/ae2/calculation_processor#15796b49-7bab-36e0-88e3-f77d00888bfe": {
+        "id": "modern_industrialization:compat/ae2/calculation_processor#15796b49-7bab-36e0-88e3-f77d00888bfe",
+        "method": "Сборочно-монтажная установка",
+        "station": "modern_industrialization:assembler",
+        "grid": false,
+        "inputs": [
+          {
+            "key": "ae2:printed_calculation_processor",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          },
+          {
+            "key": "ae2:printed_silicon",
+            "count": 1,
+            "cell": 1,
+            "tool": false
+          },
+          {
+            "key": "fluid/modern_industrialization:molten_redstone",
+            "count": 90,
+            "cell": 2,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "ae2:calculation_processor",
+            "count": 1,
+            "chance": 1.0
+          }
+        ]
+      },
+      "ftb:ae2_me/ae2_cell_component_16k#ae073e55-eb89-3997-bfd1-66039b3844d0": {
+        "id": "ftb:ae2_me/ae2_cell_component_16k#ae073e55-eb89-3997-bfd1-66039b3844d0",
+        "method": "Сборочно-монтажная установка",
+        "station": "modern_industrialization:assembler",
+        "grid": false,
+        "inputs": [
+          {
+            "key": "ae2:printed_silicon",
+            "count": 4,
+            "cell": 0,
+            "tool": false
+          },
+          {
+            "key": "ae2:calculation_processor",
+            "count": 1,
+            "cell": 1,
+            "tool": false
+          },
+          {
+            "key": "ae2:cell_component_4k",
+            "count": 3,
+            "cell": 2,
+            "tool": false
+          },
+          {
+            "key": "ae2:quartz_glass",
+            "count": 1,
+            "cell": 3,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "ae2:cell_component_16k",
+            "count": 1,
+            "chance": 1.0
+          }
+        ]
+      },
+      "ftb:ae2_me/ae2_cell_component_4k#dfaaf4fa-2809-3020-a1d6-474a5ca36735": {
+        "id": "ftb:ae2_me/ae2_cell_component_4k#dfaaf4fa-2809-3020-a1d6-474a5ca36735",
+        "method": "Сборочно-монтажная установка",
+        "station": "modern_industrialization:assembler",
+        "grid": false,
+        "inputs": [
+          {
+            "key": "modern_industrialization:capacitor",
+            "count": 4,
+            "cell": 0,
+            "tool": false
+          },
+          {
+            "key": "ae2:calculation_processor",
+            "count": 1,
+            "cell": 1,
+            "tool": false
+          },
+          {
+            "key": "ae2:cell_component_1k",
+            "count": 3,
+            "cell": 2,
+            "tool": false
+          },
+          {
+            "key": "ae2:quartz_glass",
+            "count": 1,
+            "cell": 3,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "ae2:cell_component_4k",
+            "count": 1,
+            "chance": 1.0
+          }
+        ]
+      },
+      "ftb:ae2_me/ae2_cell_component_1k#08351682-49e4-3904-874d-6802bcbfb04f": {
+        "id": "ftb:ae2_me/ae2_cell_component_1k#08351682-49e4-3904-874d-6802bcbfb04f",
+        "method": "Сборочно-монтажная установка",
+        "station": "modern_industrialization:assembler",
+        "grid": false,
+        "inputs": [
+          {
+            "key": "modern_industrialization:capacitor",
+            "count": 4,
+            "cell": 0,
+            "tool": false
+          },
+          {
+            "key": "group/86d405ae-357f-350f-b7f3-dffbe59f09df",
+            "count": 4,
+            "cell": 1,
+            "tool": false
+          },
+          {
+            "key": "ae2:logic_processor",
+            "count": 1,
+            "cell": 2,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "ae2:cell_component_1k",
+            "count": 1,
+            "chance": 1.0
+          }
+        ]
+      },
+      "modern_industrialization:compat/ae2/logic_processor#e9c8508e-7efd-3510-9935-5d2f3f04f1e4": {
+        "id": "modern_industrialization:compat/ae2/logic_processor#e9c8508e-7efd-3510-9935-5d2f3f04f1e4",
+        "method": "Сборочно-монтажная установка",
+        "station": "modern_industrialization:assembler",
+        "grid": false,
+        "inputs": [
+          {
+            "key": "ae2:printed_logic_processor",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          },
+          {
+            "key": "ae2:printed_silicon",
+            "count": 1,
+            "cell": 1,
+            "tool": false
+          },
+          {
+            "key": "fluid/modern_industrialization:molten_redstone",
+            "count": 90,
+            "cell": 2,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "ae2:logic_processor",
+            "count": 1,
+            "chance": 1.0
+          }
+        ]
+      },
+      "modern_industrialization:electric_age/component/chemical_reactor/random_acces_memory#c706c488-b084-3562-b703-97903c725e6b": {
+        "id": "modern_industrialization:electric_age/component/chemical_reactor/random_acces_memory#c706c488-b084-3562-b703-97903c725e6b",
+        "method": "Химический реактор",
+        "station": "modern_industrialization:chemical_reactor",
+        "grid": false,
+        "inputs": [
+          {
+            "key": "modern_industrialization:silicon_wafer",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          },
+          {
+            "key": "modern_industrialization:antimony_dust",
+            "count": 1,
+            "cell": 1,
+            "tool": false
+          },
+          {
+            "key": "modern_industrialization:aluminum_dust",
+            "count": 1,
+            "cell": 2,
+            "tool": false
+          },
+          {
+            "key": "fluid/modern_industrialization:argon",
+            "count": 250,
+            "cell": 3,
+            "tool": false
+          },
+          {
+            "key": "fluid/modern_industrialization:styrene_butadiene_rubber",
+            "count": 500,
+            "cell": 4,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "modern_industrialization:random_access_memory",
+            "count": 2,
+            "chance": 1.0
+          }
+        ]
+      }
+    },
+    "dir": 0,
+    "count": 1,
+    "dx": 515.9,
+    "dy": 263.0,
+    "zoom": 1.3,
+    "tabs": [
+      "ae2:item_storage_cell_64k"
+    ],
+    "expanded": [],
+    "cards": {
+      "ftb:ae2_me/ae2_item_storage_cell_64k#df7c663f-27a0-3d30-b981-d535fe8e647c": {
+        "id": "ftb:ae2_me/ae2_item_storage_cell_64k#df7c663f-27a0-3d30-b981-d535fe8e647c",
+        "key": "ae2:item_storage_cell_64k",
+        "x": -236,
+        "y": -75,
+        "w": 236,
+        "h": 150
+      }
+    },
+    "incomplete": false,
+    "runs": {
+      "ftb:ae2_me/ae2_item_storage_cell_64k#df7c663f-27a0-3d30-b981-d535fe8e647c": 1,
+      "ae2:decorative/quartz_glass#3ce5d615-ee06-3222-a81e-db3354678263": 5,
+      "modern_industrialization:materials/copper/wiremill/fine_wire#a95f4ccc-4920-3f28-b0c0-55543d97b932": 1,
+      "ftb:unification/modern_industrialization/wiremill/plate_to_wire/copper#0fa868c3-78f1-3936-b461-195b555387e8": 1,
+      "ftb:ae2_me/ae2_cell_component_64k#a4f96d92-010c-3916-b2a1-f80c80d61024": 1,
+      "modern_industrialization:compat/ae2/calculation_processor#15796b49-7bab-36e0-88e3-f77d00888bfe": 13,
+      "ftb:ae2_me/ae2_cell_component_16k#ae073e55-eb89-3997-bfd1-66039b3844d0": 3,
+      "modern_industrialization:electric_age/component/chemical_reactor/random_acces_memory#c706c488-b084-3562-b703-97903c725e6b": 1,
+      "ftb:ae2_me/ae2_cell_component_4k#dfaaf4fa-2809-3020-a1d6-474a5ca36735": 9,
+      "ftb:ae2_me/ae2_cell_component_1k#08351682-49e4-3904-874d-6802bcbfb04f": 27,
+      "modern_industrialization:compat/ae2/logic_processor#e9c8508e-7efd-3510-9935-5d2f3f04f1e4": 27
+    }
+  },
+  "motor": {
+    "root": "tfmg:electric_motor",
+    "goals": {
+      "tfmg:electric_motor": 1
+    },
+    "need": {
+      "tfmg:electric_motor": 1,
+      "group/72f1c19f-6509-3455-aa2e-b077fdcc17ef": 1,
+      "tfmg:copper_spool{tfmg:spool_amount=>75}": 3,
+      "tfmg:magnet": 3,
+      "tfmg:steel_mechanism": 3,
+      "modern_industrialization:magnetic_alloy_ingot": 3,
+      "modern_industrialization:steel_plate": 3,
+      "createtiers:cogwheel_improved": 3,
+      "modern_industrialization:nickel_plate": 3,
+      "createtiers:large_cogwheel_improved": 3,
+      "modern_industrialization:lead_plate": 3,
+      "tfmg:screw": 3,
+      "tfmg:screwdriver": 1
+    },
+    "taken": {},
+    "raw": {
+      "group/72f1c19f-6509-3455-aa2e-b077fdcc17ef": 1,
+      "tfmg:copper_spool{tfmg:spool_amount=>75}": 3
+    },
+    "leftover": {},
+    "random": [
+      "tfmg:electric_motor",
+      "tfmg:steel_casing",
+      "modern_industrialization:nickel_plate"
+    ],
+    "locked": {},
+    "cycles": [],
+    "pending": [
+      "modern_industrialization:magnetic_alloy_ingot",
+      "modern_industrialization:steel_plate",
+      "createtiers:cogwheel_improved",
+      "modern_industrialization:nickel_plate",
+      "createtiers:large_cogwheel_improved",
+      "modern_industrialization:lead_plate",
+      "tfmg:screw",
+      "tfmg:screwdriver"
+    ],
+    "steps": {
+      "tfmg:sequenced_assembly/motor#977b25e4-2586-317e-9252-a4495d83450b": {
+        "id": "tfmg:sequenced_assembly/motor#977b25e4-2586-317e-9252-a4495d83450b",
+        "method": "Последовательная сборка • циклов за запуск ×3",
+        "station": "create:deployer",
+        "grid": false,
+        "inputs": [
+          {
+            "key": "group/72f1c19f-6509-3455-aa2e-b077fdcc17ef",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          },
+          {
+            "key": "tfmg:copper_spool{tfmg:spool_amount=>75}",
+            "count": 3,
+            "cell": 1,
+            "tool": false
+          },
+          {
+            "key": "tfmg:magnet",
+            "count": 3,
+            "cell": 2,
+            "tool": false
+          },
+          {
+            "key": "tfmg:steel_mechanism",
+            "count": 3,
+            "cell": 3,
+            "tool": false
+          },
+          {
+            "key": "tfmg:screwdriver",
+            "count": 1,
+            "cell": 4,
+            "tool": true
+          }
+        ],
+        "outputs": [
+          {
+            "key": "tfmg:electric_motor",
+            "count": 1,
+            "chance": 0.9375
+          },
+          {
+            "key": "tfmg:steel_casing",
+            "count": 1,
+            "chance": 0.03125
+          },
+          {
+            "key": "modern_industrialization:nickel_plate",
+            "count": 1,
+            "chance": 0.03125
+          }
+        ]
+      },
+      "ftb:modern_industrialization/polarizer/magnet#a39db001-62e3-3531-b769-27752cb9a027": {
+        "id": "ftb:modern_industrialization/polarizer/magnet#a39db001-62e3-3531-b769-27752cb9a027",
+        "method": "Намагничиватель",
+        "station": "modern_industrialization:polarizer",
+        "grid": false,
+        "inputs": [
+          {
+            "key": "modern_industrialization:magnetic_alloy_ingot",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "tfmg:magnet",
+            "count": 1,
+            "chance": 1.0
+          }
+        ]
+      },
+      "ftb:modern_industrialization/assembler/steel_mechanism#083d30ab-7a59-3e2d-baa5-0fdb15825a0c": {
+        "id": "ftb:modern_industrialization/assembler/steel_mechanism#083d30ab-7a59-3e2d-baa5-0fdb15825a0c",
+        "method": "Сборочно-монтажная установка",
+        "station": "modern_industrialization:assembler",
+        "grid": false,
+        "inputs": [
+          {
+            "key": "modern_industrialization:steel_plate",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          },
+          {
+            "key": "createtiers:cogwheel_improved",
+            "count": 1,
+            "cell": 1,
+            "tool": false
+          },
+          {
+            "key": "modern_industrialization:nickel_plate",
+            "count": 1,
+            "cell": 2,
+            "tool": false
+          },
+          {
+            "key": "createtiers:large_cogwheel_improved",
+            "count": 1,
+            "cell": 3,
+            "tool": false
+          },
+          {
+            "key": "modern_industrialization:lead_plate",
+            "count": 1,
+            "cell": 4,
+            "tool": false
+          },
+          {
+            "key": "tfmg:screw",
+            "count": 1,
+            "cell": 5,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "tfmg:steel_mechanism",
+            "count": 1,
+            "chance": 1.0
+          }
+        ]
+      }
+    },
+    "dir": 0,
+    "count": 1,
+    "dx": 323.5,
+    "dy": 184.35000000000002,
+    "zoom": 1.3,
+    "tabs": [
+      "ae2:item_storage_cell_64k",
+      "minecraft:raw_iron",
+      "minecraft:flint",
+      "minecraft:clay_ball",
+      "minecraft:oak_sapling",
+      "tfmg:electric_motor"
+    ],
+    "expanded": [
+      "tfmg:sequenced_assembly/motor#977b25e4-2586-317e-9252-a4495d83450b"
+    ],
+    "cards": {
+      "tfmg:sequenced_assembly/motor#977b25e4-2586-317e-9252-a4495d83450b": {
+        "id": "tfmg:sequenced_assembly/motor#977b25e4-2586-317e-9252-a4495d83450b",
+        "key": "tfmg:electric_motor",
+        "x": -132,
+        "y": -27,
+        "w": 324,
+        "h": 175
+      },
+      "raw/group/72f1c19f-6509-3455-aa2e-b077fdcc17ef": {
+        "id": "raw/group/72f1c19f-6509-3455-aa2e-b077fdcc17ef",
+        "key": "group/72f1c19f-6509-3455-aa2e-b077fdcc17ef",
+        "x": -504,
+        "y": -256,
+        "w": 132,
+        "h": 43
+      },
+      "raw/tfmg:copper_spool{tfmg:spool_amount=>75}": {
+        "id": "raw/tfmg:copper_spool{tfmg:spool_amount=>75}",
+        "key": "tfmg:copper_spool{tfmg:spool_amount=>75}",
+        "x": -504,
+        "y": -195,
+        "w": 132,
+        "h": 43
+      },
+      "ftb:modern_industrialization/polarizer/magnet#a39db001-62e3-3531-b769-27752cb9a027": {
+        "id": "ftb:modern_industrialization/polarizer/magnet#a39db001-62e3-3531-b769-27752cb9a027",
+        "key": "tfmg:magnet",
+        "x": -601,
+        "y": -134,
+        "w": 229,
+        "h": 150
+      },
+      "ftb:modern_industrialization/assembler/steel_mechanism#083d30ab-7a59-3e2d-baa5-0fdb15825a0c": {
+        "id": "ftb:modern_industrialization/assembler/steel_mechanism#083d30ab-7a59-3e2d-baa5-0fdb15825a0c",
+        "key": "tfmg:steel_mechanism",
+        "x": -608,
+        "y": 34,
+        "w": 236,
+        "h": 150
+      },
+      "raw/tfmg:screwdriver": {
+        "id": "raw/tfmg:screwdriver",
+        "key": "tfmg:screwdriver",
+        "x": -504,
+        "y": 202,
+        "w": 132,
+        "h": 55
+      }
+    },
+    "incomplete": false,
+    "runs": {
+      "tfmg:sequenced_assembly/motor#977b25e4-2586-317e-9252-a4495d83450b": 1,
+      "ftb:modern_industrialization/polarizer/magnet#a39db001-62e3-3531-b769-27752cb9a027": 3,
+      "ftb:modern_industrialization/assembler/steel_mechanism#083d30ab-7a59-3e2d-baa5-0fdb15825a0c": 3
+    }
+  },
+  "shard": {
+    "root": "ftb:flint_shard",
+    "goals": {
+      "ftb:flint_shard": 1
+    },
+    "need": {
+      "ftb:flint_shard": 1,
+      "minecraft:gravel": 1
+    },
+    "taken": {},
+    "raw": {},
+    "leftover": {},
+    "random": [
+      "ftb:flint_shard"
+    ],
+    "locked": {},
+    "cycles": [],
+    "pending": [
+      "minecraft:gravel"
+    ],
+    "steps": {
+      "craftgraph:block_drop/minecraft:gravel/ftb:flint_shard#76b1fe5a-bc9a-38fb-b17f-1068a755f3ec": {
+        "id": "craftgraph:block_drop/minecraft:gravel/ftb:flint_shard#76b1fe5a-bc9a-38fb-b17f-1068a755f3ec",
+        "method": "Добыча блока",
+        "station": "minecraft:iron_shovel",
+        "grid": false,
+        "inputs": [
+          {
+            "key": "minecraft:gravel",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "ftb:flint_shard",
+            "count": 2,
+            "chance": 0.12
+          }
+        ]
+      }
+    },
+    "dir": 0,
+    "count": 1,
+    "dx": 565.3,
+    "dy": 212.3,
+    "zoom": 1.3,
+    "tabs": [
+      "ae2:item_storage_cell_64k",
+      "minecraft:raw_iron",
+      "minecraft:flint",
+      "minecraft:clay_ball",
+      "minecraft:oak_sapling",
+      "tfmg:electric_motor",
+      "ftb:flint_shard"
+    ],
+    "expanded": [
+      "craftgraph:block_drop/minecraft:gravel/ftb:flint_shard#76b1fe5a-bc9a-38fb-b17f-1068a755f3ec"
+    ],
+    "cards": {
+      "craftgraph:block_drop/minecraft:gravel/ftb:flint_shard#76b1fe5a-bc9a-38fb-b17f-1068a755f3ec": {
+        "id": "craftgraph:block_drop/minecraft:gravel/ftb:flint_shard#76b1fe5a-bc9a-38fb-b17f-1068a755f3ec",
+        "key": "ftb:flint_shard",
+        "x": -132,
+        "y": -27,
+        "w": 218,
+        "h": 132
+      },
+      "raw/minecraft:gravel": {
+        "id": "raw/minecraft:gravel",
+        "key": "minecraft:gravel",
+        "x": -398,
+        "y": -27,
+        "w": 132,
+        "h": 55
+      }
+    },
+    "incomplete": false,
+    "runs": {
+      "craftgraph:block_drop/minecraft:gravel/ftb:flint_shard#76b1fe5a-bc9a-38fb-b17f-1068a755f3ec": 1
+    }
+  }
+}

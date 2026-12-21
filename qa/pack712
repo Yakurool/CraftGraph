@@ -1,0 +1,16 @@
+set -eu
+d=$1
+python3 ctrl $d start "palette71 3" "copy Casing" 'move 450 46' 'shot lock' 'stage add' 'pause 4' dump 'shot unlock'
+cp $d/plan.json $d/unlock.json
+python3 ctrl $d "preview71 root" "shot efab71" back
+python3 ctrl $d 'stage remove' 'pause 4' dump 'shot relock'
+cp $d/plan.json $d/relock.json
+python3 ctrl $d "preview71 root" "shot locked71" back
+python3 ctrl $d 'open modern_industrialization:assembler ftb:ae2_me/ae2_item_storage_cell_64k' 'copy Cell' expand 'shot opened' "preview71 root" "shot cell71" back pin70 'pause 2' 'frame70 pinned' hotkey 'pause 1' 'tap 790 13 0' 'frame70 folded'
+set -eu
+d=$1
+python3 ctrl "$d" back show 'move 450 28' 'tab tfmg:electric_motor' 'pref tfmg:electric_motor tfmg:sequenced_assembly/motor' 'move 455 28' 'shot motor' 'pause 0.3' 'shot motor2' dump
+cp "$d/plan.json" "$d/motor.json"
+python3 ctrl "$d" "preview71 root" "shot assembly71" "pause 0.45" "shot assemblyNEXT71" back
+python3 ctrl "$d" pin70 'pause 1' 'frame70 motorhud' hotkey 'pause 1' 'tap 790 13 0' 'scroll70 801 74 7' 'frame70 motordetail' 'pause 0.35' 'shot motordetail2'
+python3 ctrl "$d" back show 'move 450 16' 'preview71 root' 'tap 267 46 0' 'shot alternative71' 'tap 579 46 0' 'shot assemblyReturn71' 'tap 430 214 0' dump 'tap 155 16 0' 'move 40 77' 'preview71 root' 'shot cleanCell71' back 'shot returnCell71'

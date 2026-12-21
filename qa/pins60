@@ -1,0 +1,8 @@
+set -eu
+d=$1
+# Run after pack60 in the same disposable world, with the project already saved.
+python3 ctrl "$d" show 'tab minecraft:oak_planks' 'click 158 481' 'click 310 170' 'stock pin1' back
+for item in minecraft:piston ae2:item_storage_cell_64k tfmg:electric_motor; do
+  python3 ctrl "$d" "tab $item" 'click 158 481' 'click 486 363' back
+done
+python3 ctrl "$d" 'stock pin4' 'tab minecraft:ladder' 'click 158 481' 'click 486 363' 'stock pin5' 'click 337 361' 'move 46 49' 'shot queue4' 'click 362 308' 'stock pinup' 'shot queueup' 'click 622 245' 'stock pin3' back back hide 'pause 1' 'shot finalhud'

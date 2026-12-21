@@ -1,0 +1,5 @@
+set -eu
+d=$1
+python3 ctrl "$d" back show 'move 450 28' 'tab tfmg:electric_motor' 'pref tfmg:electric_motor tfmg:sequenced_assembly/motor' 'move 455 28' 'shot motor' 'pause 0.3' 'shot motor2' dump
+cp "$d/plan.json" "$d/motor.json"
+python3 ctrl "$d" pin70 'pause 1' 'frame70 motorhud' hotkey 'pause 1' 'tap 790 13 0' 'scroll70 801 74 7' 'frame70 motordetail' 'pause 0.35' 'shot motordetail2'

@@ -1,0 +1,4 @@
+set -eu
+d=$1
+python3 ctrl $d start 'move 450 46' 'stock first' 'pref planks minecraft:oak_planks' 'pref minecraft:oak_planks minecraft:oak_planks' 'pref minecraft:cobblestone raw' 'pref minecraft:redstone raw' 'pref minecraft:iron_ingot minecraft:iron_ingot_from_smelting_raw_iron' 'pref minecraft:oak_log raw' 'pref minecraft:raw_iron raw' 'world prepare' expand remember 'click 158 481' 'shot options' 'click 310 129' 'click 535 129' 'click 321 170' 'move 66 64' 'stock ready' 'shot manual' back hide 'world left' 'pause 1' 'shot chest' 'stock before' link 'pause 1' 'shot linked' 'stock linked' close 'pause 1' 'world right' 'pause 1' 'stock reverse' close 'pause 1' 'shot hud' show expand dump 'shot counted'
+cp $d/plan.json $d/counted.json

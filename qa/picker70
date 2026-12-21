@@ -1,0 +1,12 @@
+set -eu
+d=$1
+python3 ctrl "$d" hide hotkey 'pause 1' 'pull 749 63 760 84' 'frame70 panned' 'tap 810 60 2' 'frame70 beforepicker'
+read x y < <(python3 - "$d" <<'PY'
+import json,sys
+o=json.load(open(sys.argv[1]+'/beforepicker.json'))
+a=next(v for v in o['areas'] if v['key']=='minecraft:iron_ingot')
+print(int((a['x']+a['w']/2)*o['scale']),int((a['y']+a['h']/2)*o['scale']))
+PY
+)
+python3 ctrl "$d" "tap $x $y 1" "tap 770 $((y+49)) 0" 'move 450 28' 'shot picker'
+python3 ctrl "$d" 'tap 407 246 0' expand dump 'shot blasted' 'frame70 liveblasted' 'move 450 25' fold 'shot foldedmain' expand 'shot openedmain' stop

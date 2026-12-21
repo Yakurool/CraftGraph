@@ -1,0 +1,4 @@
+set -eu
+d=$1
+bash chain61 "$d"
+if [[ $d == *jei* ]];then bash ars61 "$d";else bash arsemi61 "$d";fi

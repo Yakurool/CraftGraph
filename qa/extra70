@@ -1,0 +1,3 @@
+set -eu
+d=$1
+python3 ctrl "$d" 'tap 418 318 1' 'shot treecontext' back 'tap 418 318 0' 'shot plain' 'tap 418 318 0' 'shot white' 'request 1' 'pause 1' hide 'world left' 'pause 1' link 'pause 1.8' close 'pause 1' 'frame70 linked' 'world box' 'pause 1' link 'pause 1.8' close 'pause 1' 'frame70 linkediron' show 'item70 1' 'pause 1' 'frame70 plusone' 'click 15 232' 'pause 1' 'frame70 invtoggle' 'click 15 232' 'item70 0' 'pause 1' 'request 0' 'pause 1' 'click 606 15' 'click 157 160' 'shot hudconfig' back

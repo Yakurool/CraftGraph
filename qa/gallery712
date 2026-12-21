@@ -1,0 +1,13 @@
+set -eu
+d=$1
+python3 ctrl "$d" start 'move 450 27' 'shot migrated' 'pref minecraft:iron_ingot minecraft:iron_ingot_from_blasting_iron_ore' 'pref planks minecraft:oak_planks' 'pref minecraft:oak_planks minecraft:oak_planks' 'pref minecraft:iron_ore raw' 'pref minecraft:redstone raw' 'pref minecraft:cobblestone raw' expand 'pause 2' 'move 450 27' dump 'shot Quartz'
+cp "$d/plan.json" "$d/piston.json"
+for n in 0 1 2 4 5 6 7 3;do
+ python3 ctrl "$d" "palette71 $n" "shot theme$n"
+done
+python3 ctrl "$d" 'tap 606 15 0' 'shot settings' 'tap 162 319 0' 'shot pickerOptions' back 'preview71 root' 'shot grid' back 'preview71 minecraft:iron_ingot' 'shot furnace' 'tap 760 70 0' 'shot favorite' back 'amount 4' expand 'pause 1' 'shot four' dump
+cp "$d/plan.json" "$d/four.json"
+python3 ctrl "$d" 'item70 2' 'pause 2' expand 'move 450 27' 'shot half' dump 'hover minecraft:iron_ingot' 'shot path'
+cp "$d/plan.json" "$d/half.json"
+python3 ctrl "$d" 'move 450 27' pin70 'pause 2' 'frame70 hud' hotkey 'pause 1' 'frame70 editing'
+python3 ctrl "$d" 'pause 10' back show 'pause 1' expand 'move 450 27' 'shot balance' dump 'hover minecraft:iron_ingot' 'shot highlight' stop

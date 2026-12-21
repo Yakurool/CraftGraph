@@ -1,0 +1,138 @@
+{
+  "plan": {
+    "root": "minecraft:piston",
+    "count": 4,
+    "need": {
+      "minecraft:piston": 4,
+      "minecraft:oak_planks": 12,
+      "minecraft:cobblestone": 16,
+      "minecraft:iron_ingot": 4,
+      "minecraft:redstone": 4,
+      "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62": 3,
+      "minecraft:iron_ore": 4
+    },
+    "steps": [
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511",
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31",
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32"
+    ],
+    "pending": [],
+    "pins": {},
+    "offsets": {},
+    "taken": {},
+    "raw": {
+      "minecraft:cobblestone": 16,
+      "minecraft:redstone": 4,
+      "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62": 3,
+      "minecraft:iron_ore": 4
+    },
+    "zoom": 1.6603447706422017,
+    "dx": 882.4672,
+    "dy": 315.3065075229358,
+    "runs": {
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511": 4,
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31": 3,
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32": 4
+    },
+    "expanded": [
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31",
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32",
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511"
+    ],
+    "cards": {
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511": {
+        "id": "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511",
+        "key": "minecraft:piston",
+        "x": -145,
+        "y": -51,
+        "w": 145,
+        "h": 103
+      },
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31": {
+        "id": "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31",
+        "key": "minecraft:oak_planks",
+        "x": -338,
+        "y": -124,
+        "w": 145,
+        "h": 103
+      },
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32": {
+        "id": "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32",
+        "key": "minecraft:iron_ingot",
+        "x": -365,
+        "y": -3,
+        "w": 172,
+        "h": 127
+      },
+      "raw/group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62": {
+        "id": "raw/group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62",
+        "key": "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62",
+        "x": -545,
+        "y": -113,
+        "w": 132,
+        "h": 43
+      },
+      "raw/minecraft:iron_ore": {
+        "id": "raw/minecraft:iron_ore",
+        "key": "minecraft:iron_ore",
+        "x": -545,
+        "y": -52,
+        "w": 132,
+        "h": 43
+      },
+      "raw/minecraft:cobblestone": {
+        "id": "raw/minecraft:cobblestone",
+        "key": "minecraft:cobblestone",
+        "x": -545,
+        "y": 9,
+        "w": 132,
+        "h": 43
+      },
+      "raw/minecraft:redstone": {
+        "id": "raw/minecraft:redstone",
+        "key": "minecraft:redstone",
+        "x": -545,
+        "y": 70,
+        "w": 132,
+        "h": 43
+      }
+    },
+    "group": [],
+    "opts": {
+      "accent": 1460908,
+      "active": 12047098,
+      "back": 12438489,
+      "card": 15725820,
+      "edge": 6519705,
+      "gold": 8732690,
+      "header": 14148599,
+      "muted": 3427436,
+      "paletteRev": 1,
+      "text": 1386823,
+      "theme": 3,
+      "wheel": 19,
+      "animate": 1,
+      "motion": 1,
+      "miniMotion": 1,
+      "shine": 1,
+      "tick": 5,
+      "refresh": 60,
+      "limit": 100,
+      "lod": 40,
+      "detailSteps": 10,
+      "cache72": 24,
+      "slide": 260,
+      "create": 1,
+      "arrows": 1,
+      "speed": 100,
+      "transitionLimit": 1200,
+      "perf": 1
+    },
+    "dir": 0,
+    "incomplete": false,
+    "locked": {},
+    "overrides": {
+      "minecraft:piston": "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511"
+    }
+  }
+}

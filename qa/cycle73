@@ -1,0 +1,8 @@
+set -eu
+d=$1
+python3 ctrl72 "$d" start 'palette71 3' 'move 98 50' 'tab minecraft:clay_ball' 'loot73 minecraft:clay' 'pause 0.6' dump 'shot cycle'
+cp "$d/plan.json" "$d/cycle.json"
+python3 ctrl72 "$d" 'pref minecraft:clay raw' 'amount 5' expand 'pause 0.8' dump 'shot fixed'
+cp "$d/plan.json" "$d/fixed.json"
+python3 ctrl72 "$d" 'amount 1' expand 'pause 0.8' dump 'shot clay'
+cp "$d/plan.json" "$d/clay.json"

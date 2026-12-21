@@ -1,0 +1,3 @@
+set -eu
+d=$1
+python3 ctrl "$d" start 'amount 4' expand 'move 455 29' dump 'shot restored' pin70 'pause 1' 'frame70 restoredhud' hotkey 'pause 1' 'pull 800 13 600 60' 'frame70 moved' 'pull 770 61 781 82' 'frame70 panned' back show 'click 606 15' 'click 464 141' 'click 654 438' 'item70 4' 'pause 2' expand 'move 458 28' 'shot green' 'click 606 15' 'click 464 120' 'click 654 438' 'move 458 28' 'shot checkonly' 'click 606 15' 'click 464 161' 'click 654 438' 'move 458 28' 'shot stripe' stop

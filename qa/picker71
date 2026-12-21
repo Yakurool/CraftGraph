@@ -1,0 +1,4 @@
+set -eu
+d=$1
+python3 ctrl "$d" start 'move 442 24' 'preview71 root' 'shot grid71' back 'preview71 minecraft:iron_ingot' 'shot iron71' 'tap 448 45 0' 'shot other71' 'tap 760 70 0' 'shot star71' 'tap 440 141 0' 'pause 1' expand dump 'shot after71'
+cp "$d/plan.json" "$d/choice71.json"

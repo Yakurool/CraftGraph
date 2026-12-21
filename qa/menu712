@@ -1,0 +1,3 @@
+set -eu
+d=$1
+python3 ctrl "$d" start 'tap 606 15 0' 'tap 781 121 0' 'tap 781 121 0' 'tap 781 121 0' 'move 450 27' 'shot selected' 'tap 720 438 0' 'shot applied' 'preview71 minecraft:iron_ingot' 'shot before' 'tap 448 45 0' 'shot station' 'tap 760 70 0' 'move 450 27' 'shot starred' 'tap 440 141 0' 'pause 1' expand dump 'shot after' pin70 'pause 2' 'frame70 pinned' stop

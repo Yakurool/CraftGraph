@@ -1,0 +1,15 @@
+set -eu
+d=$1
+python3 ctrl72 "$d" start 'move 450 27' legacy72 dump 'shot migrated'
+cp "$d/plan.json" "$d/migrated.json"
+for pal in 0 1 2 3 4 5 6 7;do
+ python3 ctrl72 "$d" "palette71 $pal" "shot theme$pal"
+done
+python3 ctrl72 "$d" 'palette71 3' 'opts72 perf 0' dump 'shot quality'
+cp "$d/plan.json" "$d/quality.json"
+python3 ctrl72 "$d" 'opts72 perf 1' dump 'shot balanced'
+cp "$d/plan.json" "$d/balanced.json"
+python3 ctrl72 "$d" 'opts72 perf 2' dump 'shot speed'
+cp "$d/plan.json" "$d/speed.json"
+python3 ctrl72 "$d" 'opts72 perf 1' 'scroll70 330 240 2' 'pull 250 75 304 136' dump 'shot zoomed' back
+cp "$d/plan.json" "$d/zoomed.json"

@@ -1,0 +1,3003 @@
+{
+  "tree": {
+    "root": "minecraft:piston",
+    "goals": {
+      "minecraft:piston": 1
+    },
+    "need": {
+      "minecraft:piston": 1,
+      "minecraft:oak_planks": 3,
+      "minecraft:cobblestone": 4,
+      "minecraft:iron_ingot": 1,
+      "minecraft:redstone": 1,
+      "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62": 1,
+      "minecraft:iron_ore": 1
+    },
+    "taken": {},
+    "raw": {
+      "minecraft:cobblestone": 4,
+      "minecraft:redstone": 1,
+      "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62": 1,
+      "minecraft:iron_ore": 1
+    },
+    "leftover": {
+      "minecraft:oak_planks": 1
+    },
+    "random": [],
+    "locked": {},
+    "cycles": [],
+    "pending": [],
+    "steps": {
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511": {
+        "id": "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511",
+        "method": "Верстак",
+        "station": "minecraft:crafting_table",
+        "grid": true,
+        "inputs": [
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          },
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 1,
+            "tool": false
+          },
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 2,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 3,
+            "tool": false
+          },
+          {
+            "key": "minecraft:iron_ingot",
+            "count": 1,
+            "cell": 4,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 5,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 6,
+            "tool": false
+          },
+          {
+            "key": "minecraft:redstone",
+            "count": 1,
+            "cell": 7,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 8,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:piston",
+            "count": 1,
+            "chance": 1.0
+          }
+        ]
+      },
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31": {
+        "id": "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31",
+        "method": "Верстак • без формы",
+        "station": "minecraft:crafting_table",
+        "grid": true,
+        "inputs": [
+          {
+            "key": "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:oak_planks",
+            "count": 4,
+            "chance": 1.0
+          }
+        ]
+      },
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32": {
+        "id": "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32",
+        "method": "Дутьё",
+        "station": "minecraft:blast_furnace",
+        "grid": false,
+        "inputs": [
+          {
+            "key": "minecraft:iron_ore",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:iron_ingot",
+            "count": 1,
+            "chance": 1.0
+          }
+        ]
+      }
+    },
+    "dir": 0,
+    "count": 1,
+    "dx": 682.0,
+    "dy": 250.102752293578,
+    "zoom": 1.1724770642201834,
+    "tabs": [
+      "minecraft:piston"
+    ],
+    "expanded": [
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31",
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32",
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511"
+    ],
+    "cards": {
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511": {
+        "id": "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511",
+        "key": "minecraft:piston",
+        "x": -145,
+        "y": -51,
+        "w": 145,
+        "h": 103
+      },
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31": {
+        "id": "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31",
+        "key": "minecraft:oak_planks",
+        "x": -338,
+        "y": -124,
+        "w": 145,
+        "h": 103
+      },
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32": {
+        "id": "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32",
+        "key": "minecraft:iron_ingot",
+        "x": -365,
+        "y": -3,
+        "w": 172,
+        "h": 127
+      },
+      "raw/group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62": {
+        "id": "raw/group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62",
+        "key": "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62",
+        "x": -545,
+        "y": -113,
+        "w": 132,
+        "h": 43
+      },
+      "raw/minecraft:iron_ore": {
+        "id": "raw/minecraft:iron_ore",
+        "key": "minecraft:iron_ore",
+        "x": -545,
+        "y": -52,
+        "w": 132,
+        "h": 43
+      },
+      "raw/minecraft:cobblestone": {
+        "id": "raw/minecraft:cobblestone",
+        "key": "minecraft:cobblestone",
+        "x": -545,
+        "y": 9,
+        "w": 132,
+        "h": 43
+      },
+      "raw/minecraft:redstone": {
+        "id": "raw/minecraft:redstone",
+        "key": "minecraft:redstone",
+        "x": -545,
+        "y": 70,
+        "w": 132,
+        "h": 43
+      }
+    },
+    "incomplete": false,
+    "runs": {
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511": 1,
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31": 1,
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32": 1
+    }
+  },
+  "raw": {
+    "root": "minecraft:piston",
+    "goals": {
+      "minecraft:piston": 1
+    },
+    "need": {
+      "minecraft:piston": 1
+    },
+    "taken": {},
+    "raw": {
+      "minecraft:piston": 1
+    },
+    "leftover": {},
+    "random": [],
+    "locked": {},
+    "cycles": [],
+    "pending": [],
+    "steps": {},
+    "dir": 0,
+    "count": 1,
+    "dx": 689.6211009174311,
+    "dy": 285.2770642201835,
+    "zoom": 1.1724770642201834,
+    "tabs": [
+      "minecraft:piston"
+    ],
+    "expanded": [
+      "raw/minecraft:piston",
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31",
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32"
+    ],
+    "cards": {
+      "raw/minecraft:piston": {
+        "id": "raw/minecraft:piston",
+        "key": "minecraft:piston",
+        "x": -145,
+        "y": -51,
+        "w": 132,
+        "h": 43
+      }
+    },
+    "incomplete": false,
+    "runs": {}
+  },
+  "undo": {
+    "root": "minecraft:piston",
+    "goals": {
+      "minecraft:piston": 1
+    },
+    "need": {
+      "minecraft:piston": 1,
+      "minecraft:oak_planks": 3,
+      "minecraft:cobblestone": 4,
+      "minecraft:iron_ingot": 1,
+      "minecraft:redstone": 1,
+      "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62": 1,
+      "minecraft:iron_ore": 1
+    },
+    "taken": {},
+    "raw": {
+      "minecraft:cobblestone": 4,
+      "minecraft:redstone": 1,
+      "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62": 1,
+      "minecraft:iron_ore": 1
+    },
+    "leftover": {
+      "minecraft:oak_planks": 1
+    },
+    "random": [],
+    "locked": {},
+    "cycles": [],
+    "pending": [],
+    "steps": {
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511": {
+        "id": "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511",
+        "method": "Верстак",
+        "station": "minecraft:crafting_table",
+        "grid": true,
+        "inputs": [
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          },
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 1,
+            "tool": false
+          },
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 2,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 3,
+            "tool": false
+          },
+          {
+            "key": "minecraft:iron_ingot",
+            "count": 1,
+            "cell": 4,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 5,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 6,
+            "tool": false
+          },
+          {
+            "key": "minecraft:redstone",
+            "count": 1,
+            "cell": 7,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 8,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:piston",
+            "count": 1,
+            "chance": 1.0
+          }
+        ]
+      },
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31": {
+        "id": "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31",
+        "method": "Верстак • без формы",
+        "station": "minecraft:crafting_table",
+        "grid": true,
+        "inputs": [
+          {
+            "key": "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:oak_planks",
+            "count": 4,
+            "chance": 1.0
+          }
+        ]
+      },
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32": {
+        "id": "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32",
+        "method": "Дутьё",
+        "station": "minecraft:blast_furnace",
+        "grid": false,
+        "inputs": [
+          {
+            "key": "minecraft:iron_ore",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:iron_ingot",
+            "count": 1,
+            "chance": 1.0
+          }
+        ]
+      }
+    },
+    "dir": 0,
+    "count": 1,
+    "dx": 682.0,
+    "dy": 250.102752293578,
+    "zoom": 1.1724770642201834,
+    "tabs": [
+      "minecraft:piston"
+    ],
+    "expanded": [
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32",
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31",
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511"
+    ],
+    "cards": {
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511": {
+        "id": "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511",
+        "key": "minecraft:piston",
+        "x": -145,
+        "y": -51,
+        "w": 145,
+        "h": 103
+      },
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31": {
+        "id": "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31",
+        "key": "minecraft:oak_planks",
+        "x": -338,
+        "y": -124,
+        "w": 145,
+        "h": 103
+      },
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32": {
+        "id": "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32",
+        "key": "minecraft:iron_ingot",
+        "x": -365,
+        "y": -3,
+        "w": 172,
+        "h": 127
+      },
+      "raw/group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62": {
+        "id": "raw/group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62",
+        "key": "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62",
+        "x": -545,
+        "y": -113,
+        "w": 132,
+        "h": 43
+      },
+      "raw/minecraft:iron_ore": {
+        "id": "raw/minecraft:iron_ore",
+        "key": "minecraft:iron_ore",
+        "x": -545,
+        "y": -52,
+        "w": 132,
+        "h": 43
+      },
+      "raw/minecraft:cobblestone": {
+        "id": "raw/minecraft:cobblestone",
+        "key": "minecraft:cobblestone",
+        "x": -545,
+        "y": 9,
+        "w": 132,
+        "h": 43
+      },
+      "raw/minecraft:redstone": {
+        "id": "raw/minecraft:redstone",
+        "key": "minecraft:redstone",
+        "x": -545,
+        "y": 70,
+        "w": 132,
+        "h": 43
+      }
+    },
+    "incomplete": false,
+    "runs": {
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511": 1,
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31": 1,
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32": 1
+    }
+  },
+  "small": {
+    "root": "minecraft:piston",
+    "goals": {
+      "minecraft:piston": 1
+    },
+    "need": {
+      "minecraft:piston": 1,
+      "minecraft:oak_planks": 3,
+      "minecraft:cobblestone": 4,
+      "minecraft:iron_ingot": 1,
+      "minecraft:redstone": 1,
+      "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62": 1,
+      "minecraft:iron_ore": 1
+    },
+    "taken": {},
+    "raw": {
+      "minecraft:cobblestone": 4,
+      "minecraft:redstone": 1,
+      "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62": 1,
+      "minecraft:iron_ore": 1
+    },
+    "leftover": {
+      "minecraft:oak_planks": 1
+    },
+    "random": [],
+    "locked": {},
+    "cycles": [],
+    "pending": [],
+    "steps": {
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511": {
+        "id": "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511",
+        "method": "Верстак",
+        "station": "minecraft:crafting_table",
+        "grid": true,
+        "inputs": [
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          },
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 1,
+            "tool": false
+          },
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 2,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 3,
+            "tool": false
+          },
+          {
+            "key": "minecraft:iron_ingot",
+            "count": 1,
+            "cell": 4,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 5,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 6,
+            "tool": false
+          },
+          {
+            "key": "minecraft:redstone",
+            "count": 1,
+            "cell": 7,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 8,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:piston",
+            "count": 1,
+            "chance": 1.0
+          }
+        ]
+      },
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31": {
+        "id": "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31",
+        "method": "Верстак • без формы",
+        "station": "minecraft:crafting_table",
+        "grid": true,
+        "inputs": [
+          {
+            "key": "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:oak_planks",
+            "count": 4,
+            "chance": 1.0
+          }
+        ]
+      },
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32": {
+        "id": "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32",
+        "method": "Дутьё",
+        "station": "minecraft:blast_furnace",
+        "grid": false,
+        "inputs": [
+          {
+            "key": "minecraft:iron_ore",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:iron_ingot",
+            "count": 1,
+            "chance": 1.0
+          }
+        ]
+      }
+    },
+    "dir": 0,
+    "count": 1,
+    "dx": 456.75,
+    "dy": 262.35,
+    "zoom": 1.3,
+    "tabs": [
+      "minecraft:piston"
+    ],
+    "expanded": [],
+    "cards": {
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511": {
+        "id": "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511",
+        "key": "minecraft:piston",
+        "x": -145,
+        "y": -51,
+        "w": 145,
+        "h": 103
+      }
+    },
+    "incomplete": false,
+    "runs": {
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511": 1,
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31": 1,
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32": 1
+    }
+  },
+  "reveal": {
+    "root": "minecraft:piston",
+    "goals": {
+      "minecraft:piston": 1
+    },
+    "need": {
+      "minecraft:piston": 1,
+      "minecraft:oak_planks": 3,
+      "minecraft:cobblestone": 4,
+      "minecraft:iron_ingot": 1,
+      "minecraft:redstone": 1,
+      "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62": 1,
+      "minecraft:iron_ore": 1
+    },
+    "taken": {},
+    "raw": {
+      "minecraft:cobblestone": 4,
+      "minecraft:redstone": 1,
+      "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62": 1,
+      "minecraft:iron_ore": 1
+    },
+    "leftover": {
+      "minecraft:oak_planks": 1
+    },
+    "random": [],
+    "locked": {},
+    "cycles": [],
+    "pending": [],
+    "steps": {
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511": {
+        "id": "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511",
+        "method": "Верстак",
+        "station": "minecraft:crafting_table",
+        "grid": true,
+        "inputs": [
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          },
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 1,
+            "tool": false
+          },
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 2,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 3,
+            "tool": false
+          },
+          {
+            "key": "minecraft:iron_ingot",
+            "count": 1,
+            "cell": 4,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 5,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 6,
+            "tool": false
+          },
+          {
+            "key": "minecraft:redstone",
+            "count": 1,
+            "cell": 7,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 8,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:piston",
+            "count": 1,
+            "chance": 1.0
+          }
+        ]
+      },
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31": {
+        "id": "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31",
+        "method": "Верстак • без формы",
+        "station": "minecraft:crafting_table",
+        "grid": true,
+        "inputs": [
+          {
+            "key": "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:oak_planks",
+            "count": 4,
+            "chance": 1.0
+          }
+        ]
+      },
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32": {
+        "id": "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32",
+        "method": "Дутьё",
+        "station": "minecraft:blast_furnace",
+        "grid": false,
+        "inputs": [
+          {
+            "key": "minecraft:iron_ore",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:iron_ingot",
+            "count": 1,
+            "chance": 1.0
+          }
+        ]
+      }
+    },
+    "dir": 0,
+    "count": 1,
+    "dx": 682.0,
+    "dy": 250.102752293578,
+    "zoom": 1.1724770642201834,
+    "tabs": [
+      "minecraft:piston"
+    ],
+    "expanded": [
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31",
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32",
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511"
+    ],
+    "cards": {
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511": {
+        "id": "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511",
+        "key": "minecraft:piston",
+        "x": -145,
+        "y": -51,
+        "w": 145,
+        "h": 103
+      },
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31": {
+        "id": "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31",
+        "key": "minecraft:oak_planks",
+        "x": -338,
+        "y": -124,
+        "w": 145,
+        "h": 103
+      },
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32": {
+        "id": "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32",
+        "key": "minecraft:iron_ingot",
+        "x": -365,
+        "y": -3,
+        "w": 172,
+        "h": 127
+      },
+      "raw/group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62": {
+        "id": "raw/group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62",
+        "key": "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62",
+        "x": -545,
+        "y": -113,
+        "w": 132,
+        "h": 43
+      },
+      "raw/minecraft:iron_ore": {
+        "id": "raw/minecraft:iron_ore",
+        "key": "minecraft:iron_ore",
+        "x": -545,
+        "y": -52,
+        "w": 132,
+        "h": 43
+      },
+      "raw/minecraft:cobblestone": {
+        "id": "raw/minecraft:cobblestone",
+        "key": "minecraft:cobblestone",
+        "x": -545,
+        "y": 9,
+        "w": 132,
+        "h": 43
+      },
+      "raw/minecraft:redstone": {
+        "id": "raw/minecraft:redstone",
+        "key": "minecraft:redstone",
+        "x": -545,
+        "y": 70,
+        "w": 132,
+        "h": 43
+      }
+    },
+    "incomplete": false,
+    "runs": {
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511": 1,
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31": 1,
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32": 1
+    }
+  },
+  "before": {
+    "root": "minecraft:piston",
+    "goals": {
+      "minecraft:piston": 4
+    },
+    "need": {
+      "minecraft:piston": 4,
+      "minecraft:oak_planks": 12,
+      "minecraft:cobblestone": 16,
+      "minecraft:iron_ingot": 4,
+      "minecraft:redstone": 4,
+      "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62": 3,
+      "minecraft:iron_ore": 4
+    },
+    "taken": {},
+    "raw": {
+      "minecraft:cobblestone": 16,
+      "minecraft:redstone": 4,
+      "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62": 3,
+      "minecraft:iron_ore": 4
+    },
+    "leftover": {},
+    "random": [],
+    "locked": {},
+    "cycles": [],
+    "pending": [],
+    "steps": {
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511": {
+        "id": "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511",
+        "method": "Верстак",
+        "station": "minecraft:crafting_table",
+        "grid": true,
+        "inputs": [
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          },
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 1,
+            "tool": false
+          },
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 2,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 3,
+            "tool": false
+          },
+          {
+            "key": "minecraft:iron_ingot",
+            "count": 1,
+            "cell": 4,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 5,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 6,
+            "tool": false
+          },
+          {
+            "key": "minecraft:redstone",
+            "count": 1,
+            "cell": 7,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 8,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:piston",
+            "count": 1,
+            "chance": 1.0
+          }
+        ]
+      },
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31": {
+        "id": "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31",
+        "method": "Верстак • без формы",
+        "station": "minecraft:crafting_table",
+        "grid": true,
+        "inputs": [
+          {
+            "key": "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:oak_planks",
+            "count": 4,
+            "chance": 1.0
+          }
+        ]
+      },
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32": {
+        "id": "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32",
+        "method": "Дутьё",
+        "station": "minecraft:blast_furnace",
+        "grid": false,
+        "inputs": [
+          {
+            "key": "minecraft:iron_ore",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:iron_ingot",
+            "count": 1,
+            "chance": 1.0
+          }
+        ]
+      }
+    },
+    "dir": 0,
+    "count": 4,
+    "dx": 727.78,
+    "dy": 249.5571376146789,
+    "zoom": 1.3366238532110093,
+    "tabs": [
+      "minecraft:piston"
+    ],
+    "expanded": [
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31",
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32",
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511"
+    ],
+    "cards": {
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511": {
+        "id": "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511",
+        "key": "minecraft:piston",
+        "x": -145,
+        "y": -51,
+        "w": 145,
+        "h": 103
+      },
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31": {
+        "id": "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31",
+        "key": "minecraft:oak_planks",
+        "x": -338,
+        "y": -124,
+        "w": 145,
+        "h": 103
+      },
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32": {
+        "id": "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32",
+        "key": "minecraft:iron_ingot",
+        "x": -365,
+        "y": -3,
+        "w": 172,
+        "h": 127
+      },
+      "raw/group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62": {
+        "id": "raw/group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62",
+        "key": "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62",
+        "x": -545,
+        "y": -113,
+        "w": 132,
+        "h": 43
+      },
+      "raw/minecraft:iron_ore": {
+        "id": "raw/minecraft:iron_ore",
+        "key": "minecraft:iron_ore",
+        "x": -545,
+        "y": -52,
+        "w": 132,
+        "h": 43
+      },
+      "raw/minecraft:cobblestone": {
+        "id": "raw/minecraft:cobblestone",
+        "key": "minecraft:cobblestone",
+        "x": -545,
+        "y": 9,
+        "w": 132,
+        "h": 43
+      },
+      "raw/minecraft:redstone": {
+        "id": "raw/minecraft:redstone",
+        "key": "minecraft:redstone",
+        "x": -545,
+        "y": 70,
+        "w": 132,
+        "h": 43
+      }
+    },
+    "incomplete": false,
+    "runs": {
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511": 4,
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31": 3,
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32": 4
+    }
+  },
+  "esc": {
+    "root": "minecraft:piston",
+    "goals": {
+      "minecraft:piston": 4
+    },
+    "need": {
+      "minecraft:piston": 4,
+      "minecraft:oak_planks": 12,
+      "minecraft:cobblestone": 16,
+      "minecraft:iron_ingot": 4,
+      "minecraft:redstone": 4,
+      "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62": 3,
+      "minecraft:iron_ore": 4
+    },
+    "taken": {},
+    "raw": {
+      "minecraft:cobblestone": 16,
+      "minecraft:redstone": 4,
+      "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62": 3,
+      "minecraft:iron_ore": 4
+    },
+    "leftover": {},
+    "random": [],
+    "locked": {},
+    "cycles": [],
+    "pending": [],
+    "steps": {
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511": {
+        "id": "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511",
+        "method": "Верстак",
+        "station": "minecraft:crafting_table",
+        "grid": true,
+        "inputs": [
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          },
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 1,
+            "tool": false
+          },
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 2,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 3,
+            "tool": false
+          },
+          {
+            "key": "minecraft:iron_ingot",
+            "count": 1,
+            "cell": 4,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 5,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 6,
+            "tool": false
+          },
+          {
+            "key": "minecraft:redstone",
+            "count": 1,
+            "cell": 7,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 8,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:piston",
+            "count": 1,
+            "chance": 1.0
+          }
+        ]
+      },
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31": {
+        "id": "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31",
+        "method": "Верстак • без формы",
+        "station": "minecraft:crafting_table",
+        "grid": true,
+        "inputs": [
+          {
+            "key": "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:oak_planks",
+            "count": 4,
+            "chance": 1.0
+          }
+        ]
+      },
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32": {
+        "id": "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32",
+        "method": "Дутьё",
+        "station": "minecraft:blast_furnace",
+        "grid": false,
+        "inputs": [
+          {
+            "key": "minecraft:iron_ore",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:iron_ingot",
+            "count": 1,
+            "chance": 1.0
+          }
+        ]
+      }
+    },
+    "dir": 0,
+    "count": 4,
+    "dx": 727.78,
+    "dy": 249.5571376146789,
+    "zoom": 1.3366238532110093,
+    "tabs": [
+      "minecraft:piston"
+    ],
+    "expanded": [
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32",
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31",
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511"
+    ],
+    "cards": {
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511": {
+        "id": "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511",
+        "key": "minecraft:piston",
+        "x": -145,
+        "y": -51,
+        "w": 145,
+        "h": 103
+      },
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31": {
+        "id": "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31",
+        "key": "minecraft:oak_planks",
+        "x": -338,
+        "y": -124,
+        "w": 145,
+        "h": 103
+      },
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32": {
+        "id": "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32",
+        "key": "minecraft:iron_ingot",
+        "x": -365,
+        "y": -3,
+        "w": 172,
+        "h": 127
+      },
+      "raw/group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62": {
+        "id": "raw/group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62",
+        "key": "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62",
+        "x": -545,
+        "y": -113,
+        "w": 132,
+        "h": 43
+      },
+      "raw/minecraft:iron_ore": {
+        "id": "raw/minecraft:iron_ore",
+        "key": "minecraft:iron_ore",
+        "x": -545,
+        "y": -52,
+        "w": 132,
+        "h": 43
+      },
+      "raw/minecraft:cobblestone": {
+        "id": "raw/minecraft:cobblestone",
+        "key": "minecraft:cobblestone",
+        "x": -545,
+        "y": 9,
+        "w": 132,
+        "h": 43
+      },
+      "raw/minecraft:redstone": {
+        "id": "raw/minecraft:redstone",
+        "key": "minecraft:redstone",
+        "x": -545,
+        "y": 70,
+        "w": 132,
+        "h": 43
+      }
+    },
+    "incomplete": false,
+    "runs": {
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511": 4,
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31": 3,
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32": 4
+    }
+  },
+  "second": {
+    "root": "minecraft:chest",
+    "goals": {
+      "minecraft:chest": 7
+    },
+    "need": {
+      "minecraft:chest": 7,
+      "minecraft:oak_planks": 56,
+      "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62": 14
+    },
+    "taken": {},
+    "raw": {
+      "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62": 14
+    },
+    "leftover": {},
+    "random": [],
+    "locked": {},
+    "cycles": [],
+    "pending": [],
+    "steps": {
+      "minecraft:chest#c232e265-ea63-3aa0-b762-7b5285b35651": {
+        "id": "minecraft:chest#c232e265-ea63-3aa0-b762-7b5285b35651",
+        "method": "Верстак",
+        "station": "minecraft:crafting_table",
+        "grid": true,
+        "inputs": [
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          },
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 1,
+            "tool": false
+          },
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 2,
+            "tool": false
+          },
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 3,
+            "tool": false
+          },
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 5,
+            "tool": false
+          },
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 6,
+            "tool": false
+          },
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 7,
+            "tool": false
+          },
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 8,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:chest",
+            "count": 1,
+            "chance": 1.0
+          }
+        ]
+      },
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31": {
+        "id": "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31",
+        "method": "Верстак • без формы",
+        "station": "minecraft:crafting_table",
+        "grid": true,
+        "inputs": [
+          {
+            "key": "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:oak_planks",
+            "count": 4,
+            "chance": 1.0
+          }
+        ]
+      }
+    },
+    "dir": 0,
+    "count": 7,
+    "dx": 456.75,
+    "dy": 262.35,
+    "zoom": 1.3,
+    "tabs": [
+      "minecraft:piston",
+      "minecraft:chest"
+    ],
+    "expanded": [],
+    "cards": {
+      "minecraft:chest#c232e265-ea63-3aa0-b762-7b5285b35651": {
+        "id": "minecraft:chest#c232e265-ea63-3aa0-b762-7b5285b35651",
+        "key": "minecraft:chest",
+        "x": -145,
+        "y": -51,
+        "w": 145,
+        "h": 103
+      }
+    },
+    "incomplete": false,
+    "runs": {
+      "minecraft:chest#c232e265-ea63-3aa0-b762-7b5285b35651": 7,
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31": 14
+    }
+  },
+  "exit": {
+    "root": "minecraft:chest",
+    "goals": {
+      "minecraft:chest": 7
+    },
+    "need": {
+      "minecraft:chest": 7,
+      "minecraft:oak_planks": 56,
+      "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62": 14
+    },
+    "taken": {},
+    "raw": {
+      "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62": 14
+    },
+    "leftover": {},
+    "random": [],
+    "locked": {},
+    "cycles": [],
+    "pending": [],
+    "steps": {
+      "minecraft:chest#c232e265-ea63-3aa0-b762-7b5285b35651": {
+        "id": "minecraft:chest#c232e265-ea63-3aa0-b762-7b5285b35651",
+        "method": "Верстак",
+        "station": "minecraft:crafting_table",
+        "grid": true,
+        "inputs": [
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          },
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 1,
+            "tool": false
+          },
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 2,
+            "tool": false
+          },
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 3,
+            "tool": false
+          },
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 5,
+            "tool": false
+          },
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 6,
+            "tool": false
+          },
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 7,
+            "tool": false
+          },
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 8,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:chest",
+            "count": 1,
+            "chance": 1.0
+          }
+        ]
+      },
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31": {
+        "id": "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31",
+        "method": "Верстак • без формы",
+        "station": "minecraft:crafting_table",
+        "grid": true,
+        "inputs": [
+          {
+            "key": "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:oak_planks",
+            "count": 4,
+            "chance": 1.0
+          }
+        ]
+      }
+    },
+    "dir": 0,
+    "count": 7,
+    "dx": 456.75,
+    "dy": 262.35,
+    "zoom": 1.3,
+    "tabs": [
+      "minecraft:piston",
+      "minecraft:chest"
+    ],
+    "expanded": [],
+    "cards": {
+      "minecraft:chest#c232e265-ea63-3aa0-b762-7b5285b35651": {
+        "id": "minecraft:chest#c232e265-ea63-3aa0-b762-7b5285b35651",
+        "key": "minecraft:chest",
+        "x": -145,
+        "y": -51,
+        "w": 145,
+        "h": 103
+      }
+    },
+    "incomplete": false,
+    "runs": {
+      "minecraft:chest#c232e265-ea63-3aa0-b762-7b5285b35651": 7,
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31": 14
+    }
+  },
+  "closeTab": {
+    "root": "minecraft:piston",
+    "goals": {
+      "minecraft:piston": 4
+    },
+    "need": {
+      "minecraft:piston": 4,
+      "minecraft:oak_planks": 12,
+      "minecraft:cobblestone": 16,
+      "minecraft:iron_ingot": 4,
+      "minecraft:redstone": 4,
+      "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62": 3,
+      "minecraft:iron_ore": 4
+    },
+    "taken": {},
+    "raw": {
+      "minecraft:cobblestone": 16,
+      "minecraft:redstone": 4,
+      "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62": 3,
+      "minecraft:iron_ore": 4
+    },
+    "leftover": {},
+    "random": [],
+    "locked": {},
+    "cycles": [],
+    "pending": [],
+    "steps": {
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511": {
+        "id": "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511",
+        "method": "Верстак",
+        "station": "minecraft:crafting_table",
+        "grid": true,
+        "inputs": [
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          },
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 1,
+            "tool": false
+          },
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 2,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 3,
+            "tool": false
+          },
+          {
+            "key": "minecraft:iron_ingot",
+            "count": 1,
+            "cell": 4,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 5,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 6,
+            "tool": false
+          },
+          {
+            "key": "minecraft:redstone",
+            "count": 1,
+            "cell": 7,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 8,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:piston",
+            "count": 1,
+            "chance": 1.0
+          }
+        ]
+      },
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31": {
+        "id": "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31",
+        "method": "Верстак • без формы",
+        "station": "minecraft:crafting_table",
+        "grid": true,
+        "inputs": [
+          {
+            "key": "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:oak_planks",
+            "count": 4,
+            "chance": 1.0
+          }
+        ]
+      },
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32": {
+        "id": "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32",
+        "method": "Дутьё",
+        "station": "minecraft:blast_furnace",
+        "grid": false,
+        "inputs": [
+          {
+            "key": "minecraft:iron_ore",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:iron_ingot",
+            "count": 1,
+            "chance": 1.0
+          }
+        ]
+      }
+    },
+    "dir": 0,
+    "count": 4,
+    "dx": 727.78,
+    "dy": 249.5571376146789,
+    "zoom": 1.3366238532110093,
+    "tabs": [
+      "minecraft:piston"
+    ],
+    "expanded": [
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32",
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31",
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511"
+    ],
+    "cards": {
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511": {
+        "id": "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511",
+        "key": "minecraft:piston",
+        "x": -145,
+        "y": -51,
+        "w": 145,
+        "h": 103
+      },
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31": {
+        "id": "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31",
+        "key": "minecraft:oak_planks",
+        "x": -338,
+        "y": -124,
+        "w": 145,
+        "h": 103
+      },
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32": {
+        "id": "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32",
+        "key": "minecraft:iron_ingot",
+        "x": -365,
+        "y": -3,
+        "w": 172,
+        "h": 127
+      },
+      "raw/group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62": {
+        "id": "raw/group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62",
+        "key": "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62",
+        "x": -545,
+        "y": -113,
+        "w": 132,
+        "h": 43
+      },
+      "raw/minecraft:iron_ore": {
+        "id": "raw/minecraft:iron_ore",
+        "key": "minecraft:iron_ore",
+        "x": -545,
+        "y": -52,
+        "w": 132,
+        "h": 43
+      },
+      "raw/minecraft:cobblestone": {
+        "id": "raw/minecraft:cobblestone",
+        "key": "minecraft:cobblestone",
+        "x": -545,
+        "y": 9,
+        "w": 132,
+        "h": 43
+      },
+      "raw/minecraft:redstone": {
+        "id": "raw/minecraft:redstone",
+        "key": "minecraft:redstone",
+        "x": -545,
+        "y": 70,
+        "w": 132,
+        "h": 43
+      }
+    },
+    "incomplete": false,
+    "runs": {
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511": 4,
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31": 3,
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32": 4
+    }
+  },
+  "afterClose": {
+    "root": "minecraft:piston",
+    "goals": {
+      "minecraft:piston": 4
+    },
+    "need": {
+      "minecraft:piston": 4,
+      "minecraft:oak_planks": 12,
+      "minecraft:cobblestone": 16,
+      "minecraft:iron_ingot": 4,
+      "minecraft:redstone": 4,
+      "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62": 3,
+      "minecraft:iron_ore": 4
+    },
+    "taken": {},
+    "raw": {
+      "minecraft:cobblestone": 16,
+      "minecraft:redstone": 4,
+      "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62": 3,
+      "minecraft:iron_ore": 4
+    },
+    "leftover": {},
+    "random": [],
+    "locked": {},
+    "cycles": [],
+    "pending": [],
+    "steps": {
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511": {
+        "id": "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511",
+        "method": "Верстак",
+        "station": "minecraft:crafting_table",
+        "grid": true,
+        "inputs": [
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          },
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 1,
+            "tool": false
+          },
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 2,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 3,
+            "tool": false
+          },
+          {
+            "key": "minecraft:iron_ingot",
+            "count": 1,
+            "cell": 4,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 5,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 6,
+            "tool": false
+          },
+          {
+            "key": "minecraft:redstone",
+            "count": 1,
+            "cell": 7,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 8,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:piston",
+            "count": 1,
+            "chance": 1.0
+          }
+        ]
+      },
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31": {
+        "id": "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31",
+        "method": "Верстак • без формы",
+        "station": "minecraft:crafting_table",
+        "grid": true,
+        "inputs": [
+          {
+            "key": "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:oak_planks",
+            "count": 4,
+            "chance": 1.0
+          }
+        ]
+      },
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32": {
+        "id": "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32",
+        "method": "Дутьё",
+        "station": "minecraft:blast_furnace",
+        "grid": false,
+        "inputs": [
+          {
+            "key": "minecraft:iron_ore",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:iron_ingot",
+            "count": 1,
+            "chance": 1.0
+          }
+        ]
+      }
+    },
+    "dir": 0,
+    "count": 4,
+    "dx": 727.78,
+    "dy": 249.5571376146789,
+    "zoom": 1.3366238532110093,
+    "tabs": [
+      "minecraft:piston"
+    ],
+    "expanded": [
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32",
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31",
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511"
+    ],
+    "cards": {
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511": {
+        "id": "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511",
+        "key": "minecraft:piston",
+        "x": -145,
+        "y": -51,
+        "w": 145,
+        "h": 103
+      },
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31": {
+        "id": "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31",
+        "key": "minecraft:oak_planks",
+        "x": -338,
+        "y": -124,
+        "w": 145,
+        "h": 103
+      },
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32": {
+        "id": "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32",
+        "key": "minecraft:iron_ingot",
+        "x": -365,
+        "y": -3,
+        "w": 172,
+        "h": 127
+      },
+      "raw/group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62": {
+        "id": "raw/group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62",
+        "key": "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62",
+        "x": -545,
+        "y": -113,
+        "w": 132,
+        "h": 43
+      },
+      "raw/minecraft:iron_ore": {
+        "id": "raw/minecraft:iron_ore",
+        "key": "minecraft:iron_ore",
+        "x": -545,
+        "y": -52,
+        "w": 132,
+        "h": 43
+      },
+      "raw/minecraft:cobblestone": {
+        "id": "raw/minecraft:cobblestone",
+        "key": "minecraft:cobblestone",
+        "x": -545,
+        "y": 9,
+        "w": 132,
+        "h": 43
+      },
+      "raw/minecraft:redstone": {
+        "id": "raw/minecraft:redstone",
+        "key": "minecraft:redstone",
+        "x": -545,
+        "y": 70,
+        "w": 132,
+        "h": 43
+      }
+    },
+    "incomplete": false,
+    "runs": {
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511": 4,
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31": 3,
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32": 4
+    }
+  },
+  "capacity": {
+    "root": "minecraft:piston",
+    "goals": {
+      "minecraft:piston": 4
+    },
+    "need": {
+      "minecraft:piston": 4,
+      "minecraft:oak_planks": 12,
+      "minecraft:cobblestone": 16,
+      "minecraft:iron_ingot": 4,
+      "minecraft:redstone": 4,
+      "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62": 3,
+      "minecraft:iron_ore": 4
+    },
+    "taken": {
+      "minecraft:cobblestone": 16,
+      "minecraft:redstone": 4,
+      "minecraft:iron_ore": 4,
+      "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62": 3
+    },
+    "raw": {},
+    "leftover": {},
+    "random": [],
+    "locked": {},
+    "cycles": [],
+    "pending": [],
+    "steps": {
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511": {
+        "id": "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511",
+        "method": "Верстак",
+        "station": "minecraft:crafting_table",
+        "grid": true,
+        "inputs": [
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          },
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 1,
+            "tool": false
+          },
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 2,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 3,
+            "tool": false
+          },
+          {
+            "key": "minecraft:iron_ingot",
+            "count": 1,
+            "cell": 4,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 5,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 6,
+            "tool": false
+          },
+          {
+            "key": "minecraft:redstone",
+            "count": 1,
+            "cell": 7,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 8,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:piston",
+            "count": 1,
+            "chance": 1.0
+          }
+        ]
+      },
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31": {
+        "id": "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31",
+        "method": "Верстак • без формы",
+        "station": "minecraft:crafting_table",
+        "grid": true,
+        "inputs": [
+          {
+            "key": "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:oak_planks",
+            "count": 4,
+            "chance": 1.0
+          }
+        ]
+      },
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32": {
+        "id": "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32",
+        "method": "Дутьё",
+        "station": "minecraft:blast_furnace",
+        "grid": false,
+        "inputs": [
+          {
+            "key": "minecraft:iron_ore",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:iron_ingot",
+            "count": 1,
+            "chance": 1.0
+          }
+        ]
+      }
+    },
+    "dir": 0,
+    "count": 4,
+    "dx": 727.78,
+    "dy": 249.5571376146789,
+    "zoom": 1.3366238532110093,
+    "tabs": [
+      "minecraft:piston"
+    ],
+    "expanded": [
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32",
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31",
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511"
+    ],
+    "cards": {
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511": {
+        "id": "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511",
+        "key": "minecraft:piston",
+        "x": -145,
+        "y": -51,
+        "w": 145,
+        "h": 103
+      },
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31": {
+        "id": "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31",
+        "key": "minecraft:oak_planks",
+        "x": -338,
+        "y": -124,
+        "w": 145,
+        "h": 103
+      },
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32": {
+        "id": "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32",
+        "key": "minecraft:iron_ingot",
+        "x": -365,
+        "y": -3,
+        "w": 172,
+        "h": 127
+      },
+      "raw/group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62": {
+        "id": "raw/group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62",
+        "key": "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62",
+        "x": -545,
+        "y": -113,
+        "w": 132,
+        "h": 43
+      },
+      "raw/minecraft:iron_ore": {
+        "id": "raw/minecraft:iron_ore",
+        "key": "minecraft:iron_ore",
+        "x": -545,
+        "y": -52,
+        "w": 132,
+        "h": 43
+      },
+      "raw/minecraft:cobblestone": {
+        "id": "raw/minecraft:cobblestone",
+        "key": "minecraft:cobblestone",
+        "x": -545,
+        "y": 9,
+        "w": 132,
+        "h": 43
+      },
+      "raw/minecraft:redstone": {
+        "id": "raw/minecraft:redstone",
+        "key": "minecraft:redstone",
+        "x": -545,
+        "y": 70,
+        "w": 132,
+        "h": 43
+      }
+    },
+    "incomplete": false,
+    "runs": {
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511": 4,
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31": 3,
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32": 4
+    }
+  },
+  "extra": {
+    "root": "minecraft:piston",
+    "goals": {
+      "minecraft:piston": 6
+    },
+    "need": {
+      "minecraft:piston": 6,
+      "minecraft:oak_planks": 12,
+      "minecraft:cobblestone": 16,
+      "minecraft:iron_ingot": 4,
+      "minecraft:redstone": 4,
+      "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62": 3,
+      "minecraft:iron_ore": 4
+    },
+    "taken": {
+      "minecraft:piston": 2,
+      "minecraft:cobblestone": 16,
+      "minecraft:redstone": 4,
+      "minecraft:iron_ore": 4,
+      "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62": 3
+    },
+    "raw": {},
+    "leftover": {},
+    "random": [],
+    "locked": {},
+    "cycles": [],
+    "pending": [],
+    "steps": {
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511": {
+        "id": "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511",
+        "method": "Верстак",
+        "station": "minecraft:crafting_table",
+        "grid": true,
+        "inputs": [
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          },
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 1,
+            "tool": false
+          },
+          {
+            "key": "minecraft:oak_planks",
+            "count": 1,
+            "cell": 2,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 3,
+            "tool": false
+          },
+          {
+            "key": "minecraft:iron_ingot",
+            "count": 1,
+            "cell": 4,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 5,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 6,
+            "tool": false
+          },
+          {
+            "key": "minecraft:redstone",
+            "count": 1,
+            "cell": 7,
+            "tool": false
+          },
+          {
+            "key": "minecraft:cobblestone",
+            "count": 1,
+            "cell": 8,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:piston",
+            "count": 1,
+            "chance": 1.0
+          }
+        ]
+      },
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31": {
+        "id": "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31",
+        "method": "Верстак • без формы",
+        "station": "minecraft:crafting_table",
+        "grid": true,
+        "inputs": [
+          {
+            "key": "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:oak_planks",
+            "count": 4,
+            "chance": 1.0
+          }
+        ]
+      },
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32": {
+        "id": "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32",
+        "method": "Дутьё",
+        "station": "minecraft:blast_furnace",
+        "grid": false,
+        "inputs": [
+          {
+            "key": "minecraft:iron_ore",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:iron_ingot",
+            "count": 1,
+            "chance": 1.0
+          }
+        ]
+      }
+    },
+    "dir": 0,
+    "count": 6,
+    "dx": 727.78,
+    "dy": 249.5571376146789,
+    "zoom": 1.3366238532110093,
+    "tabs": [
+      "minecraft:piston"
+    ],
+    "expanded": [
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32",
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31",
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511"
+    ],
+    "cards": {
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511": {
+        "id": "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511",
+        "key": "minecraft:piston",
+        "x": -145,
+        "y": -51,
+        "w": 145,
+        "h": 103
+      },
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31": {
+        "id": "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31",
+        "key": "minecraft:oak_planks",
+        "x": -338,
+        "y": -124,
+        "w": 145,
+        "h": 103
+      },
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32": {
+        "id": "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32",
+        "key": "minecraft:iron_ingot",
+        "x": -365,
+        "y": -3,
+        "w": 172,
+        "h": 127
+      },
+      "raw/group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62": {
+        "id": "raw/group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62",
+        "key": "group/edbed8d1-a2a9-377d-a2eb-41b0136b7a62",
+        "x": -545,
+        "y": -113,
+        "w": 132,
+        "h": 43
+      },
+      "raw/minecraft:iron_ore": {
+        "id": "raw/minecraft:iron_ore",
+        "key": "minecraft:iron_ore",
+        "x": -545,
+        "y": -52,
+        "w": 132,
+        "h": 43
+      },
+      "raw/minecraft:cobblestone": {
+        "id": "raw/minecraft:cobblestone",
+        "key": "minecraft:cobblestone",
+        "x": -545,
+        "y": 9,
+        "w": 132,
+        "h": 43
+      },
+      "raw/minecraft:redstone": {
+        "id": "raw/minecraft:redstone",
+        "key": "minecraft:redstone",
+        "x": -545,
+        "y": 70,
+        "w": 132,
+        "h": 43
+      }
+    },
+    "incomplete": false,
+    "runs": {
+      "minecraft:piston#759e98ce-efea-3406-b5fe-e37b798c7511": 4,
+      "minecraft:oak_planks#49874dc3-5aa9-3325-90df-75d42dc49c31": 3,
+      "minecraft:iron_ingot_from_blasting_iron_ore#aa9eb644-8b1d-364b-99aa-2128f79e2a32": 4
+    }
+  },
+  "raw_iron": {
+    "root": "minecraft:raw_iron",
+    "goals": {
+      "minecraft:raw_iron": 1
+    },
+    "need": {
+      "minecraft:raw_iron": 1,
+      "minecraft:iron_ore": 1
+    },
+    "taken": {},
+    "raw": {
+      "minecraft:iron_ore": 1
+    },
+    "leftover": {},
+    "random": [],
+    "locked": {},
+    "cycles": [],
+    "pending": [],
+    "steps": {
+      "craftgraph:block_drop/minecraft:iron_ore/minecraft:raw_iron#8ca86e12-471a-3c61-ad8c-427a2227dd78": {
+        "id": "craftgraph:block_drop/minecraft:iron_ore/minecraft:raw_iron#8ca86e12-471a-3c61-ad8c-427a2227dd78",
+        "method": "Добыча блока",
+        "station": "minecraft:stone_pickaxe",
+        "grid": false,
+        "inputs": [
+          {
+            "key": "minecraft:iron_ore",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:raw_iron",
+            "count": 1,
+            "chance": 1.0
+          }
+        ]
+      }
+    },
+    "dir": 0,
+    "count": 1,
+    "dx": 565.3,
+    "dy": 212.3,
+    "zoom": 1.3,
+    "tabs": [
+      "minecraft:piston",
+      "minecraft:chest",
+      "minecraft:raw_iron"
+    ],
+    "expanded": [
+      "craftgraph:block_drop/minecraft:iron_ore/minecraft:raw_iron#8ca86e12-471a-3c61-ad8c-427a2227dd78"
+    ],
+    "cards": {
+      "craftgraph:block_drop/minecraft:iron_ore/minecraft:raw_iron#8ca86e12-471a-3c61-ad8c-427a2227dd78": {
+        "id": "craftgraph:block_drop/minecraft:iron_ore/minecraft:raw_iron#8ca86e12-471a-3c61-ad8c-427a2227dd78",
+        "key": "minecraft:raw_iron",
+        "x": -132,
+        "y": -27,
+        "w": 218,
+        "h": 132
+      },
+      "raw/minecraft:iron_ore": {
+        "id": "raw/minecraft:iron_ore",
+        "key": "minecraft:iron_ore",
+        "x": -398,
+        "y": -21,
+        "w": 132,
+        "h": 43
+      }
+    },
+    "incomplete": false,
+    "runs": {
+      "craftgraph:block_drop/minecraft:iron_ore/minecraft:raw_iron#8ca86e12-471a-3c61-ad8c-427a2227dd78": 1
+    }
+  },
+  "flint": {
+    "root": "minecraft:flint",
+    "goals": {
+      "minecraft:flint": 1
+    },
+    "need": {
+      "minecraft:flint": 1,
+      "minecraft:gravel": 1
+    },
+    "taken": {},
+    "raw": {
+      "minecraft:gravel": 1
+    },
+    "leftover": {},
+    "random": [
+      "minecraft:flint"
+    ],
+    "locked": {},
+    "cycles": [],
+    "pending": [],
+    "steps": {
+      "craftgraph:block_drop/minecraft:gravel/minecraft:flint#5266e6dd-4365-344c-9458-1c1abafeb067": {
+        "id": "craftgraph:block_drop/minecraft:gravel/minecraft:flint#5266e6dd-4365-344c-9458-1c1abafeb067",
+        "method": "Добыча блока",
+        "station": "minecraft:iron_shovel",
+        "grid": false,
+        "inputs": [
+          {
+            "key": "minecraft:gravel",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:flint",
+            "count": 1,
+            "chance": 0.1
+          }
+        ]
+      }
+    },
+    "dir": 0,
+    "count": 1,
+    "dx": 621.2,
+    "dy": 263.0,
+    "zoom": 1.3,
+    "tabs": [
+      "minecraft:piston",
+      "minecraft:chest",
+      "minecraft:raw_iron",
+      "minecraft:flint"
+    ],
+    "expanded": [
+      "craftgraph:block_drop/minecraft:gravel/minecraft:flint#5266e6dd-4365-344c-9458-1c1abafeb067"
+    ],
+    "cards": {
+      "craftgraph:block_drop/minecraft:gravel/minecraft:flint#5266e6dd-4365-344c-9458-1c1abafeb067": {
+        "id": "craftgraph:block_drop/minecraft:gravel/minecraft:flint#5266e6dd-4365-344c-9458-1c1abafeb067",
+        "key": "minecraft:flint",
+        "x": -218,
+        "y": -66,
+        "w": 218,
+        "h": 132
+      },
+      "raw/minecraft:gravel": {
+        "id": "raw/minecraft:gravel",
+        "key": "minecraft:gravel",
+        "x": -398,
+        "y": -21,
+        "w": 132,
+        "h": 43
+      }
+    },
+    "incomplete": false,
+    "runs": {
+      "craftgraph:block_drop/minecraft:gravel/minecraft:flint#5266e6dd-4365-344c-9458-1c1abafeb067": 1
+    }
+  },
+  "clay_ball": {
+    "root": "minecraft:clay_ball",
+    "goals": {
+      "minecraft:clay_ball": 1
+    },
+    "need": {
+      "minecraft:clay_ball": 1
+    },
+    "taken": {},
+    "raw": {},
+    "leftover": {},
+    "random": [],
+    "locked": {},
+    "cycles": [
+      {
+        "path": [
+          "minecraft:clay_ball",
+          "minecraft:clay",
+          "minecraft:clay_ball"
+        ],
+        "from": 0
+      }
+    ],
+    "pending": [],
+    "steps": {
+      "craftgraph:block_drop/minecraft:clay/minecraft:clay_ball#92368b35-1906-3423-bc25-e300937859e5": {
+        "id": "craftgraph:block_drop/minecraft:clay/minecraft:clay_ball#92368b35-1906-3423-bc25-e300937859e5",
+        "method": "Добыча блока",
+        "station": "minecraft:iron_shovel",
+        "grid": false,
+        "inputs": [
+          {
+            "key": "minecraft:clay",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:clay_ball",
+            "count": 4,
+            "chance": 1.0
+          }
+        ]
+      },
+      "minecraft:clay#76958798-758a-35a3-b280-fb051a18cbab": {
+        "id": "minecraft:clay#76958798-758a-35a3-b280-fb051a18cbab",
+        "method": "Верстак",
+        "station": "minecraft:crafting_table",
+        "grid": true,
+        "inputs": [
+          {
+            "key": "minecraft:clay_ball",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          },
+          {
+            "key": "minecraft:clay_ball",
+            "count": 1,
+            "cell": 1,
+            "tool": false
+          },
+          {
+            "key": "minecraft:clay_ball",
+            "count": 1,
+            "cell": 3,
+            "tool": false
+          },
+          {
+            "key": "minecraft:clay_ball",
+            "count": 1,
+            "cell": 4,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:clay",
+            "count": 1,
+            "chance": 1.0
+          }
+        ]
+      }
+    },
+    "dir": 0,
+    "count": 1,
+    "dx": 629.6500000000001,
+    "dy": 263.0,
+    "zoom": 1.3,
+    "tabs": [
+      "minecraft:piston",
+      "minecraft:chest",
+      "minecraft:raw_iron",
+      "minecraft:flint",
+      "minecraft:clay_ball"
+    ],
+    "expanded": [
+      "craftgraph:block_drop/minecraft:clay/minecraft:clay_ball#92368b35-1906-3423-bc25-e300937859e5",
+      "minecraft:clay#76958798-758a-35a3-b280-fb051a18cbab"
+    ],
+    "cards": {
+      "craftgraph:block_drop/minecraft:clay/minecraft:clay_ball#92368b35-1906-3423-bc25-e300937859e5": {
+        "id": "craftgraph:block_drop/minecraft:clay/minecraft:clay_ball#92368b35-1906-3423-bc25-e300937859e5",
+        "key": "minecraft:clay_ball",
+        "x": -218,
+        "y": -66,
+        "w": 218,
+        "h": 132
+      },
+      "minecraft:clay#76958798-758a-35a3-b280-fb051a18cbab": {
+        "id": "minecraft:clay#76958798-758a-35a3-b280-fb051a18cbab",
+        "key": "minecraft:clay",
+        "x": -411,
+        "y": -51,
+        "w": 145,
+        "h": 103
+      }
+    },
+    "incomplete": false,
+    "runs": {}
+  },
+  "oak_sapling": {
+    "root": "minecraft:oak_sapling",
+    "goals": {
+      "minecraft:oak_sapling": 1
+    },
+    "need": {
+      "minecraft:oak_sapling": 1,
+      "minecraft:oak_leaves": 1
+    },
+    "taken": {},
+    "raw": {
+      "minecraft:oak_leaves": 1
+    },
+    "leftover": {},
+    "random": [
+      "minecraft:oak_sapling"
+    ],
+    "locked": {},
+    "cycles": [],
+    "pending": [],
+    "steps": {
+      "craftgraph:block_drop/minecraft:oak_leaves/minecraft:oak_sapling#cac0a1dd-8c99-3a80-9e7a-172f874774c5": {
+        "id": "craftgraph:block_drop/minecraft:oak_leaves/minecraft:oak_sapling#cac0a1dd-8c99-3a80-9e7a-172f874774c5",
+        "method": "Добыча блока",
+        "station": "",
+        "grid": false,
+        "inputs": [
+          {
+            "key": "minecraft:oak_leaves",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:oak_sapling",
+            "count": 1,
+            "chance": -1.0
+          }
+        ]
+      }
+    },
+    "dir": 0,
+    "count": 1,
+    "dx": 621.2,
+    "dy": 263.0,
+    "zoom": 1.3,
+    "tabs": [
+      "minecraft:piston",
+      "minecraft:chest",
+      "minecraft:raw_iron",
+      "minecraft:flint",
+      "minecraft:clay_ball",
+      "minecraft:oak_sapling"
+    ],
+    "expanded": [
+      "craftgraph:block_drop/minecraft:oak_leaves/minecraft:oak_sapling#cac0a1dd-8c99-3a80-9e7a-172f874774c5"
+    ],
+    "cards": {
+      "craftgraph:block_drop/minecraft:oak_leaves/minecraft:oak_sapling#cac0a1dd-8c99-3a80-9e7a-172f874774c5": {
+        "id": "craftgraph:block_drop/minecraft:oak_leaves/minecraft:oak_sapling#cac0a1dd-8c99-3a80-9e7a-172f874774c5",
+        "key": "minecraft:oak_sapling",
+        "x": -218,
+        "y": -66,
+        "w": 218,
+        "h": 132
+      },
+      "raw/minecraft:oak_leaves": {
+        "id": "raw/minecraft:oak_leaves",
+        "key": "minecraft:oak_leaves",
+        "x": -398,
+        "y": -21,
+        "w": 132,
+        "h": 43
+      }
+    },
+    "incomplete": false,
+    "runs": {
+      "craftgraph:block_drop/minecraft:oak_leaves/minecraft:oak_sapling#cac0a1dd-8c99-3a80-9e7a-172f874774c5": 1
+    }
+  },
+  "dyechosen": {
+    "root": "minecraft:light_gray_dye",
+    "goals": {
+      "minecraft:light_gray_dye": 1
+    },
+    "need": {
+      "minecraft:light_gray_dye": 1,
+      "minecraft:gray_dye": 1,
+      "minecraft:white_dye": 2,
+      "minecraft:black_dye": 1
+    },
+    "taken": {},
+    "raw": {},
+    "leftover": {
+      "minecraft:light_gray_dye": 1,
+      "minecraft:gray_dye": 1
+    },
+    "random": [],
+    "locked": {},
+    "cycles": [],
+    "pending": [
+      "minecraft:black_dye",
+      "minecraft:white_dye"
+    ],
+    "steps": {
+      "minecraft:light_gray_dye_from_gray_white_dye#35548c25-dbd2-36f4-b71e-9cf759f4ac86": {
+        "id": "minecraft:light_gray_dye_from_gray_white_dye#35548c25-dbd2-36f4-b71e-9cf759f4ac86",
+        "method": "Верстак • без формы",
+        "station": "minecraft:crafting_table",
+        "grid": true,
+        "inputs": [
+          {
+            "key": "minecraft:gray_dye",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          },
+          {
+            "key": "minecraft:white_dye",
+            "count": 1,
+            "cell": 1,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:light_gray_dye",
+            "count": 2,
+            "chance": 1.0
+          }
+        ]
+      },
+      "minecraft:gray_dye#ec16c01b-beb9-335f-acb2-2551d1619e09": {
+        "id": "minecraft:gray_dye#ec16c01b-beb9-335f-acb2-2551d1619e09",
+        "method": "Верстак • без формы",
+        "station": "minecraft:crafting_table",
+        "grid": true,
+        "inputs": [
+          {
+            "key": "minecraft:black_dye",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          },
+          {
+            "key": "minecraft:white_dye",
+            "count": 1,
+            "cell": 1,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:gray_dye",
+            "count": 2,
+            "chance": 1.0
+          }
+        ]
+      }
+    },
+    "dir": 0,
+    "count": 1,
+    "dx": 439.85,
+    "dy": 231.15000000000003,
+    "zoom": 1.3,
+    "tabs": [
+      "minecraft:piston",
+      "minecraft:chest",
+      "minecraft:raw_iron",
+      "minecraft:flint",
+      "minecraft:clay_ball",
+      "minecraft:oak_sapling",
+      "minecraft:light_gray_dye"
+    ],
+    "expanded": [
+      "minecraft:light_gray_dye_from_gray_white_dye#35548c25-dbd2-36f4-b71e-9cf759f4ac86"
+    ],
+    "cards": {
+      "minecraft:light_gray_dye_from_gray_white_dye#35548c25-dbd2-36f4-b71e-9cf759f4ac86": {
+        "id": "minecraft:light_gray_dye_from_gray_white_dye#35548c25-dbd2-36f4-b71e-9cf759f4ac86",
+        "key": "minecraft:light_gray_dye",
+        "x": -132,
+        "y": -27,
+        "w": 145,
+        "h": 103
+      },
+      "minecraft:gray_dye#ec16c01b-beb9-335f-acb2-2551d1619e09": {
+        "id": "minecraft:gray_dye#ec16c01b-beb9-335f-acb2-2551d1619e09",
+        "key": "minecraft:gray_dye",
+        "x": -338,
+        "y": -88,
+        "w": 145,
+        "h": 103
+      },
+      "raw/minecraft:white_dye": {
+        "id": "raw/minecraft:white_dye",
+        "key": "minecraft:white_dye",
+        "x": -325,
+        "y": 33,
+        "w": 132,
+        "h": 55
+      }
+    },
+    "incomplete": false,
+    "runs": {
+      "minecraft:light_gray_dye_from_gray_white_dye#35548c25-dbd2-36f4-b71e-9cf759f4ac86": 1,
+      "minecraft:gray_dye#ec16c01b-beb9-335f-acb2-2551d1619e09": 1
+    }
+  },
+  "direct": {
+    "root": "minecraft:raw_iron",
+    "goals": {
+      "minecraft:raw_iron": 1
+    },
+    "need": {
+      "minecraft:raw_iron": 1,
+      "minecraft:iron_ore": 1
+    },
+    "taken": {},
+    "raw": {
+      "minecraft:iron_ore": 1
+    },
+    "leftover": {},
+    "random": [],
+    "locked": {},
+    "cycles": [],
+    "pending": [],
+    "steps": {
+      "craftgraph:block_drop/minecraft:iron_ore/minecraft:raw_iron#8ca86e12-471a-3c61-ad8c-427a2227dd78": {
+        "id": "craftgraph:block_drop/minecraft:iron_ore/minecraft:raw_iron#8ca86e12-471a-3c61-ad8c-427a2227dd78",
+        "method": "Добыча блока",
+        "station": "minecraft:stone_pickaxe",
+        "grid": false,
+        "inputs": [
+          {
+            "key": "minecraft:iron_ore",
+            "count": 1,
+            "cell": 0,
+            "tool": false
+          }
+        ],
+        "outputs": [
+          {
+            "key": "minecraft:raw_iron",
+            "count": 1,
+            "chance": 1.0
+          }
+        ]
+      }
+    },
+    "dir": 0,
+    "count": 1,
+    "dx": 621.2,
+    "dy": 263.0,
+    "zoom": 1.3,
+    "tabs": [
+      "minecraft:piston",
+      "minecraft:chest",
+      "minecraft:raw_iron"
+    ],
+    "expanded": [
+      "craftgraph:block_drop/minecraft:iron_ore/minecraft:raw_iron#8ca86e12-471a-3c61-ad8c-427a2227dd78"
+    ],
+    "cards": {
+      "craftgraph:block_drop/minecraft:iron_ore/minecraft:raw_iron#8ca86e12-471a-3c61-ad8c-427a2227dd78": {
+        "id": "craftgraph:block_drop/minecraft:iron_ore/minecraft:raw_iron#8ca86e12-471a-3c61-ad8c-427a2227dd78",
+        "key": "minecraft:raw_iron",
+        "x": -218,
+        "y": -66,
+        "w": 218,
+        "h": 132
+      },
+      "raw/minecraft:iron_ore": {
+        "id": "raw/minecraft:iron_ore",
+        "key": "minecraft:iron_ore",
+        "x": -398,
+        "y": -21,
+        "w": 132,
+        "h": 43
+      }
+    },
+    "incomplete": false,
+    "runs": {
+      "craftgraph:block_drop/minecraft:iron_ore/minecraft:raw_iron#8ca86e12-471a-3c61-ad8c-427a2227dd78": 1
+    }
+  }
+}

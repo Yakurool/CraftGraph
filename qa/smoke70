@@ -1,0 +1,12 @@
+set -eu
+d=$1
+python3 ctrl $d start 'world prepare' 'amount 4' 'pref minecraft:iron_ingot minecraft:iron_ingot_from_smelting_raw_iron' 'pref planks minecraft:oak_planks' 'pref minecraft:oak_planks minecraft:oak_planks' 'pref minecraft:raw_iron raw' 'pref minecraft:redstone raw' 'item70 2' expand 'pause 4' 'move 440 29' dump 'shot expanded' 'click 606 15' 'shot config' back pin70 'pause 1' 'frame70 unselected' hotkey 'pause 0.9' 'frame70 edit' 'scroll70 806 190 -1' 'frame70 scrolled' 'scroll70 806 190 1'
+iron=$(python3 - "$d" <<'PY'
+import json,sys
+o=json.load(open(sys.argv[1]+'/edit.json'))
+a=next(v for v in o['areas'] if v['key']=='minecraft:iron_ingot')
+print(int((a['x']+a['w']/2)*o['scale']),int((a['y']+a['h']/2)*o['scale']))
+PY
+)
+read x y <<<"$iron"
+python3 ctrl $d "tap $x $y 0" 'frame70 selected' "tap $x $y 1" 'shot popup' "tap 780 $((y+69)) 0" 'shot quantity' 'key 257' 'frame70 marked' 'item70 0' 'pause 1' 'frame70 deposited' 'scroll70 805 55 7' 'shot detail' 'tap 810 50 2' 'tap 805 13 0' 'frame70 folded' 'tap 810 32 0' 'frame70 bothfold' 'tap 800 13 0' 'frame70 treeonly' 'tap 805 119 0' 'pull 717 108 660 148' 'frame70 resized' back 'world box' 'pause 1' 'shot highlighted' close show 'shot focused'

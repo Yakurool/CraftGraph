@@ -1,0 +1,3 @@
+set -eu
+d=$1
+python3 ctrl "$d" hide 'item70 4' 'pause 2' 'frame70 done' show expand 'move 444 28' 'shot stagecomplete' 'item70 0' 'pause 2' 'frame70 partialagain'
