@@ -1,0 +1,3 @@
+7c75fb1b5a5a765c6e895acc0b1f149c6985cd08c41e257d40caa6375ceac9cc  CraftGraph-0.7.3-gallery.zip
+711bfdfa67d8edeb6fc26707ce663b34a69bfc5f8a13d84eed445198acdf9a96  CraftGraph-0.7.3-mc1.21.1-neoforge.jar
+f45b650445e6b1ea3af501ef46842103fbf5c8f5cfe3a2782549deb2c40c5f8d  CraftGraph-0.7.3-sources.zip
