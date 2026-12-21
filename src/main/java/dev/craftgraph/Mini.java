@@ -52,9 +52,20 @@ final class Mini extends Screen {
 
   public void onClose() {
     drag = -1;
+    persist74();
     store();
     minecraft.setScreen(parent);
   }
+
+  static void persist74() {
+    dirty = true;
+    if (t != null && t == Tracker.target) {
+      Session73.save(t);
+      Pin71.remember();
+    }
+  }
+
+  static double ratio74 = 1;
 
   static void put(String k, int n) {
     Profiles.data.options.put(k, n);
@@ -79,6 +90,7 @@ final class Mini extends Screen {
     dirty = true;
     panX = panY = 0;
     zoom = 100;
+    if (t != null && t.p != null) t.center();
   }
 
   static void store() {
@@ -113,6 +125,7 @@ final class Mini extends Screen {
       zoom = Math.clamp(get("magnify", 100), 40, 600);
     }
     if (t == null || Tracker.plan == null) return;
+    if (t.p != Tracker.plan && t.amount != null) t.rebuild();
     if (p == Tracker.plan && !dirty && Objects.equals(selection, t.selected)) return;
     if (dirty
         || p == null
@@ -136,29 +149,7 @@ final class Mini extends Screen {
       outgoing.computeIfAbsent(l.source(), x -> new ArrayList<>()).add(l);
     }
     var queue = new ArrayDeque<String>();
-    var levels = new LinkedHashMap<String, Integer>();
-    var names = new HashMap<String, String>();
-    p.goals
-        .keySet()
-        .forEach(
-            k -> {
-              String id = p.node(k);
-              levels.put(id, 0);
-              names.put(id, k);
-              queue.add(id);
-            });
-    while (!queue.isEmpty()) {
-      String id = queue.removeFirst();
-      if (t.closed.contains(id)) continue;
-      for (var l : incoming.getOrDefault(id, List.of())) {
-        if (levels.putIfAbsent(l.source(), levels.get(id) + 1) == null) {
-          names.put(l.source(), l.item());
-          queue.add(l.source());
-        }
-      }
-    }
-    depthSizes = new int[levels.size() + 1];
-    levels.forEach((id, d) -> positions.put(id, new Point(d, depthSizes[d]++, names.get(id))));
+    for (var a : t.cards.values()) positions.put(a.id(), new Point(0, 0, a.key()));
     if (selection != null) {
       String id = p.node(selection);
       upstream.add(id);
@@ -310,8 +301,15 @@ final class Mini extends Screen {
   }
 
   static void graph(GuiGraphics g, int left, int top, int w, int h) {
+    Wires72.frame();
     if (positions.isEmpty()) return;
-    if (zoom >= 240 && Options.on("detail") && positions.size() <= Options.get("limit")) {
+    if (t.area <= LEFT || t.height <= TOP + BOTTOM) return;
+    ratio74 = min((w - 6.) / (t.area - LEFT), (h - 6.) / (t.height - TOP - BOTTOM));
+    if (ratio74 <= 0) return;
+    zoom = (int) round(t.zoom * 100);
+    if (zoom >= Options.get("detailZoom")
+        && Options.on("detail")
+        && positions.size() <= Options.get("limit")) {
       String key = selection == null ? p.root : selection;
       String id = p.node(key);
       var recipe = p.steps.get(id);
@@ -320,33 +318,30 @@ final class Mini extends Screen {
         return;
       }
     }
-    int maxDepth = 0, m = 1;
-    for (var n : positions.values()) {
-      maxDepth = max(maxDepth, n.level);
-      m = max(m, depthSizes[n.level]);
-    }
-    int step = max(16, min(35, (h - 4) / m));
-    int size = max(13, min(26, step - 3));
-    int dx = max(size + 13, min(70, (w - 12 - size) / max(1, maxDepth)));
-    double z = zoom / 100.;
-    int rootX = left + w / 2 + min(w / 2 - size / 2 - 7, dx * maxDepth / 2) + panX;
-    int mid = top + h / 2 + panY;
+    double z = t.zoom;
+    int rad = Math.clamp((int) round(29 * z * ratio74), 4, 13);
     xy.keySet().retainAll(positions.keySet());
     float f = Options.on("miniMotion") ? Flow72.ease(changedAt, Options.get("slide")) : 1;
     for (var e : positions.entrySet()) {
-      var n = e.getValue();
+      var a = t.cards.get(e.getKey());
       int[] pt = xy.computeIfAbsent(e.getKey(), k -> new int[2]);
-      pt[0] = rootX - (int) round(n.level * dx * z * (.72 + .28 * f));
+      pt[0] =
+          left
+              + w / 2
+              + (int) round(((a.x() + a.w() / 2.) * z + t.dx - (t.area + LEFT) * .5) * ratio74);
       pt[1] =
-          mid + (int) round((n.row - (depthSizes[n.level] - 1) * .5) * step * z * (.72 + .28 * f));
+          top
+              + h / 2
+              + (int)
+                  round(
+                      ((a.y() + a.h() / 2.) * z + t.dy - (t.height + TOP - BOTTOM) * .5) * ratio74);
     }
-    int rad = max(4, (int) (size * z * .5));
     if (Options.on("wires"))
       for (var link : p.links) {
         int[] a = xy.get(link.source()), b = xy.get(link.target());
         if (a == null
             || b == null
-            || t.closed.contains(link.target())
+            || !t.expanded.contains(link.target())
             || p.locked.containsKey(link.target())) continue;
         if (max(a[0], b[0]) < left
             || min(a[0], b[0]) > left + w
@@ -362,7 +357,8 @@ final class Mini extends Screen {
                       ? Options.rgb("down")
                       : B2.header;
         boolean ready = selection == null && Progress.done(p, link.item());
-        Wires72.simple(g, col, ready, f, true, a[0], a[1], b[0], b[1], false);
+        new Wires72(t, link.item())
+            .simple(g, col, ready, f, true, a[0], a[1], b[0], b[1], t.edit.dir >= 2);
       }
     for (var e : positions.entrySet()) {
       var n = e.getValue();
@@ -423,7 +419,7 @@ final class Mini extends Screen {
               x + 1 + (int) ((d - 2.) * p.taken.get(k) / p.need.get(k)),
               y + d,
               GREEN);
-        if (t.closed.contains(id)) text(g, "+", x, y, 8, TEAL);
+        if (p.steps.containsKey(id) && !t.expanded.contains(id)) text(g, "+", x, y, 8, TEAL);
         if (selection != null && !upstream.contains(id) && !downstream.contains(id)) {
           g.pose().pushPose();
           g.pose().translate(0, 0, 230);
@@ -437,7 +433,7 @@ final class Mini extends Screen {
 
   static void detail(GuiGraphics g, int x, int y, int w, int h, String id, String k, Recipe r) {
     int cw = r.grid() ? 145 : t.c.diagram(r).width, ch = r.grid() ? 103 : t.c.diagram(r).height;
-    float z = min((w - 6f) / cw, (h - 6f) / ch) * zoom / 255f;
+    float z = min((w - 6f) / cw, (h - 6f) / ch) * zoom / (float) Options.get("detailZoom");
     var old = t.p;
     String oldHover = t.hover;
     int prior = t.hits.size();
@@ -552,7 +548,8 @@ final class Mini extends Screen {
       if (node != null && b == 1) {
         if (!Options.on("menu")) {
           String id = p.node(node.key);
-          if (!t.closed.remove(id)) t.closed.add(id);
+          t.toggle(id);
+          persist74();
           dirty = true;
           return true;
         }
@@ -587,6 +584,8 @@ final class Mini extends Screen {
         put("w" + drag, Math.clamp((int) round(100 * (panel.x + panel.w - x) / sw), 12, 75));
       if (resizeY) put("h" + drag, Math.clamp((int) round(100 * (y - panel.y) / sh), 10, 65));
     } else if (drag == 0) {
+      t.dx += rx / scale / ratio74;
+      t.dy += ry / scale / ratio74;
       panX += round(rx / scale);
       panY += round(ry / scale);
       action = 6;
@@ -624,9 +623,13 @@ final class Mini extends Screen {
     if (panels[1] != null && panels[1].has(x, y))
       scroll = Math.clamp(scroll - (int) signum(v), 0, limit);
     else if (panels[0] != null && panels[0].has(x, y)) {
-      int old = zoom;
-      zoom = Math.clamp((int) round(zoom * pow(1 + Options.get("wheel") * .01, v)), 40, 600);
-      if ((old < 240) != (zoom < 240)) panX = panY = 0;
+      double old = t.zoom;
+      t.zoom = Math.clamp(old * pow(1 + Options.get("wheel") * .01, v), .10, 3.);
+      double cx = (t.area + LEFT) * .5, cy = (t.height + TOP - BOTTOM) * .5;
+      t.dx = cx + (t.dx - cx) * t.zoom / old;
+      t.dy = cy + (t.dy - cy) * t.zoom / old;
+      zoom = (int) round(t.zoom * 100);
+      panX = panY = 0;
     }
     return true;
   }
@@ -644,6 +647,11 @@ final class Mini extends Screen {
   }
 
   public boolean keyPressed(int k, int s, int m) {
+    if (active() && hasControlDown() && (k == 90 || k == 89)) {
+      t.edit.shift(k == 90);
+      persist74();
+      return true;
+    }
     if (StockKeys.interact.matches(k, s)) {
       if (!Options.on("hold")) onClose();
       return true;

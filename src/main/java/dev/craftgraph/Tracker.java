@@ -32,6 +32,18 @@ final class Tracker {
     error = "";
   }
 
+  static void follow(TreeScreen t) {
+    if (target == t) {
+      update(true);
+      return;
+    }
+    if (target != null) pins.remove(target);
+    pins.remove(t);
+    pins.addFirst(t);
+    Mini.clear();
+    update(true);
+  }
+
   static void pin(TreeScreen t) {
     stop();
     add(t);

@@ -104,13 +104,17 @@ final class Session73 {
         tab.closed.addAll(saved.collapsed.get(i));
         if (!saved.selections.get(i).isBlank()) tab.selected = saved.selections.get(i);
         String rid = saved.initial.get(i);
-        if (!rid.isEmpty())
+        if (!rid.isEmpty() && tab.c.chosen(tab.root) == null)
           tab.initial =
               tab.c.recipes(tab.root).stream()
                   .filter(r -> rid.equals(r.id()))
                   .findFirst()
                   .orElse(null);
       }
+      if (fresh.root.isEmpty())
+        return saved.active >= 0 && saved.active < board.tabs.size()
+            ? board.tabs.get(saved.active)
+            : board;
       if (match != null) {
         if (fresh.initial != null
             && match.initial != null

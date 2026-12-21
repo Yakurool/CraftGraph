@@ -395,6 +395,49 @@ public class Smoke {
             m.setScreen((Screen) fresh);
             tree = (Screen) fresh;
           }
+          case "inventory74" ->
+              m.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(m.player));
+          case "invoke74" -> {
+            var a = (List<?>) call(Class.forName("dev.craftgraph.Client"), "actions", m.screen);
+            if (a.size() != 1) throw new AssertionError("inventory actions " + a.size());
+            var button = a.getFirst();
+            NeoForge.EVENT_BUS.post(
+                new ScreenEvent.MouseButtonPressed.Pre(
+                    m.screen, (int) get(button, "x") + 3, (int) get(button, "y") + 3, 0));
+            if (!m.screen.getClass().getName().endsWith("TreeScreen"))
+              throw new AssertionError(m.screen);
+            log("PASS inventory74 " + get(m.screen, "root"));
+          }
+          case "active74" -> {
+            var t = get(Class.forName("dev.craftgraph.Tracker"), "target");
+            if (t != m.screen || !v[1].equals(get(t, "root")))
+              throw new AssertionError("HUD tab mismatch");
+            log("PASS active74 " + v[1]);
+          }
+          case "align74" ->
+              call(
+                  m.screen,
+                  "align74",
+                  v[1].equals("all") ? null : ((Planner.Plan) get(m.screen, "p")).node(v[1]));
+          case "jump74" -> call(m.screen, "jump74", v[1]);
+          case "settings74" -> call(m.screen, "group", 12);
+          case "sync74" -> {
+            var cl = Class.forName("dev.craftgraph.Mini");
+            call(cl, "sync");
+            var t = get(cl, "t");
+            var cards = (Map<?, ?>) get(t, "cards");
+            if (!cards.keySet().equals(((Map<?, ?>) get(cl, "positions")).keySet())
+                || cards.size() != Integer.parseInt(v[1]))
+              throw new AssertionError("HUD cards " + cards.size());
+            log("PASS sync74 " + v[1]);
+          }
+          case "favorite74" -> {
+            var t = m.screen;
+            var ids = (Map<?, ?>) call(Class.forName("dev.craftgraph.Profiles"), "values");
+            if (!String.valueOf(ids.get(v[1])).startsWith(v[2]))
+              throw new AssertionError("favorite " + ids.get(v[1]));
+            log("PASS favorite74 " + v[1]);
+          }
           case "status71" -> {
             var tracker = Class.forName("dev.craftgraph.Tracker");
             log(

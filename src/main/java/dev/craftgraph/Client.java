@@ -21,13 +21,57 @@ public final class Client {
     Planner.Recipe read(Catalog c);
   }
 
-  record Action(int x, int y, boolean star, Factory factory) {
+  static final Map<Object, List<String>> stars74 = new WeakHashMap<>();
+
+  static void open74(Screen parent) {
+    TreeScreen t = Session73.resume(new TreeScreen(parent, new Catalog(), "", null));
+    if (t.root.isEmpty()) {
+      t.root =
+          t.c.item(
+              new net.minecraft.world.item.ItemStack(
+                  net.minecraft.world.item.Items.CRAFTING_TABLE));
+      t.landing74 = true;
+    }
+    mc.setScreen(t);
+  }
+
+  record Action(
+      int x, int y, boolean star, Factory factory, Object identity, int width, int height) {
+    Action(int x, int y, boolean star, Factory factory) {
+      this(x, y, star, factory, null, 12, 12);
+    }
+
+    Action(int x, int y, int w, int h) {
+      this(x, y, false, null, null, w, h);
+    }
+
+    boolean favorite74() {
+      if (!star || identity == null) return false;
+      var pair =
+          stars74.computeIfAbsent(
+              identity,
+              k -> {
+                try {
+                  var r = factory.read(new Catalog());
+                  if (r != null && !r.outputs().isEmpty())
+                    return List.of(r.outputs().getFirst().key(), r.id());
+                } catch (RuntimeException | LinkageError ignored) {
+                }
+                return List.of();
+              });
+      return pair.size() == 2 && pair.get(1).equals(Profiles.values().get(pair.get(0)));
+    }
+
     boolean hit(double mx, double my) {
-      return mx >= x && mx < x + 12 && my >= y && my < y + 12;
+      return mx >= x && mx < x + width && my >= y && my < y + height;
     }
 
     void use(Screen parent) {
       try {
+        if (factory == null) {
+          open74(parent);
+          return;
+        }
         Catalog c = new Catalog();
         Planner.Recipe recipe = factory.read(c);
         if (recipe == null) {
@@ -37,8 +81,20 @@ public final class Client {
         c.pinned.put(recipe.id(), recipe);
         String root = recipe.outputs().get(0).key();
         if (star) {
-          Profiles.choose(root, recipe.id());
-          message("Выбран рецепт • " + c.name(root));
+          if (c.locked(recipe) != null) {
+            message("Рецепт закрыт");
+            return;
+          }
+          boolean clear = recipe.id().equals(Profiles.values().get(root));
+          Profiles.choose(root, clear ? null : recipe.id());
+          if (Tracker.target != null) {
+            var t = Tracker.target;
+            for (var tab : t.tabs) if (tab.root.equals(root)) tab.initial = null;
+            t.c.project.overrides.remove(root);
+            t.rebuild();
+            Session73.save(t);
+          }
+          message((clear ? "Выбор снят • " : "Выбран рецепт • ") + c.name(root));
         } else {
           mc.setScreen(Session73.resume(new TreeScreen(parent, c, root, recipe)));
         }
@@ -53,15 +109,20 @@ public final class Client {
           g,
           x,
           y,
-          12,
-          12,
+          width,
+          height,
           2,
           over ? TreeScreen.TEAL : TreeScreen.EDGE,
           over ? B2.active : TreeScreen.PAPER);
       g.pose().pushPose();
-      g.pose().translate(x + 1, y + 1, 1);
+      g.pose().translate(x + (width - 10) / 2, y + (height - 10) / 2, 1);
       g.pose().scale(.75f, .75f, 1);
-      B2.icon(g, star ? 17 : 15, 0, 0, star ? TreeScreen.GOLD : TreeScreen.TEAL);
+      B2.icon(
+          g,
+          star ? 17 : 15,
+          0,
+          0,
+          star ? (favorite74() ? TreeScreen.GOLD : TreeScreen.MUTED) : TreeScreen.TEAL);
       g.pose().popPose();
     }
   }
@@ -74,6 +135,8 @@ public final class Client {
   @SubscribeEvent
   public static void login(ClientPlayerNetworkEvent.LoggingIn e) {
     B2.refresh();
+    stars74.clear();
+    Profiles.migrate74();
     if (!jei && !emi)
       e.getPlayer()
           .displayClientMessage(
@@ -96,6 +159,12 @@ public final class Client {
   static List<Action> actions(Screen s) {
     List<Action> result = new ArrayList<>();
     try {
+      if (s instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>
+          && Options.on("inventoryButton")) {
+        Action button = emi ? EmiBridge.inventory74() : null;
+        if (button == null && jei) button = JeiBridge.inventory74();
+        if (button != null) result.add(button);
+      }
       if (emi && s.getClass().getName().equals("dev.emi.emi.screen.RecipeScreen"))
         EmiBridge.buttons(s, result);
       if (jei && s.getClass().getName().equals("mezz.jei.gui.recipes.RecipesGui"))
@@ -107,7 +176,7 @@ public final class Client {
     return result;
   }
 
-  @SubscribeEvent
+  @SubscribeEvent(priority = EventPriority.LOWEST)
   public static void render(ScreenEvent.Render.Post e) {
     var g = e.getGuiGraphics();
     for (Action a : actions(e.getScreen())) {
@@ -119,7 +188,11 @@ public final class Client {
         g.renderTooltip(
             mc.font,
             Component.literal(
-                a.star ? "CraftGraph • Предпочитать рецепт" : "CraftGraph • Открыть дерево"),
+                a.star
+                    ? (a.favorite74()
+                        ? "CraftGraph • Снять выбор"
+                        : "CraftGraph • Выбрать основным")
+                    : "CraftGraph • Открыть дерево"),
             e.getMouseX(),
             e.getMouseY());
       g.pose().popPose();

@@ -31,6 +31,17 @@ final class EmiBridge {
     public void render(net.minecraft.client.gui.GuiGraphics g, int x, int y, float dt) {}
   }
 
+  static Client.Action inventory74() {
+    if (dev.emi.emi.screen.EmiScreenManager.isDisabled()) return null;
+    var tree = dev.emi.emi.screen.EmiScreenManager.tree;
+    if (tree != null && tree.visible && tree.getX() > 0)
+      return new Client.Action(tree.getX(), tree.getY(), tree.getWidth(), tree.getHeight());
+    var search = dev.emi.emi.screen.EmiScreenManager.search;
+    if (search != null && search.visible && search.getX() > 18)
+      return new Client.Action(search.getX() - 18, search.getY(), 16, 16);
+    return null;
+  }
+
   static void buttons(Screen s, List<Client.Action> actions) {
     for (Object obj : (List<?>) Client.field(s, "currentPage")) {
       WidgetGroup group = (WidgetGroup) obj;
@@ -40,7 +51,7 @@ final class EmiBridge {
           || (group.recipe.getClass().getName().startsWith("com.yanny.ali.")
               && !group.recipe.getClass().getName().endsWith(".EmiBlockLoot"))
           || group.recipe.getOutputs().isEmpty()) continue;
-      boolean hasTree = false;
+      boolean hasTree = false, hasStar = false;
       for (int i = 0; i < group.widgets.size(); i++) {
         Widget w = group.widgets.get(i);
         if (w instanceof RecipeTreeButtonWidget || w instanceof RecipeDefaultButtonWidget) {
@@ -49,14 +60,28 @@ final class EmiBridge {
         }
         if (w instanceof Marker m) {
           hasTree |= !m.star;
+          hasStar |= m.star;
           actions.add(
               new Client.Action(
                   group.x() + m.bounds.x(),
                   group.y() + m.bounds.y(),
                   m.star,
-                  c -> convert(c, group.recipe)));
+                  c -> convert(c, group.recipe),
+                  group.recipe,
+                  12,
+                  12));
         }
       }
+      if (!hasStar)
+        actions.add(
+            new Client.Action(
+                group.x() - 16,
+                group.y() + 14,
+                true,
+                c -> convert(c, group.recipe),
+                group.recipe,
+                12,
+                12));
       if (!hasTree)
         actions.add(
             new Client.Action(group.x() - 16, group.y(), false, c -> convert(c, group.recipe)));

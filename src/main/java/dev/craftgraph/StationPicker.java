@@ -18,6 +18,7 @@ final class StationPicker {
   private String key, tip;
 
   void invalidate() {
+    costs74.clear();
     index = null;
     failures.clear();
   }
@@ -38,9 +39,7 @@ final class StationPicker {
   }
 
   private void favorite(TreeScreen t, Recipe r) {
-    var favorites = Profiles.data.recipeStars;
-    if (!favorites.remove(r.id())) favorites.add(r.id());
-    Profiles.save();
+    t.choose(key, r.id().equals(t.c.preference(key)) ? null : r.id());
     invalidate();
   }
 
@@ -74,7 +73,7 @@ final class StationPicker {
           new StationIndex(
               t.c.recipes(key),
               r -> lock(t, r),
-              Options.on("starsFirst") ? Profiles.data.recipeStars : Set.of());
+              Options.on("starsFirst") ? Collections.singleton(t.c.preference(key)) : Set.of());
       var cursor =
           index.open(Options.on("rememberTab") ? history.get(key) : null, preferred(t), per);
       station = 0;
@@ -102,6 +101,7 @@ final class StationPicker {
     }
     t.hits.clear();
     tip = null;
+    cost74 = null;
     g.pose().pushPose();
     try {
       g.pose().translate(0, 0, 240);
@@ -186,9 +186,74 @@ final class StationPicker {
           () -> t.choose(key, null));
       if (tip != null)
         g.renderTooltip(Minecraft.getInstance().font, Component.literal(tip), mx, my);
+      else if (cost74 != null)
+        g.renderComponentTooltip(Minecraft.getInstance().font, cost74, mx, my);
     } finally {
       g.pose().popPose();
     }
+  }
+
+  final Map<String, List<Component>> costs74 = new HashMap<>();
+  List<Component> cost74;
+
+  List<Component> estimate74(TreeScreen t, Recipe recipe) {
+    var lines = new ArrayList<Component>();
+    try {
+      long n = t.p.need.getOrDefault(key, 1L);
+      var book = t.book73();
+      Book trial =
+          new Book() {
+            public String preference(String k) {
+              return k.equals(key) ? recipe.id() : book.preference(k);
+            }
+
+            public List<Recipe> recipes(String k) {
+              return book.recipes(k);
+            }
+
+            public String locked(Recipe r) {
+              return book.locked(r);
+            }
+
+            public String unavailable(String k) {
+              return book.unavailable(k);
+            }
+
+            public List<String> options(String k) {
+              return book.options(k);
+            }
+          };
+      Plan all = Planner.solve(trial, key, n, Map.of());
+      if (!all.locked.isEmpty()) return List.of(Component.literal("Часть этапов закрыта"));
+      Plan left = Planner.solve(trial, key, n, Tracker.available(t));
+      if (!left.locked.isEmpty()) return List.of(Component.literal("Часть этапов закрыта"));
+      if (!all.cycles.isEmpty() || !left.cycles.isEmpty())
+        return List.of(Component.literal("Ошибка: бесконечный цикл"));
+      lines.add(Component.literal("§bНа " + n + " • сырьё / не хватает"));
+      if (!all.pending.isEmpty() || !left.pending.isEmpty())
+        lines.add(Component.literal("§6Нужно выбрать рецепты"));
+      if (!all.random.isEmpty()) lines.add(Component.literal("§6При успехе • без гарантии"));
+      var keys = new LinkedHashSet<>(all.raw.keySet());
+      keys.addAll(left.raw.keySet());
+      for (String k : keys) {
+        if (lines.size() >= 12) {
+          lines.add(Component.literal("…"));
+          break;
+        }
+        long missing = left.raw.getOrDefault(k, 0L);
+        lines.add(
+            Component.literal(
+                t.c.name(k)
+                    + "  "
+                    + t.c.unit(k, all.raw.getOrDefault(k, 0L))
+                    + " / "
+                    + (missing > 0 ? "§c" : "§a")
+                    + t.c.unit(k, missing)));
+      }
+    } catch (RuntimeException e) {
+      return List.of(Component.literal("Расчёт недоступен"));
+    }
+    return lines;
   }
 
   private void card(
@@ -209,6 +274,8 @@ final class StationPicker {
       if (over) tip = "Закрыто • " + (reason == null ? row.reason() : reason);
       return;
     }
+    if (over && Options.on("previewCost"))
+      cost74 = costs74.computeIfAbsent(r.id(), unused -> estimate74(t, r));
     B2.plate(g, x, y, w, h, 4, selected || over ? TEAL : EDGE, PAPER);
     if (over || selected)
       g.fill(x + 2, y + 2, x + w - 2, y + 20, Palette71.mix(PAPER, B2.active, selected ? 55 : 33));
@@ -218,7 +285,7 @@ final class StationPicker {
       caption += " • " + t.c.name(r.inputs().getFirst().key());
     t.label(g, caption, x + 24, y + 7, w - 116, INK);
     if (selected) t.label(g, "Выбрано", x + w - 79, y + 7, 53, TEAL);
-    boolean star = Profiles.data.recipeStars.contains(r.id());
+    boolean star = r.id().equals(t.c.preference(key));
     B2.icon(g, 17, x + w - 19, y + 4, star ? GOLD : MUTED);
     t.hit(
         x,

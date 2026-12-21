@@ -1,8 +1,8 @@
 package dev.craftgraph;
 
 final class Motion71 {
-  private final long[] last = new long[8];
-  private final float[] phase = new float[8];
+  private final long[] last = new long[10];
+  private final float[] phase = new float[10];
 
   int hover(int index, boolean over) {
     long now = Options.clock();

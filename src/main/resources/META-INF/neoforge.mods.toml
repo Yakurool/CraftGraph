@@ -3,7 +3,7 @@ loaderVersion="[4,)"
 license="All Rights Reserved"
 [[mods]]
 modId="craftgraph"
-version="0.7.3"
+version="0.7.4"
 displayName="CraftGraph"
 description='''Дерево изготовления по рецептам JEI и EMI. Для работы нужен хотя бы один просмотрщик.'''
 [[dependencies.craftgraph]]

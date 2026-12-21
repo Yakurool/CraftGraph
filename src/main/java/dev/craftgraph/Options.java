@@ -16,7 +16,8 @@ final class Options {
     "Производительность",
     "Профили настроек",
     "Избранное",
-    "Выбор рецепта"
+    "Выбор рецепта",
+    "Движение ресурсов"
   };
   static final Map<String, Opt> schema = new LinkedHashMap<>();
 
@@ -108,7 +109,37 @@ final class Options {
     add("line", 2, "Готовность", "Толщина полоски", 1, 1, 4, 1);
     flag("partial", 2, "Готовность", "Частичное выполнение", true);
     add("wire", 2, "Линии", "Толщина связи", 3, 1, 7, 1);
-    flag("pulse", 2, "Линии", "Движение по связям", false);
+    add(
+        "travel",
+        12,
+        "Предметы",
+        "Движение",
+        0,
+        0,
+        3,
+        1,
+        "Выключено",
+        "Предметы",
+        "Частицы",
+        "Со следом");
+    add(
+        "liquidStyle",
+        12,
+        "Жидкости при включённом движении",
+        "Жидкость",
+        0,
+        0,
+        1,
+        1,
+        "Поток",
+        "Капли");
+    add("velocity", 12, "Движение", "Скорость предметов", 42, 10, 160, 2);
+    add("liquidSpeed", 12, "Движение", "Скорость жидкости", 56, 10, 160, 2);
+    add("parcel", 12, "Движение", "Размер значков", 10, 4, 16, 1);
+    add("density", 12, "Движение", "Плотность, %", 100, 25, 200, 5);
+    add("aura", 12, "Движение", "Свечение, %", 55, 0, 100, 5);
+    add("trail", 12, "Движение", "Длина следа", 12, 0, 32, 1);
+    add("parcelLimit", 8, "Отрисовка", "Лимит движущихся объектов", 100, 10, 400, 10);
     flag("original", 2, "Линии", "Цвет предмета", true);
     add("alpha", 2, "Линии", "Непрозрачность, %", 100, 30, 100, 5);
     color("back", 2, "Фон", 0x080f20);
@@ -135,6 +166,9 @@ final class Options {
       flag("fold" + i, 3, sub, "Свернуть панель", false);
     }
     flag("info", 3, "Мини-дерево", "Подсказки в режиме управления", true);
+    add("detailZoom", 3, "Мини-дерево", "Порог показа рецепта, %", 150, 110, 400, 10);
+    flag("inventoryButton", 5, "JEI и EMI", "Дерево рядом с поиском", true);
+    flag("previewCost", 11, "Рецепты", "Сырьё и дефицит при наведении", true);
     flag("detail", 3, "Мини-дерево", "Рецепты при приближении", true);
     flag("wires", 3, "Мини-дерево", "Показывать связи", true);
     add("rows", 3, "Этапы крафта", "Строк на странице", 6, 1, 24, 1);
@@ -204,6 +238,7 @@ final class Options {
     };
     for (int i = 0; i < keys.length; i++) map.put(keys[i], values[n][i]);
     map.put("transitionLimit", n == 0 ? 4000 : n == 1 ? 1200 : 200);
+    map.put("parcelLimit", n == 0 ? 240 : n == 1 ? 100 : 30);
     map.put("perf", n);
   }
 
@@ -267,14 +302,6 @@ final class Options {
           c + width - n,
           d + width - n,
           (get("alpha") * 255 / 100 << 24) | (tint & 0xffffff));
-      if (pass == 0 && on("pulse") && time() > 0) {
-        int span = Math.max(c - a, d - b);
-        if (span > 8) {
-          int pos = (int) (time() / 32 % span);
-          if (c > a) g.fill(a + pos, b, Math.min(c, a + pos + 3), b + 1, 0xffecf1f7);
-          else g.fill(a, b + pos, a + 1, Math.min(d, b + pos + 3), 0xffecf1f7);
-        }
-      }
       if (!ready || style != 2) break;
       width = stripe;
       tint = rgb("ready");

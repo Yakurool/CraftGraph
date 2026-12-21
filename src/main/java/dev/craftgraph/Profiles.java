@@ -67,21 +67,15 @@ final class Profiles {
     return "server/" + (mc.getCurrentServer() == null ? "local" : mc.getCurrentServer().ip);
   }
 
-  static boolean local() {
-    return data.local.contains(world());
-  }
-
   static Map<String, String> values() {
-    return data.choices.computeIfAbsent(local() ? world() : "global", x -> new TreeMap<>());
+    return data.choices.computeIfAbsent("global", x -> new TreeMap<>());
   }
 
-  static void toggle() {
-    String key = world();
-    if (!data.local.remove(key)) {
-      data.choices.putIfAbsent(key, new TreeMap<>(values()));
-      data.local.add(key);
+  static void migrate74() {
+    if (data.local.remove(world())) {
+      data.choices.getOrDefault(world(), Map.of()).forEach(values()::putIfAbsent);
+      save();
     }
-    save();
   }
 
   static void choose(String item, String id) {

@@ -38,6 +38,7 @@ final class NodeMenu extends Screen {
   }
 
   public void onClose() {
+    if (mini) Mini.persist74();
     minecraft.setScreen(parent);
   }
 
@@ -67,18 +68,12 @@ final class NodeMenu extends Screen {
               }));
     }
     if (p.steps.containsKey(id)) {
-      boolean open = mini ? !t.closed.contains(id) : t.expanded.contains(id);
+      boolean open = t.expanded.contains(id);
       entries.add(
           new Action(
               open ? "Свернуть ветвь" : "Раскрыть ветвь",
               () -> {
-                if (mini) {
-                  var old = t.edit.save();
-                  if (open) t.closed.add(id);
-                  else t.closed.remove(id);
-                  t.edit.commit(old);
-                  Mini.recenter();
-                } else t.toggle(id);
+                t.toggle(id);
                 onClose();
               }));
     }
@@ -87,12 +82,7 @@ final class NodeMenu extends Screen {
           new Action(
               "Раскрыть всё дерево",
               () -> {
-                if (mini) {
-                  var old = t.edit.save();
-                  t.closed.clear();
-                  t.edit.commit(old);
-                  Mini.recenter();
-                } else t.expand(true);
+                t.expand(true);
                 onClose();
               }));
     if (!p.locked.containsKey(id)) {
@@ -126,6 +116,22 @@ final class NodeMenu extends Screen {
         }
       }
     }
+    if (p.steps.containsKey(id))
+      entries.add(
+          new Action(
+              "Выровнять ветвь",
+              () -> {
+                t.align74(id);
+                onClose();
+              }));
+    if (t.allOpen74())
+      entries.add(
+          new Action(
+              "Свернуть всё дерево",
+              () -> {
+                t.expand(false);
+                onClose();
+              }));
     if (mini) entries.add(new Action("Показать в полном дереве", () -> Orders.open(t, key, false)));
   }
 

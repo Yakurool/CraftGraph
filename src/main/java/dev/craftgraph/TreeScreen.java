@@ -26,7 +26,7 @@ final class TreeScreen extends Screen {
   final Machines machines = new Machines();
   String selected;
   final Set<String> closed = new HashSet<>();
-  boolean firstShow = true;
+  boolean firstShow = true, landing74;
   String root;
   boolean combined;
   final Map<String, String> goalLabels = new LinkedHashMap<>();
@@ -42,14 +42,13 @@ final class TreeScreen extends Screen {
   }
 
   String stored(String k) {
-    return (c.project.active ? c.project.overrides : Profiles.values()).get(k);
+    return c.chosen(k);
   }
 
   void writeChoice(String key, String value) {
-    if (c.project.active) {
-      if (value == null) c.project.overrides.remove(key);
-      else c.project.overrides.put(key, value);
-    } else Profiles.choose(key, value);
+    if (c.project.active) c.project.overrides.remove(key);
+    Profiles.choose(key, value);
+    for (var tab : tabs) if (tab.root.equals(key)) tab.initial = null;
   }
 
   void quickSave() {
@@ -172,6 +171,15 @@ final class TreeScreen extends Screen {
       zoom = z;
     }
     firstShow = false;
+    if (landing74) {
+      startAdd();
+      return;
+    }
+    if (Client.mc.screen == this
+        && Tracker.target != null
+        && Tracker.target != this
+        && Profiles.data.hud) Tracker.follow(this);
+    Mini.dirty = true;
   }
 
   @Override
@@ -181,6 +189,10 @@ final class TreeScreen extends Screen {
 
   @Override
   public void onClose() {
+    if (landing74) {
+      minecraft.setScreen(previous);
+      return;
+    }
     if (adding) {
       endAdd();
       return;
@@ -190,6 +202,7 @@ final class TreeScreen extends Screen {
       return;
     }
     Session73.save(this);
+    if (Tracker.target == this) Pin71.remember();
     minecraft.setScreen(previous);
   }
 
@@ -241,6 +254,7 @@ final class TreeScreen extends Screen {
   @Override
   public void removed() {
     super.removed();
+    if (landing74) return;
     String key = viewKey();
     if (key == null || firstShow || edit.dir != Options.get("direction")) return;
     var views = Profiles.data.cameras;
@@ -421,6 +435,7 @@ final class TreeScreen extends Screen {
     boolean vertical = Options.get("direction") >= 2;
     var layers = new TreeMap<Integer, List<String>>();
     depth.forEach((k, n) -> layers.computeIfAbsent(n, z -> new ArrayList<>()).add(k));
+    Arrange74.order(layers, up, down);
     for (var layer : layers.values()) {
       int y = 0, w = 0;
       List<Card> column = new ArrayList<>();
@@ -470,6 +485,7 @@ final class TreeScreen extends Screen {
     if (combined) separate(lanes, depth);
     edit.place(depth);
     routeLinks(depth);
+    Mini.dirty = true;
   }
 
   // An upstream recipe with multiple owners occupies a single common column.
@@ -654,16 +670,58 @@ final class TreeScreen extends Screen {
     var old = edit.save();
     flow.begin(id);
     if (!expanded.remove(id)) expanded.add(id);
-    layout();
-    if (cards.size() > 1 && expanded.contains(id)) {
-      int[] b = bounds();
-      if ((b[0] + b[2]) * zoom + dx > area
-          || b[0] * zoom + dx < LEFT
-          || b[1] * zoom + dy < TOP
-          || (b[1] + b[3]) * zoom + dy > height - BOTTOM) center();
-    }
+    layoutStable74();
     flow.finishLayout();
     edit.commit(old);
+  }
+
+  final Deque<Edit72.Camera> return74 = new ArrayDeque<>();
+
+  void jump74(String key) {
+    if (return74.size() >= 24) return74.removeLast();
+    return74.push(edit.camera());
+    var old = edit.save();
+    flow.begin(p.node(key));
+    Orders.open(this, key, false);
+    flow.finishLayout();
+    edit.commit(old);
+  }
+
+  void align74(String branch) {
+    var old = edit.save();
+    flow.begin(branch == null ? p.node(root) : branch);
+    var keep = new LinkedHashMap<>(cards);
+    if (branch == null) {
+      offsets.clear();
+      keep.clear();
+    } else {
+      var queue = new ArrayDeque<String>();
+      queue.add(branch);
+      while (!queue.isEmpty()) {
+        String id = queue.removeFirst();
+        if (keep.remove(id) == null) continue;
+        offsets.remove(id);
+        if (expanded.contains(id)) queue.addAll(up.getOrDefault(id, List.of()));
+      }
+    }
+    edit.preserve = keep;
+    try {
+      layout();
+    } finally {
+      edit.preserve = Map.of();
+    }
+    if (branch == null) center();
+    flow.finishLayout();
+    edit.commit(old);
+  }
+
+  void layoutStable74() {
+    edit.preserve = new LinkedHashMap<>(cards);
+    try {
+      layout();
+    } finally {
+      edit.preserve = Map.of();
+    }
   }
 
   void showCycle() {
@@ -756,6 +814,7 @@ final class TreeScreen extends Screen {
 
   @Override
   public void render(GuiGraphics g, int mx, int my, float dt) {
+    Wires72.frame();
     Hit old = at(mx, my);
     hover = modal == null && !adding && old != null ? old.key : null;
     hint = old == null ? null : old.hint;
@@ -878,7 +937,7 @@ final class TreeScreen extends Screen {
   }
 
   String scope() {
-    return c.project.active ? "project" : Profiles.local() ? Profiles.world() : "global";
+    return c.project.active ? "project" : "global";
   }
 
   void recenter() {
@@ -891,12 +950,16 @@ final class TreeScreen extends Screen {
     edit.commit(old);
   }
 
+  boolean allOpen74() {
+    return !p.steps.isEmpty() && expanded.containsAll(p.steps.keySet());
+  }
+
   void expand(boolean open) {
     var old = edit.save();
     if (!firstShow) flow.begin(p.node(root));
     expanded.clear();
     if (open) expanded.addAll(p.steps.keySet());
-    layout();
+    layoutStable74();
     center();
     if (!firstShow) {
       flow.finishLayout();
@@ -932,6 +995,10 @@ final class TreeScreen extends Screen {
   }
 
   void openTab(String k) {
+    if (landing74) {
+      minecraft.setScreen(new TreeScreen(previous, c, k, null));
+      return;
+    }
     if (tabs.size() >= 24) {
       notice = "Открыто 24 вкладки";
       return;
@@ -946,7 +1013,13 @@ final class TreeScreen extends Screen {
   void closeTab(TreeScreen t) {
     int i = tabs.indexOf(t);
     tabs.remove(t);
+    if (Tracker.target == t && !tabs.isEmpty())
+      Tracker.follow(this == t ? tabs.get(max(0, i - 1)) : this);
     if (Tracker.pins.contains(t)) Tracker.remove(t);
+    if (tabs.isEmpty() && Tracker.target != null && Tracker.target.tabs == tabs) {
+      Tracker.stop();
+      Pin71.remember();
+    }
     Session73.save(tabs.isEmpty() ? this : this == t ? tabs.get(max(0, i - 1)) : this);
     if (tabs.isEmpty()) minecraft.setScreen(previous);
     else if (this == t) minecraft.setScreen(tabs.get(max(0, i - 1)));
@@ -1100,7 +1173,7 @@ final class TreeScreen extends Screen {
           null,
           null,
           () -> {
-            endAdd();
+            if (!landing74) endAdd();
             openTab(c.item(item));
           },
           null);
@@ -1112,6 +1185,10 @@ final class TreeScreen extends Screen {
   }
 
   void endAdd() {
+    if (landing74) {
+      minecraft.setScreen(previous);
+      return;
+    }
     adding = false;
     query.setValue("");
     setFocused(null);
@@ -1135,7 +1212,29 @@ final class TreeScreen extends Screen {
       g.pose().popPose();
     }
     int pw = width >= 480 ? 60 : 22;
-    int space = searchX - 29 - logo - pw - 52;
+    int space = searchX - 29 - logo - pw - 77;
+    int hx = searchX - pw - 77;
+    boolean shown = Tracker.target == this && Profiles.data.hud;
+    B2.plate(g, hx, 6, 22, 20, 3, shown ? TEAL : EDGE, B2.header);
+    B2.icon(g, 30, hx + 5, 9, shown ? TEAL : INK);
+    hit(
+        hx,
+        6,
+        22,
+        20,
+        null,
+        shown ? "Скрыть мини-дерево" : "Показать мини-дерево",
+        () -> {
+          if (shown) {
+            Profiles.data.hud = false;
+            Profiles.save();
+          } else {
+            Profiles.data.hud = true;
+            Tracker.follow(this);
+            Profiles.save();
+          }
+        },
+        null);
     int gear = searchX - pw - 52;
     B2.plate(g, gear, 6, 22, 20, 3, TEAL, B2.header);
     B2.icon(g, 13, gear + 5, 9, TEAL);
@@ -1227,7 +1326,7 @@ final class TreeScreen extends Screen {
     fitButton(g, width - 25, 5, 21, "×", false, mx, my, "Закрыть дерево", this::onClose);
     g.fill(0, TOP, LEFT, height - BOTTOM, DARK);
     g.fill(LEFT - 1, TOP, LEFT, height - BOTTOM, B2.LINE);
-    int stride = min(32, (height - TOP - BOTTOM - 4) / 8), sz = min(24, stride - 2);
+    int stride = min(32, (height - TOP - BOTTOM - 4) / 10), sz = min(24, stride - 2);
     tool(
         g,
         0,
@@ -1244,10 +1343,10 @@ final class TreeScreen extends Screen {
     tool(
         g,
         2,
-        2,
+        allOpen74() ? 28 : 26,
         false,
-        "ЛКМ • раскрыть всё   ПКМ • свернуть всё",
-        () -> expand(true),
+        allOpen74() ? "Свернуть всё дерево" : "ЛКМ • раскрыть всё   ПКМ • свернуть всё",
+        () -> expand(!allOpen74()),
         () -> expand(false),
         mx,
         my,
@@ -1297,16 +1396,9 @@ final class TreeScreen extends Screen {
         6,
         7,
         Profiles.data.inventory,
-        "ЛКМ • учитывать инвентарь   ПКМ • профиль " + (Profiles.local() ? "мира" : "общий"),
+        "Учитывать инвентарь",
         this::inventoryMode,
-        () -> {
-          Profiles.toggle();
-          initial = null;
-          undo.clear();
-          redo.clear();
-          rebuild();
-          center();
-        },
+        null,
         mx,
         my,
         sz,
@@ -1321,6 +1413,22 @@ final class TreeScreen extends Screen {
           hideSide = !hideSide;
           setPanel();
           center();
+        },
+        null,
+        mx,
+        my,
+        sz,
+        stride);
+    tool(g, 8, 29, false, "Выровнять дерево", () -> align74(null), null, mx, my, sz, stride);
+    tool(
+        g,
+        9,
+        31,
+        false,
+        "Вернуть камеру",
+        () -> {
+          if (!return74.isEmpty()) edit.camera(return74.pop());
+          else notice = "Нет предыдущего положения";
         },
         null,
         mx,
@@ -1429,10 +1537,11 @@ final class TreeScreen extends Screen {
         t = dir == 0 ? b.x : b.x + b.w;
       }
     }
+    var wire = new Wires72(this, l.item());
     Route route = routes.get(l);
     int[] bypass = f >= 1 && moving == null ? avoid73.bypass(this, l, a, b, compact) : null;
     if (bypass != null) {
-      Wires72.draw(g, color, ready, 1, false, bypass);
+      wire.draw(g, color, ready, 1, false, bypass);
       t = bypass[bypass.length - 2];
       v = bypass[bypass.length - 1];
     } else if (f >= 1
@@ -1442,17 +1551,15 @@ final class TreeScreen extends Screen {
       int m = sign * route.first, n = sign * route.last, h = route.laneY;
       if (vert) t = route.endY;
       else v = route.endY;
-      if (vert && m != n)
-        Wires72.draw(g, color, ready, 1, false, x, y, x, m, h, m, h, n, t, n, t, v);
-      else if (m != n) Wires72.draw(g, color, ready, 1, false, x, y, m, y, m, h, n, h, n, v, t, v);
-      else if (Options.get("curve") == 2)
-        Wires72.simple(g, color, ready, 1, false, x, y, t, v, vert);
-      else if (vert) Wires72.draw(g, color, ready, 1, false, x, y, x, n, t, n, t, v);
-      else Wires72.draw(g, color, ready, 1, false, x, y, n, y, n, v, t, v);
+      if (vert && m != n) wire.draw(g, color, ready, 1, false, x, y, x, m, h, m, h, n, t, n, t, v);
+      else if (m != n) wire.draw(g, color, ready, 1, false, x, y, m, y, m, h, n, h, n, v, t, v);
+      else if (Options.get("curve") == 2) wire.simple(g, color, ready, 1, false, x, y, t, v, vert);
+      else if (vert) wire.draw(g, color, ready, 1, false, x, y, x, n, t, n, t, v);
+      else wire.draw(g, color, ready, 1, false, x, y, n, y, n, v, t, v);
     } else if (!compact && f >= 1) {
       if (vert) {
         int off = min(a.x, b.x) - 9;
-        Wires72.draw(
+        wire.draw(
             g,
             color,
             ready,
@@ -1472,7 +1579,7 @@ final class TreeScreen extends Screen {
             v);
       } else {
         int off = min(a.y, b.y) - 9;
-        Wires72.draw(
+        wire.draw(
             g,
             color,
             ready,
@@ -1491,7 +1598,7 @@ final class TreeScreen extends Screen {
             t,
             v);
       }
-    } else Wires72.simple(g, color, ready, f, false, x, y, t, v, vert);
+    } else wire.simple(g, color, ready, f, false, x, y, t, v, vert);
     if (ready && Options.get("mode") == 1) color = Options.rgb("ready");
     if (f >= 1 && !compact)
       for (int i = 1; i <= 4; i++) {
@@ -1946,7 +2053,7 @@ final class TreeScreen extends Screen {
                         ? "Остаток • " + n
                         : part == -1 ? "Открыть вкладку • изменить количество" : null,
                 () -> {
-                  if (hasShiftDown() || key == 3) {
+                  if (hasShiftDown()) {
                     minecraft.setScreen(new Locator(this, k));
                     return;
                   }
@@ -1955,7 +2062,7 @@ final class TreeScreen extends Screen {
                         .filter(t -> t.root.equals(k))
                         .findFirst()
                         .ifPresent(minecraft::setScreen);
-                  else select(k);
+                  else jump74(k);
                 },
                 () -> toggle(p.node(k)));
           }

@@ -34,6 +34,18 @@ public final class JeiBridge implements IModPlugin {
     runtime = null;
   }
 
+  static Client.Action inventory74() {
+    if (runtime == null) return null;
+    var overlay = runtime.getIngredientListOverlay();
+    if (!overlay.isListDisplayed()) return null;
+    if (Client.field(overlay, "searchField") instanceof mezz.jei.gui.input.GuiTextFieldFilter box
+        && box.visible
+        && box.getWidth() > 1
+        && box.getX() > 18)
+      return new Client.Action(box.getX() - 18, box.getY() + (box.getHeight() - 16) / 2, 16, 16);
+    return null;
+  }
+
   static void buttons(Screen s, List<Client.Action> buttons) {
     for (var layout : ((mezz.jei.gui.recipes.RecipesGui) s).getVisibleRecipeLayouts()) {
       if (!World73.blockCat(layout.getRecipeCategory())
@@ -46,6 +58,15 @@ public final class JeiBridge implements IModPlugin {
       buttons.add(
           new Client.Action(
               Math.max(0, rect.getX() - 13), rect.getY() + 1, false, c -> convert(c, layout)));
+      buttons.add(
+          new Client.Action(
+              Math.max(0, rect.getX() - 13),
+              rect.getY() + 14,
+              true,
+              c -> convert(c, layout),
+              layout,
+              12,
+              12));
     }
   }
 

@@ -70,7 +70,7 @@ final class Settings extends Screen {
     Mini.text(g, label, x, y, w, color);
   }
 
-  private static final int[] sectionIcons = {13, 15, 24, 21, 7, 16, 19, 0, 12, 6, 17, 14};
+  private static final int[] sectionIcons = {13, 15, 24, 21, 7, 16, 19, 0, 12, 6, 17, 14, 32};
 
   void button(GuiGraphics g, String label, int x, int y, int w, boolean active, Runnable act) {
     B2.title(g, x, y, w, 18, active);
@@ -117,6 +117,15 @@ final class Settings extends Screen {
 
   int color(String key) {
     return 0xff000000 | val(draft, key);
+  }
+
+  static int lines74(String k) {
+    return switch (k) {
+      case "travel" -> 4;
+      case "liquidStyle" -> 2;
+      case "mode" -> 3;
+      default -> 1;
+    };
   }
 
   void preview(GuiGraphics g, int x, int y, int w, int mode) {
@@ -274,7 +283,7 @@ final class Settings extends Screen {
           last = o.sub();
           lines++;
         }
-        lines += o.key().equals("mode") ? 3 : 1;
+        lines += lines74(o.key());
       }
       if (group == 4 || group == 7 || group == 3 || group == 6) lines++;
       limit = max(0, lines - capacity);
@@ -298,21 +307,25 @@ final class Settings extends Screen {
                 INK);
           }
         }
-        for (int j = 0; j < (k.equals("mode") ? 3 : 1); j++) {
+        for (int j = 0; j < (lines74(k)); j++) {
           int yy = y + 21 * (index++ - scroll);
           if (yy < y || yy + 19 >= bottom - 30) continue;
           int v = j;
           B2.plate(g, x, yy, w, 20, 2, EDGE, PAPER);
-          if (k.equals("mode")) {
+          if (lines74(k) > 1) {
             button(
                 g,
                 (value == j ? "● " : "○ ") + o.display(j),
                 x + 19,
                 yy + 1,
-                w > 315 ? w - 135 : w - 22,
+                w > 315 ? w - 135 : !k.equals("mode") && w > 184 ? w - 118 : w - 22,
                 value == j,
                 () -> draft.put(k, v));
-            if (w > 315) preview(g, x, yy + 2, w, j);
+            if (k.equals("mode")) {
+              if (w > 315) preview(g, x, yy + 2, w, j);
+            } else if (w > 184)
+              new Wires72(parent, parent.root)
+                  .preview(g, x + w - 94, yy + 10, 80, k.equals("travel") ? j : 4 + j);
           } else {
             boolean rgb = o.max() == 0xffffff;
             int box =
