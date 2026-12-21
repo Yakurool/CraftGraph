@@ -184,7 +184,12 @@ final class StationPicker {
           mx,
           my,
           () -> t.choose(key, null));
-      if (tip != null)
+      if (cost74 != null && tip != null) {
+        var details = new ArrayList<Component>();
+        details.add(Component.literal(tip));
+        details.addAll(cost74);
+        g.renderComponentTooltip(Minecraft.getInstance().font, details, mx, my);
+      } else if (tip != null)
         g.renderTooltip(Minecraft.getInstance().font, Component.literal(tip), mx, my);
       else if (cost74 != null)
         g.renderComponentTooltip(Minecraft.getInstance().font, cost74, mx, my);

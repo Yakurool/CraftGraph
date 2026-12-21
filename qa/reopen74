@@ -1,0 +1,4 @@
+set -eu
+d=$1
+python3 ctrl72 "$d" start 'favorite74 minecraft:iron_ingot minecraft:iron_ingot_from_blasting_iron_ore' dump 'shot restart'
+cp "$d/plan.json" "$d/restart.json"

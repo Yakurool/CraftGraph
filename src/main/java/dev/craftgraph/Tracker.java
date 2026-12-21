@@ -37,7 +37,7 @@ final class Tracker {
       update(true);
       return;
     }
-    if (target != null) pins.remove(target);
+    if (target != null && !pins.contains(t)) pins.remove(target);
     pins.remove(t);
     pins.addFirst(t);
     Mini.clear();

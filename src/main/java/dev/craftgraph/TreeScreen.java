@@ -175,10 +175,8 @@ final class TreeScreen extends Screen {
       startAdd();
       return;
     }
-    if (Client.mc.screen == this
-        && Tracker.target != null
-        && Tracker.target != this
-        && Profiles.data.hud) Tracker.follow(this);
+    if (Client.mc.screen == this && Tracker.target != null && Tracker.target != this)
+      Tracker.follow(this);
     Mini.dirty = true;
   }
 

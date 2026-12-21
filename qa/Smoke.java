@@ -735,6 +735,23 @@ public class Smoke {
       } else if (state == 3) {
         shot("viewer");
         var actions = (List<?>) call(Class.forName("dev.craftgraph.Client"), "actions", m.screen);
+        if (!ModList.get().isLoaded("miei")) {
+          boolean tested = false;
+          for (var a : actions) {
+            if (!(boolean) get(a, "star")) continue;
+            for (boolean selected : new boolean[] {true, false, true}) {
+              NeoForge.EVENT_BUS.post(
+                  new ScreenEvent.MouseButtonPressed.Pre(
+                      m.screen, (int) get(a, "x") + 3, (int) get(a, "y") + 3, 0));
+              if ((boolean) call(a, "favorite74") != selected)
+                throw new AssertionError("star " + selected);
+            }
+            tested = true;
+            log("PASS star74");
+            break;
+          }
+          if (!tested) throw new AssertionError("no viewer star");
+        }
         for (var a : actions)
           if (!(boolean) get(a, "star")) {
             NeoForge.EVENT_BUS.post(

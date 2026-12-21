@@ -1,7 +1,11 @@
 set -eu
 d=$1
 bash "$(dirname "$0")/start72" "$d"
-python3 ctrl72 "$d" 'favorite74 minecraft:iron_ingot minecraft:iron_ingot_from_blasting_iron_ore' 'opts72 travel 3 curve 1' 'amount 4' 'align74 all' 'pause 0.6' dump 'shot aligned' 'pause 0.3' 'shot moving' 'align74 minecraft:iron_ingot' 'pause 0.6' 'jump74 minecraft:iron_ingot' 'pause 0.6' 'shot jump' 'tap 14 334 0' 'preview71 minecraft:iron_ingot' 'move 393 111' 'pause 0.6' 'shot estimate' back 'move 98 50' 'tap 579 15 0' 'settings74' 'pause 0.6' 'shot settings' back 'tap 554 15 0' 'active74 minecraft:piston' 'tab minecraft:chest' 'active74 minecraft:chest' 'esc73' 'inventory74' 'pause 0.6' 'shot inventory' 'invoke74' 'pause 0.6' 'active74 minecraft:chest' 'tap 155 14 0' 'active74 minecraft:piston' 'move 98 50' 'expand' 'pause 0.8' dump 'shot restored'
+python3 ctrl72 "$d" 'favorite74 minecraft:iron_ingot minecraft:iron_ingot_from_blasting_iron_ore' 'opts72 travel 3 curve 1' 'amount 4' 'align74 all' 'pause 0.6' dump 'shot aligned' 'pause 0.3' 'shot moving' 'align74 minecraft:iron_ingot' 'pause 0.6' 'jump74 minecraft:iron_ingot' 'pause 0.6' 'shot jump' 'tap 14 334 0' 'preview71 minecraft:iron_ingot' 'move 393 111' 'pause 0.6' 'shot estimate' back 'move 98 50' 'tap 606 15 0' 'settings74' 'pause 0.6' 'shot settings' back 'tap 580 15 0' 'active74 minecraft:piston' 'tab minecraft:chest' 'active74 minecraft:chest' 'esc73' 'inventory74' 'pause 0.6' 'shot inventory' 'invoke74' 'pause 0.6' 'active74 minecraft:chest' 'tap 155 14 0' 'active74 minecraft:piston' 'move 98 50' 'expand' 'pause 0.8' dump 'shot restored'
 cp "$d/plan.json" "$d/restored.json"
 python3 "$(dirname "$0")/hud73.py" "$d"
 python3 ctrl72 "$d" "sync74 7" "pause 0.5" "shot synced" "back"
+if test -f "$d/extra74"; then
+ python3 ctrl72 "$d" 'hotkey' 'pause 0.6' 'scroll70 806 64 4' 'pause 0.7' 'frame70 detail74' 'shot detail74' back 'inventory74' 'pause 0.6' 'invoke74' 'pause 0.8' dump 'shot camera74'
+ cp "$d/plan.json" "$d/camera74.json"
+fi
