@@ -1,0 +1,17 @@
+/build/
+/run/
+/mods/
+/config/
+/saves/
+/logs/
+*.class
+*.jar
+*.zip
+*.bundle
+*.log
+*.env
+.env.*
+__pycache__/
+.idea/
+.vscode/
+.DS_Store
