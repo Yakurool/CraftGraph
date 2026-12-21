@@ -1,0 +1,9 @@
+PASS Mekanism saw • 1 plank -> 6 sticks and 25% sawdust
+PASS AE2 print • top press and middle gold
+PASS AE2 processor • printed circuit / redstone / printed silicon
+PASS TFMG motor • 3 passes and 4 operations, initial shaft used once
+PASS TFMG output weights • 93.75% / 3.125% / 3.125%
+PASS MI assembler • 8 plates, 1000 mB lava and 1600 EU
+PASS Industrial Foregoing • 8 slots plus 1000 mB latex, 200 ticks
+PASS FTB KubeJS • four Reality Casings per batch, 50% stage
+PASS FTB gravel • 12% for two shards without Fortune
