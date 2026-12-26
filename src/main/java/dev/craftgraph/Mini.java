@@ -21,12 +21,11 @@ final class Mini extends Screen {
   record Point(int level, int row, String key) {}
 
   final Screen parent;
-  static Plan branch;
   static int percent;
   static final List<Box> areas = new ArrayList<>();
   static final Box[] panels = new Box[2];
   static final Map<String, Point> positions = new LinkedHashMap<>();
-  static final Set<String> upstream = new HashSet<>(), downstream = new HashSet<>();
+  static final Map<Box, Card> owners = new IdentityHashMap<>();
   static final List<String> rows = new ArrayList<>();
   static final Set<String> wanted = new HashSet<>();
   static int[] depthSizes;
@@ -44,6 +43,9 @@ final class Mini extends Screen {
   private Card dragged;
   private double grabX, grabY;
   private static boolean detailed;
+  private static String pointed;
+  // Screen coordinates inside the unscaled HUD panel.
+  static double originX, originY;
 
   void switchTab(int step) {
     if (t == null || t.tabs.isEmpty() || drag >= 0) return;
@@ -71,12 +73,12 @@ final class Mini extends Screen {
     drag = -1;
     persist74();
     store();
-    minecraft.setScreen(parent);
+    minecraft.setScreen(parent instanceof TreeScreen && t != null ? t : parent);
   }
 
   static void persist74() {
     dirty = true;
-    if (t != null && t == Tracker.target) {
+    if (t != null && t == Tracker.activeTab) {
       Session73.save(t);
       Pin71.remember();
     }
@@ -90,17 +92,17 @@ final class Mini extends Screen {
 
   static void clear() {
     p = null;
-    branch = null;
     t = null;
     selection = null;
     xy.clear();
     positions.clear();
     areas.clear();
+    owners.clear();
     wanted.clear();
     scroll = 0;
     dirty = true;
     drag = -1;
-    lastKey = null;
+    lastKey = pointed = null;
   }
 
   static void recenter() {
@@ -145,77 +147,51 @@ final class Mini extends Screen {
       if (t.moving != null) return;
       t.rebuild();
     }
-    if (p == Tracker.plan && !dirty && Objects.equals(selection, t.selected)) return;
+    if (p == t.p && !dirty && Objects.equals(selection, t.selected)) return;
+    if (t.p == null) return;
     if (dirty
         || p == null
-        || !p.need.equals(Tracker.plan.need)
-        || !p.steps.keySet().equals(Tracker.plan.steps.keySet())) changedAt = Options.clock();
-    p = Tracker.plan;
+        || !p.need.equals(t.p.need)
+        || !p.steps.keySet().equals(t.p.steps.keySet())) changedAt = Options.clock();
+    p = t.p;
     dirty = false;
-    if (t.selected != null && !p.need.containsKey(t.selected)) t.selected = null;
     if (!Objects.equals(selection, t.selected)) scroll = 0;
     selection = t.selected;
-    upstream.clear();
-    downstream.clear();
     rows.clear();
     wanted.clear();
     positions.clear();
-    var incoming = new HashMap<String, List<Link>>();
-    var outgoing = new HashMap<String, List<Link>>();
-    for (var l : p.links) {
-      if (p.locked.containsKey(l.target())) continue;
-      incoming.computeIfAbsent(l.target(), x -> new ArrayList<>()).add(l);
-      outgoing.computeIfAbsent(l.source(), x -> new ArrayList<>()).add(l);
-    }
-    var queue = new ArrayDeque<String>();
     for (var a : t.cards.values()) positions.put(a.id(), new Point(0, 0, a.key()));
-    if (selection != null) {
-      String id = p.node(selection);
-      upstream.add(id);
-      queue.add(id);
-      while (!queue.isEmpty())
-        for (var l : incoming.getOrDefault(queue.removeFirst(), List.of()))
-          if (upstream.add(l.source())) queue.add(l.source());
-      queue.add(id);
-      while (!queue.isEmpty())
-        for (var l : outgoing.getOrDefault(queue.removeFirst(), List.of()))
-          if (downstream.add(l.target())) queue.add(l.target());
-    }
+    // Share the full tree's treatment of grouped inputs and multiple outputs.
+    t.hover = selection;
+    t.trace();
     percent = Tracker.baseline == null ? 0 : Progress.percent(Tracker.baseline, p);
-    branch = p;
-    if (selection != null
-        && !p.locked.containsKey(p.node(selection))
-        && p.need.getOrDefault(selection, 0L) > 0) {
-      try {
-        branch = t.solve(selection, p.need.get(selection), new HashMap<>(p.taken));
-      } catch (RuntimeException ex) {
-        branch = p;
-      }
-    }
+    // Filter the live plan. Solving this branch again would allocate shared stock twice.
     var visible = new LinkedHashSet<String>();
-    for (var r : branch.steps.values())
-      if (!branch.locked.containsKey(r.id()) && (selection == null || upstream.contains(r.id()))) {
+    for (var r : p.steps.values())
+      if (!p.locked.containsKey(r.id()) && (selection == null || t.red.contains(r.id()))) {
         for (var i : r.inputs()) if (!i.tool() || Options.on("tools")) visible.add(i.key());
       }
     if (selection == null) visible.addAll(p.goals.keySet());
     else visible.add(selection);
     for (String k : visible) {
-      if (p.locked.containsKey(p.node(k)) || !branch.need.containsKey(k)) continue;
-      if (Progress.missing(branch, k) > 0) {
+      if (p.locked.containsKey(p.node(k)) || !p.need.containsKey(k)) continue;
+      if (Progress.missing(p, k) > 0) {
         wanted.add(k);
         wanted.addAll(t.c.options(k));
       }
-      if (Options.on("hideRows") && Progress.done(branch, k)
+      if (Options.on("hideRows") && Progress.done(p, k)
           || !Options.on("fluids") && t.c.fluids.containsKey(k)) continue;
       if (!k.equals(selection == null ? p.root : selection)) rows.add(k);
     }
-    if (Options.on("sort")) rows.sort(Comparator.comparing(k -> Progress.done(branch, k)));
+    if (Options.on("sort")) rows.sort(Comparator.comparing(k -> Progress.done(p, k)));
   }
 
   static void draw(GuiGraphics g, int mx, int my, boolean container) {
     if (!active()) return;
     sync();
+    if (t == null || p == null || !active()) return;
     areas.clear();
+    owners.clear();
     graphAreas = 0;
     scale = min(1f, min(g.guiWidth() / 780f, g.guiHeight() / 430f)) * Options.get("scale") / 100f;
     sw = round(g.guiWidth() / scale);
@@ -294,15 +270,21 @@ final class Mini extends Screen {
     } finally {
       g.pose().popPose();
     }
+    pointed = null;
     if (mx >= 0 && Options.on("info") && drag < 0) {
       Box b = hit(mx / scale, my / scale);
-      if (b != null)
-        g.renderTooltip(
-            font(),
-            Component.literal(
-                t.c.name(b.key) + " × " + t.c.unit(b.key, p.need.getOrDefault(b.key, 0L))),
-            mx,
-            my);
+      if (b != null) {
+        pointed = b.key;
+        String oldHover = t.hover, oldHint = t.hint;
+        try {
+          t.hover = b.key;
+          t.hint = null;
+          t.tooltip(g, mx, my);
+        } finally {
+          t.hover = oldHover;
+          t.hint = oldHint;
+        }
+      }
     }
   }
 
@@ -331,15 +313,17 @@ final class Mini extends Screen {
     ratio74 = min((w - 6.) / (t.area - LEFT), (h - 6.) / (t.height - TOP - BOTTOM));
     if (ratio74 <= 0) return;
     zoom = (int) round(t.zoom * 100);
-    if (zoom >= Options.get("detailZoom")
-        && Options.on("detail")
-        && positions.size() <= Options.get("limit")) {
-      String key = selection == null ? p.root : selection;
-      String id = p.node(key);
-      var recipe = p.steps.get(id);
-      if (recipe != null && !p.locked.containsKey(id)) {
+    originX = left + w * .5 - (t.area + LEFT) * .5 * ratio74;
+    originY = top + h * .5 - (t.height + TOP - BOTTOM) * .5 * ratio74;
+    t.hover = selection;
+    t.trace();
+    if (zoom >= Options.get("detailZoom") && Options.on("detail")) {
+      // Only visible nodes count against the detail budget, even in a very large project.
+      int visible = 0;
+      for (var card : t.cards.values()) if (t.flow.visible(card)) visible++;
+      if (visible <= Options.get("limit")) {
         detailed = true;
-        detail(g, left, top, w, h, id, key, recipe);
+        detail(g);
         return;
       }
     }
@@ -375,15 +359,7 @@ final class Mini extends Screen {
             || min(a[0], b[0]) > left + w
             || max(a[1], b[1]) < top
             || min(a[1], b[1]) > top + h) continue;
-        int col = Options.on("original") ? t.icons.color(link.item()) : Options.rgb("base");
-        if (selection != null)
-          col =
-              upstream.contains(link.target())
-                  ? Options.rgb("up")
-                  : downstream.contains(link.target())
-                          && (downstream.contains(link.source()) || link.item().equals(selection))
-                      ? Options.rgb("down")
-                      : B2.header;
+        int col = t.linkColor(link);
         boolean ready = selection == null && Progress.done(p, link.item());
         new Wires72(t, link.item())
             .simple(g, col, ready, f, true, a[0], a[1], b[0], b[1], t.edit.dir >= 2);
@@ -393,16 +369,16 @@ final class Mini extends Screen {
       String id = e.getKey(), k = n.key;
       int[] center = xy.get(id);
       int x = center[0] - rad, y = center[1] - rad, d = rad * 2;
-      boolean focus = k.equals(selection), locked = p.locked.containsKey(id);
+      boolean focus = t.focus.contains(id), locked = p.locked.containsKey(id);
       if (x + d < left || x > left + w || y + d < top || y > top + h) continue;
       int edge =
           focus
               ? 0xffffffff
               : selection == null
                   ? Options.rgb("edge")
-                  : upstream.contains(id)
+                  : t.red.contains(id)
                       ? Options.rgb("up")
-                      : downstream.contains(id) ? Options.rgb("down") : B2.LINE;
+                      : t.green.contains(id) ? Options.rgb("down") : B2.LINE;
       B2.plate(g, x, y, d, d, 3, edge, Options.rgb("back"));
       if (focus && Options.on("miniMotion") && Options.time() > 0) {
         int pos = (int) (Options.time() / 26 % (d * 2));
@@ -444,47 +420,89 @@ final class Mini extends Screen {
           g.fill(
               x + 1,
               y + d - 2,
-              x + 1 + (int) ((d - 2.) * p.taken.get(k) / p.need.get(k)),
+              x + 1 + Mirror75.progressWidth(p, k, d - 2),
               y + d,
-              GREEN);
+              Options.rgb("ready"));
         if (p.steps.containsKey(id) && !t.expanded.contains(id)) text(g, "+", x, y, 8, TEAL);
-        if (selection != null && !upstream.contains(id) && !downstream.contains(id)) {
-          g.pose().pushPose();
-          g.pose().translate(0, 0, 230);
-          g.fill(x, y, x + d, y + d, 0x94041121);
-          g.pose().popPose();
-        }
       }
       if (t.edit.pins.containsKey(id)) g.fill(x + d - 3, y, x + d, y + 3, GOLD);
-      areas.add(new Box(x, y, d, d, k));
+      if (selection != null && !t.red.contains(id) && !t.green.contains(id)) {
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 230);
+        g.fill(x, y, x + d, y + d, 0xb50a1017);
+        g.pose().popPose();
+      }
+      addArea(new Box(x, y, d, d, k), t.cards.get(id));
     }
   }
 
-  static void detail(GuiGraphics g, int x, int y, int w, int h, String id, String k, Recipe r) {
-    int cw = r.grid() ? 145 : t.c.diagram(r).width, ch = r.grid() ? 103 : t.c.diagram(r).height;
-    float z = min((w - 6f) / cw, (h - 6f) / ch) * zoom / (float) Options.get("detailZoom");
-    var old = t.p;
-    String oldHover = t.hover;
+  static void addArea(Box box, Card owner) {
+    areas.add(box);
+    if (owner != null) owners.put(box, owner);
+  }
+
+  private static Box project(int x, int y, int w, int h, String key) {
+    int l = (int) round(originX + x * ratio74), top = (int) round(originY + y * ratio74);
+    int r = (int) round(originX + (x + w) * ratio74);
+    int b = (int) round(originY + (y + h) * ratio74);
+    return new Box(l, top, max(1, r - l), max(1, b - top), key);
+  }
+
+  static void detail(GuiGraphics g) {
     int prior = t.hits.size();
-    double zoom0 = t.zoom;
-    g.fill(x, y, x + w, y + h, DARK);
+    int bodies;
     g.pose().pushPose();
-    g.pose().translate(x + (w - cw * z) / 2 + panX, y + (h - ch * z) / 2 + panY, 0);
-    g.pose().scale(z, z, 1);
     try {
-      t.p = p;
-      t.zoom = z;
-      t.hover = null;
-      t.card(g, new Card(id, k, 0, 0, cw, ch));
+      g.pose().translate((float) originX, (float) originY, 0);
+      g.pose().scale((float) ratio74, (float) ratio74, 1);
+      t.miniPass = true;
+      t.drawGraph(g, Options.on("wires"));
+      for (var card : t.cards.values()) {
+        var a = t.flow.card(card);
+        if (!t.flow.visible(a)) continue;
+        var box = project((int) round(t.dx + a.x() * t.zoom), (int) round(t.dy + a.y() * t.zoom),
+            (int) round(a.w() * t.zoom), (int) round(a.h() * t.zoom), a.key());
+        addArea(box, card);
+      }
+      // Register slots after card bodies. Reverse hit testing gives the exact ingredient priority.
+      bodies = areas.size();
+      for (int i = prior; i < t.hits.size(); i++) {
+        Hit slot = t.hits.get(i);
+        if (slot.key() == null) continue;
+        Box box = project(slot.x(), slot.y(), slot.w(), slot.h(), slot.key());
+        Card owner = null;
+        for (int j = bodies - 1; j >= 0; j--) {
+          Box body = areas.get(j);
+          if (body.has(box.x + box.w * .5, box.y + box.h * .5)) {
+            owner = owners.get(body);
+            break;
+          }
+        }
+        addArea(box, owner);
+      }
     } finally {
-      t.p = old;
-      t.zoom = zoom0;
-      t.hover = oldHover;
+      t.miniPass = false;
       t.hits.subList(prior, t.hits.size()).clear();
       g.pose().popPose();
     }
-    areas.clear();
-    areas.add(new Box(x, y, w, h, k));
+    // A scaled world-space outline can be thinner than one HUD pixel.
+    for (int i = 0; i < areas.size(); i++) {
+      var box = areas.get(i);
+      Card owner = owners.get(box);
+      boolean body = i < bodies && owner != null;
+      if (box.key.equals(selection) || body && t.focus.contains(owner.id()))
+        g.renderOutline(box.x - 1, box.y - 1, box.w + 2, box.h + 2, 0xffffffff);
+      if (!body || p.locked.containsKey(owner.id())
+          || selection != null && !t.red.contains(owner.id()) && !t.green.contains(owner.id())) continue;
+      if (Progress.done(p, box.key)) {
+        Options.tick(g, box.x + box.w - 8, box.y + 3, .7f * Options.get("check") / 100f,
+            Options.rgb("ready"));
+      } else if (Options.on("partial")) {
+        int length = Mirror75.progressWidth(p, box.key, box.w - 2);
+        if (length > 0) g.fill(box.x + 1, box.y + box.h - 2,
+            box.x + 1 + length, box.y + box.h - 1, Options.rgb("ready"));
+      }
+    }
   }
 
   static void list(GuiGraphics g, int x, int y, int w, int h) {
@@ -497,7 +515,7 @@ final class Mini extends Screen {
     text(g, t.c.name(key), x + 23, y + 4, w - 31 - aw, INK);
     text(g, amount, x + w - 5 - aw, y + 4, aw + 1, locked ? GOLD : TEAL);
     g.fill(x + 23, y + 15, x + w - 5, y + 17, B2.LINE);
-    if (n > 0) g.fill(x + 23, y + 15, x + 23 + (int) ((w - 28.) * have / n), y + 17, TEAL);
+    if (n > 0) g.fill(x + 23, y + 15, x + 23 + Mirror75.progressWidth(p, key, w - 28), y + 17, TEAL);
     areas.add(new Box(x, y, w, 21, key));
     String note =
         locked
@@ -505,9 +523,9 @@ final class Mini extends Screen {
             : Progress.done(p, key)
                 ? "Готово"
                 : "Осталось " + t.c.unit(key, Progress.missing(p, key));
-    if (!branch.cycles.isEmpty()) note = "Ошибка: бесконечный цикл";
-    else if (!branch.locked.isEmpty() && !locked) note += " • закрыто " + branch.locked.size();
-    else if (!branch.pending.isEmpty() && !locked) note += " • выбор " + branch.pending.size();
+    if (!p.cycles.isEmpty()) note = "Ошибка: бесконечный цикл";
+    else if (!p.locked.isEmpty() && !locked) note += " • закрыто " + p.locked.size();
+    else if (!p.pending.isEmpty() && !locked) note += " • выбор " + p.pending.size();
     text(g, note, x + 5, y + 22, w - 10, locked || !p.cycles.isEmpty() ? GOLD : MUTED);
     int num = max(1, min(Options.get("rows"), (h - 33) / 16));
     limit = max(0, rows.size() - num);
@@ -515,9 +533,9 @@ final class Mini extends Screen {
     int yy = y + 33;
     for (int i = scroll; i < min(scroll + num, rows.size()); i++, yy += 16) {
       String k = rows.get(i);
-      boolean done = Progress.done(branch, k);
-      long need = branch.need.getOrDefault(k, 0L);
-      String q = branch.taken.getOrDefault(k, 0L) + "/" + need;
+      boolean done = Progress.done(p, k);
+      long need = p.need.getOrDefault(k, 0L);
+      String q = p.taken.getOrDefault(k, 0L) + "/" + need;
       int len = font().width(q);
       g.fill(x + 3, yy, x + w - 4, yy + 1, 0x60475b80);
       g.pose().pushPose();
@@ -597,7 +615,7 @@ final class Mini extends Screen {
       if (b == 0) {
         drag = i;
         action = i == 0 ? 3 : 4;
-        dragged = i == 0 && node != null && !detailed ? t.cards.get(p.node(node.key)) : null;
+        dragged = i == 0 ? owners.get(node) : null;
         grabX = x;
         grabY = y;
         return true;
@@ -634,10 +652,6 @@ final class Mini extends Screen {
     } else if (drag == 0) {
       t.dx += rx / scale / ratio74;
       t.dy += ry / scale / ratio74;
-      if (detailed) {
-        panX += round(rx / scale);
-        panY += round(ry / scale);
-      }
       action = 6;
     }
     return true;
@@ -663,7 +677,7 @@ final class Mini extends Screen {
       var node = hit(mx / scale, my / scale);
       if (node != null) {
         long now = net.minecraft.Util.getMillis();
-        if (node.key.equals(lastKey) && now - lastClick < 320) {
+        if (node.key.equals(lastKey) && node.key.equals(t.selected) && now - lastClick < 320) {
           lastKey = null;
           Orders.open(t, node.key, false);
           return true;
@@ -689,11 +703,8 @@ final class Mini extends Screen {
         switchTab(v > 0 ? -1 : 1);
         return true;
       }
-      double old = t.zoom;
-      t.zoom = Math.clamp(old * pow(1 + Options.get("wheel") * .01, v), .10, 3.);
-      double cx = (t.area + LEFT) * .5, cy = (t.height + TOP - BOTTOM) * .5;
-      t.dx = cx + (t.dx - cx) * t.zoom / old;
-      t.dy = cy + (t.dy - cy) * t.zoom / old;
+      if (ratio74 <= 0) return true;
+      t.zoomAt((x - originX) / ratio74, (y - originY) / ratio74, v);
       zoom = (int) round(t.zoom * 100);
       panX = panY = 0;
     }
@@ -713,6 +724,10 @@ final class Mini extends Screen {
   }
 
   public boolean keyPressed(int k, int s, int m) {
+    if (active() && drag < 0 && k == 76 && hasControlDown() && pointed != null && t != null) {
+      minecraft.setScreen(new Locator(t, pointed));
+      return true;
+    }
     if (active() && k == 258 && drag < 0) {
       switchTab(hasShiftDown() ? -1 : 1);
       return true;

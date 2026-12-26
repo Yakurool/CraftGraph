@@ -24,7 +24,25 @@ final class Pin71 {
       world = id;
       delay = 100;
     }
-    if (!Options.on("restorePins") || delay <= 0 || --delay != 0 || !Tracker.pins.isEmpty()) return;
+    if (delay <= 0 || --delay != 0) return;
+    if (Tracker.activeTab == null && Options.on("modern") && Session73.enabled()
+        && java.nio.file.Files.isRegularFile(Session73.path())) {
+      try {
+        var current = Session73.resume(new TreeScreen(null, new Catalog(), "", null));
+        if (!current.root.isEmpty()) {
+          var mc = Minecraft.getInstance();
+          current.init(mc, mc.getWindow().getGuiScaledWidth(), mc.getWindow().getGuiScaledHeight());
+          Session73.live = current;
+          restoring = true;
+          Tracker.follow(current);
+        }
+      } catch (RuntimeException | LinkageError ex) {
+        Client.LOG.warn("CraftGraph active tab", ex);
+      } finally {
+        restoring = false;
+      }
+    }
+    if (!Options.on("restorePins") || !Tracker.pins.isEmpty()) return;
     var snapshots = Profiles.data.savedPins.get(id);
     if (snapshots == null || snapshots.isEmpty()) return;
     restoring = true;
@@ -35,6 +53,17 @@ final class Pin71 {
           var source = new TreeScreen(null, new Catalog(), "", null);
           var board = Project.fromSnapshot(source, s.doc());
           var t = s.index() < 0 ? board : board.tabs.get(s.index());
+          var current = Tracker.activeTab;
+          if (current != null && s.identity() != null
+              && s.identity().equals(current.c.project.identity)
+              && current.tabs.stream().map(tab -> tab.root).toList()
+                  .equals(board.tabs.stream().map(tab -> tab.root).toList())) {
+            var match = s.index() < 0 ? current.c.project.board : current.tabs.get(s.index());
+            if (match != null) {
+              if (!Tracker.pins.contains(match)) Tracker.pins.add(match);
+              continue;
+            }
+          }
           t.c.project.active = s.active();
           t.c.project.identity = s.identity();
           if (!s.active()) t.c.project.overrides.clear();
@@ -66,6 +95,8 @@ final class Pin71 {
     }
     String id = Profiles.world();
     if (id.isBlank()) return;
+    // Ignore transient empty state until saved goals have been restored.
+    if (Tracker.pins.isEmpty() && (delay > 0 || !id.equals(world))) return;
     var list = new ArrayList<Saved>();
     try {
       for (var t : Tracker.pins) {

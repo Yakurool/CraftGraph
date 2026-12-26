@@ -175,7 +175,7 @@ final class TreeScreen extends Screen {
       startAdd();
       return;
     }
-    if (Client.mc.screen == this && Tracker.target != null && Tracker.target != this)
+    if (Client.mc.screen == this && Tracker.activeTab != this)
       Tracker.follow(this);
     Mini.dirty = true;
   }
@@ -200,7 +200,7 @@ final class TreeScreen extends Screen {
       return;
     }
     Session73.save(this);
-    if (Tracker.target == this) Pin71.remember();
+    if (Tracker.tracks(this)) Pin71.remember();
     minecraft.setScreen(previous);
   }
 
@@ -309,7 +309,8 @@ final class TreeScreen extends Screen {
     try {
       previousStock = Tracker.available(this);
       p = Orders.visual(this, previousStock);
-      if (selected != null && !p.need.containsKey(selected)) selected = null;
+      if (selected != null && !p.need.containsKey(selected)
+          && p.steps.values().stream().noneMatch(r -> r.makes(selected))) selected = null;
       if (Tracker.tracks(this)) Tracker.update(true);
     } catch (RuntimeException e) {
       Client.LOG.warn("CraftGraph calculation", e);
@@ -767,24 +768,7 @@ final class TreeScreen extends Screen {
   void trace() {
     if (Objects.equals(hover, traced) && (hover != null || focus.isEmpty())) return;
     traced = hover;
-    focus.clear();
-    red.clear();
-    green.clear();
-    if (hover == null) return;
-    focus.add(p.node(hover));
-    // Include the producer of a co-product even if it has no consumers of its own.
-    for (Card a : cards.values()) {
-      Recipe r = p.steps.get(a.id);
-      if (r != null && r.makes(hover)) focus.add(a.id);
-    }
-    for (Link l : p.links)
-      if (l.item().equals(hover)) {
-        focus.add(l.source());
-        green.add(l.target());
-      }
-    red.addAll(focus);
-    Layout72.reach(red, up);
-    Layout72.reach(green, down);
+    Mirror75.trace(p, hover, cards.keySet(), up, down, focus, red, green);
   }
 
   void box(GuiGraphics g, int x, int y, int w, int h, int edge, int fill) {
@@ -832,41 +816,7 @@ final class TreeScreen extends Screen {
     g.enableScissor(LEFT, TOP, area, height - BOTTOM);
     grid(g, LEFT, TOP, area, height - BOTTOM, dx, dy, zoom);
     g.pose().pushPose();
-    flow.frame();
-    flow.transform(g);
-    for (var entry : routes.entrySet()) {
-      var l = entry.getKey();
-      var a = cards.get(l.source());
-      var b = cards.get(l.target());
-      var route = entry.getValue();
-      if (a == null || b == null) continue;
-      int along = edit.dir % 2 == 0 ? 1 : -1;
-      int low =
-          min(
-              min(a.x, b.x),
-              edit.dir < 2 ? min(route.first * along, route.last * along) : route.laneY);
-      int high =
-          max(
-              max(a.x + a.w, b.x + b.w),
-              edit.dir < 2 ? max(route.first * along, route.last * along) : route.laneY);
-      int
-          above =
-              min(
-                  min(a.y, b.y),
-                  edit.dir < 2 ? route.laneY : min(route.first * along, route.last * along)),
-          below =
-              max(
-                  max(a.y + a.h, b.y + b.h),
-                  edit.dir < 2 ? route.laneY : max(route.first * along, route.last * along));
-      if (flow.fraction >= 1
-          && ((high + 8) * zoom + dx < LEFT
-              || (low - 8) * zoom + dx > area
-              || (below + 12) * zoom + dy < TOP
-              || (above - 12) * zoom + dy > height - BOTTOM)) continue;
-      line(g, l);
-    }
-    flow.depart(g);
-    for (Card a : cards.values()) flow.draw(g, a);
+    drawGraph(g, true);
     g.pose().popPose();
     flow.overlay(g, mx, my);
     g.disableScissor();
@@ -1013,12 +963,31 @@ final class TreeScreen extends Screen {
   }
 
   void closeTab(TreeScreen t) {
+    if (!tabs.contains(t)) return;
+    if (Tracker.pins.contains(t)
+        || tabs.size() == 1 && Tracker.pins.contains(c.project.board)) {
+      minecraft.setScreen(
+          new net.minecraft.client.gui.screens.ConfirmScreen(
+              yes -> {
+                if (yes) closeConfirmed(t);
+                else minecraft.setScreen(this);
+              },
+              Component.literal("Закрыть закреплённую вкладку?"),
+              Component.literal("«" + Tracker.title(t) + "» будет закрыта. Закрепление снимется.")));
+    } else closeConfirmed(t);
+  }
+
+  private void closeConfirmed(TreeScreen t) {
     int i = tabs.indexOf(t);
+    if (i < 0) return;
     tabs.remove(t);
-    if (Tracker.target == t && !tabs.isEmpty())
-      Tracker.follow(this == t ? tabs.get(max(0, i - 1)) : this);
     if (Tracker.pins.contains(t)) Tracker.remove(t);
-    if (tabs.isEmpty()) Tracker.update(true);
+    if (!tabs.isEmpty() && this == t) Tracker.follow(tabs.get(max(0, i - 1)));
+    if (tabs.isEmpty()) {
+      if (Tracker.pins.contains(c.project.board)) Tracker.remove(c.project.board);
+      Tracker.update(true);
+      Pin71.remember();
+    }
     Session73.save(tabs.isEmpty() ? this : this == t ? tabs.get(max(0, i - 1)) : this);
     if (tabs.isEmpty()) minecraft.setScreen(previous);
     else if (this == t) minecraft.setScreen(tabs.get(max(0, i - 1)));
@@ -1026,7 +995,8 @@ final class TreeScreen extends Screen {
       root = tabs.getFirst().root;
       rebuild();
       center();
-    }
+      if (minecraft.screen != this) minecraft.setScreen(this);
+    } else if (minecraft.screen != this) minecraft.setScreen(this);
   }
 
   void find(boolean next) {
@@ -1213,7 +1183,7 @@ final class TreeScreen extends Screen {
     int pw = width >= 480 ? 60 : 22;
     int space = searchX - 29 - logo - pw - 77;
     int hx = searchX - pw - 77;
-    boolean shown = Tracker.target == this && Profiles.data.hud;
+    boolean shown = Profiles.data.hud;
     B2.plate(g, hx, 6, 22, 20, 3, shown ? TEAL : EDGE, B2.header);
     B2.icon(g, 30, hx + 5, 9, shown ? TEAL : INK);
     hit(
@@ -1224,14 +1194,8 @@ final class TreeScreen extends Screen {
         null,
         shown ? "Скрыть мини-дерево" : "Показать мини-дерево",
         () -> {
-          if (shown) {
-            Profiles.data.hud = false;
-            Profiles.save();
-          } else {
-            Profiles.data.hud = true;
-            Tracker.follow(this);
-            Profiles.save();
-          }
+          Profiles.data.hud = !shown;
+          Profiles.save();
         },
         null);
     int gear = searchX - pw - 52;
@@ -1499,25 +1463,73 @@ final class TreeScreen extends Screen {
     return font;
   }
 
-  boolean canvasExport;
+  boolean canvasExport, miniPass;
 
   final Avoid73 avoid73 = new Avoid73();
 
-  void line(GuiGraphics g, Link l) {
-    Card a = cards.get(l.source()), b = cards.get(l.target());
-    if (a == null || b == null || !expanded.contains(b.id)) return;
+  // The detailed HUD draws the same visible cards, slots, routes and progress as the canvas.
+  void drawGraph(GuiGraphics g, boolean wires) {
+    flow.frame();
+    flow.transform(g);
+    if (wires) drawLinks(g);
+    flow.depart(g);
+    for (Card a : cards.values()) flow.draw(g, a);
+  }
+
+  private void drawLinks(GuiGraphics g) {
+    for (var entry : routes.entrySet()) {
+      var l = entry.getKey();
+      var a = cards.get(l.source());
+      var b = cards.get(l.target());
+      var route = entry.getValue();
+      if (a == null || b == null) continue;
+      int along = edit.dir % 2 == 0 ? 1 : -1;
+      int low =
+          min(
+              min(a.x, b.x),
+              edit.dir < 2 ? min(route.first * along, route.last * along) : route.laneY);
+      int high =
+          max(
+              max(a.x + a.w, b.x + b.w),
+              edit.dir < 2 ? max(route.first * along, route.last * along) : route.laneY);
+      int
+          above =
+              min(
+                  min(a.y, b.y),
+                  edit.dir < 2 ? route.laneY : min(route.first * along, route.last * along)),
+          below =
+              max(
+                  max(a.y + a.h, b.y + b.h),
+                  edit.dir < 2 ? route.laneY : max(route.first * along, route.last * along));
+      if (flow.fraction >= 1
+          && ((high + 8) * zoom + dx < LEFT
+              || (low - 8) * zoom + dx > area
+              || (below + 12) * zoom + dy < TOP
+              || (above - 12) * zoom + dy > height - BOTTOM)) continue;
+      line(g, l);
+    }
+  }
+
+  int linkColor(Link l) {
     int color = Options.on("original") ? icons.color(l.item()) : Options.rgb("base");
-    boolean ready = hover == null && Progress.done(p, l.item());
     if (hover != null)
       color =
-          red.contains(a.id) && red.contains(b.id)
+          red.contains(l.source()) && red.contains(l.target())
               ? Options.rgb("up")
-              : green.contains(b.id) && (green.contains(a.id) || l.item().equals(hover))
+              : green.contains(l.target()) && (green.contains(l.source()) || l.item().equals(hover))
                   ? Options.rgb("down")
                   : NetworkFrame.style() == NetworkFrame.QUARTZ
                       ? Palette71.mix(DARK, EDGE, 21)
                       : PAPER;
-    if (cycle >= 0 && loop.contains(a.id) && loop.contains(b.id)) color = RED;
+    if (cycle >= 0 && loop.contains(l.source()) && loop.contains(l.target())) color = RED;
+    return color;
+  }
+
+  void line(GuiGraphics g, Link l) {
+    Card a = cards.get(l.source()), b = cards.get(l.target());
+    if (a == null || b == null || !expanded.contains(b.id)) return;
+    int color = linkColor(l);
+    boolean ready = hover == null && Progress.done(p, l.item());
     int dir = edit.dir;
     float f = canvasExport ? 1 : flow.fraction;
     if (f < 1) {
@@ -1707,7 +1719,6 @@ final class TreeScreen extends Screen {
                       ? "Шанс " + chance(o.chance()) + " • число попыток не гарантировано"
                       : null;
           stack(g, a, sx, sy, o.key(), o.count(), tip, null);
-          if (o.key().equals(hover)) g.renderOutline(sx, sy, 19, 19, 0xffffffff);
           if (Options.on("chances") && tip != null) {
             g.pose().pushPose();
             g.pose().translate(sx + 20, sy + 6, 0);
@@ -1734,7 +1745,7 @@ final class TreeScreen extends Screen {
       else label(g, "◆", x + w - 16, y + h - 14, 12, GOLD);
       worldHit(x + w - 22, y + h - 21, 21, 20, null, r.method(), null, null);
     }
-    if (!p.locked.containsKey(a.id)) {
+    if (!miniPass && !p.locked.containsKey(a.id)) {
       if (Progress.done(p, a.key))
         Options.tick(
             g,
@@ -1747,7 +1758,7 @@ final class TreeScreen extends Screen {
                     : .4f + .6f * Flow72.ease(flow.ticks.getOrDefault(a.key, 0L), 230)),
             Options.rgb("ready"));
       else if (Options.on("partial") && p.taken.containsKey(a.key)) {
-        int len = (int) ((w - 8) * (double) p.taken.get(a.key) / p.need.getOrDefault(a.key, 1L));
+        int len = Mirror75.progressWidth(p, a.key, w - 8);
         g.fill(x + 4, y + h - 3, x + 4 + len, y + h - 1, Options.rgb("ready"));
       }
     }
@@ -1791,6 +1802,7 @@ final class TreeScreen extends Screen {
       g.pose().popPose();
     }
     if (option != null || !c.options(k).isEmpty()) g.fill(x + 1, y + 1, x + 6, y + 3, GOLD);
+    if (k.equals(hover)) g.renderOutline(x, y, 19, 19, 0xffffffff);
     if (option != null)
       tip = (tip == null ? "" : tip + " • ") + "Shift + ЛКМ • изменить допустимый вариант";
     worldHit(
@@ -2372,11 +2384,15 @@ final class TreeScreen extends Screen {
       scroll = max(0, min(maxScroll, scroll - (int) (delta * 23)));
       return true;
     }
+    zoomAt(x, y, delta);
+    return true;
+  }
+
+  void zoomAt(double x, double y, double delta) {
     double before = zoom;
     zoom = max(.10, min(3, zoom * pow(1 + Options.get("wheel") / 100., delta)));
     dx = x - (x - dx) * zoom / before;
     dy = y - (y - dy) * zoom / before;
-    return true;
   }
 
   @Override

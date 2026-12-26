@@ -1,0 +1,16 @@
+PASS pinning a different tab keeps active tree
+PASS unpin all keeps active tree
+PASS switch tabs retains pins
+PASS two recipe cards and four slots
+PASS no leaked main-screen targets
+PASS partial bar rendered
+PASS slot beats background
+PASS dragging slot owns correct card
+PASS click selects exact ingredient
+PASS green consumer
+PASS selection outline and dimming
+PASS cursor zoom keeps ingredient in place
+PASS compact view returns to two nodes
+PASS confirmation before removal
+PASS cancel keeps tab
+PASS confirm closes inactive pin only

@@ -122,7 +122,7 @@ final class StockMenu extends Screen {
                             : "Учитываются открытые вами контейнеры рядом";
     line(g, status, x + 10, y + 57, w - 20, TEAL);
     int third = (w - 24) / 3;
-    boolean same = tree != null && Tracker.pins.contains(tree) && tree == Tracker.target;
+    boolean same = tree != null && !Tracker.pins.isEmpty() && Tracker.pins.getFirst() == tree;
     button(
         g,
         x + 8,
@@ -135,12 +135,11 @@ final class StockMenu extends Screen {
         tree == null || same
             ? "Убрать все цели с HUD"
             : tree.combined ? "Отслеживать весь проект" : "Отслеживать текущую вкладку",
-        tree == null && Tracker.target == null
+        tree == null && Tracker.pins.isEmpty()
             ? null
             : () -> {
               if (tree == null || same) {
-                Tracker.stop();
-                Pin71.remember();
+                Tracker.clearPins();
               } else Tracker.pin(tree);
             });
     button(
@@ -210,7 +209,7 @@ final class StockMenu extends Screen {
         third,
         "Цели HUD • " + Tracker.pins.size(),
         false,
-        "Выбрать цель для показа на HUD",
+        "Порядок закреплённых целей",
         () -> minecraft.setScreen(new QueueMenu(this)));
     boolean pinned = tree != null && Tracker.pins.contains(tree);
     button(
@@ -220,7 +219,7 @@ final class StockMenu extends Screen {
         third,
         pinned ? "Убрать цель" : "+ Ещё цель",
         pinned,
-        "До четырёх целей. Общий проект заменяет его отдельные вкладки",
+        "До четырёх целей. Мини-дерево всегда показывает активную вкладку",
         tree == null
             ? null
             : pinned

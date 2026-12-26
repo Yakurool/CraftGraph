@@ -13,6 +13,7 @@ final class QueueMenu extends Screen {
   QueueMenu(StockMenu p) {
     super(Component.literal("Цели на HUD"));
     parent = p;
+    Tracker.updatePinnedRows();
   }
 
   public void onClose() {
@@ -49,7 +50,7 @@ final class QueueMenu extends Screen {
       g.drawString(font, v == null ? "?" : v.percent() + " %", x + w - 89, yy + 9, TEAL);
       g.drawString(font, "×", x + w - 26, yy + 9, RED);
     }
-    g.drawString(font, "ЛКМ • показать на HUD     × • убрать цель", x + 11, y + 187, MUTED);
+    g.drawString(font, "ЛКМ • в начало списка     × • убрать цель", x + 11, y + 187, MUTED);
   }
 
   public boolean mouseClicked(double a, double b, int button) {

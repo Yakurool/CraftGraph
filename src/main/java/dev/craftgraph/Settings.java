@@ -417,7 +417,8 @@ final class Settings extends Screen {
               w,
               false,
               () -> {
-                if (!Mini.active()) Tracker.pin(parent);
+                if (val(draft, "modern") != 0) Profiles.data.hud = true;
+                else if (Tracker.pins.isEmpty()) Tracker.pin(parent);
                 apply();
                 if (Mini.active()) minecraft.setScreen(new Mini(parent));
               });

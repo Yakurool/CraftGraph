@@ -7,7 +7,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 
 final class Tracker {
-  static TreeScreen target;
+  // The interactive view follows the open tab. Only the legacy list follows the pin queue.
+  static TreeScreen target, activeTab;
   static Planner.Plan plan, baseline;
   static HudRows.View view;
   static Map<String, Long> previous = Map.of();
@@ -20,6 +21,7 @@ final class Tracker {
   static int bx, by, bw, bh;
 
   static void stop() {
+    activeTab = null;
     pins.clear();
     plans.clear();
     views.clear();
@@ -33,13 +35,14 @@ final class Tracker {
   }
 
   static void follow(TreeScreen t) {
-    if (target == t) {
-      update(true);
-      return;
-    }
-    // The active tab is transient. Switching tabs must never evict a saved goal.
-    target = t;
-    Mini.clear();
+    activeTab = t;
+    update(true);
+  }
+
+  static void clearPins() {
+    pins.clear();
+    Profiles.data.savedPins.remove(Profiles.world());
+    Profiles.save();
     update(true);
   }
 
@@ -57,7 +60,7 @@ final class Tracker {
   }
 
   static void pin(TreeScreen t) {
-    stop();
+    pins.clear();
     add(t);
   }
 
@@ -65,23 +68,26 @@ final class Tracker {
     pins.removeIf(other -> other == t || other.tabs == t.tabs && (other.combined || t.combined));
     if (pins.size() >= 4) return;
     pins.add(t);
-    Profiles.data.hud = true;
-    Profiles.save();
+    if (!Options.on("modern")) {
+      Profiles.data.hud = true;
+      Profiles.save();
+    }
     update(true);
   }
 
   static void remove(TreeScreen t) {
     pins.remove(t);
-    if (target == t) target = null;
-    if (pins.isEmpty()) Pin71.remember();
+    if (pins.isEmpty()) {
+      clearPins();
+      return;
+    }
     update(true);
   }
 
   static void promote(TreeScreen t) {
     if (pins.remove(t)) {
       pins.addFirst(t);
-      follow(t);
-      Session73.save(t);
+      update(true);
     }
   }
 
@@ -102,15 +108,27 @@ final class Tracker {
 
   static void update(boolean force) {
     if (pins.removeIf(t -> t.tabs.isEmpty() || !t.combined && !t.tabs.contains(t))) force = true;
-    if (target == null || target.tabs.isEmpty() || !target.combined && !target.tabs.contains(target)) {
-      if (pins.isEmpty()) {
-        stop();
-        return;
-      }
-      target = pins.getFirst();
+    if (activeTab != null && (activeTab.tabs.isEmpty()
+        || !activeTab.combined && !activeTab.tabs.contains(activeTab))) activeTab = null;
+    TreeScreen next = Mirror75.target(Options.on("modern"), activeTab, pins);
+    if (next != target) {
+      target = next;
+      Mini.clear();
       force = true;
     }
-    var goals = visibleGoals();
+    if (target == null) {
+      baseline = plan = null;
+      view = null;
+      previous = Map.of();
+      plans.clear();
+      views.clear();
+      if (force) {
+        updatePinnedRows();
+        Pin71.remember();
+      }
+      return;
+    }
+    var goals = Options.on("modern") ? List.of(target) : visibleGoals();
     try {
       var stock = Orders.interactive(target) ? Orders.inventory(target) : target.c.inventory();
       if (force
@@ -119,8 +137,8 @@ final class Tracker {
           || StockClient.ticks - last >= Options.get("refresh")) {
         previous = stock;
         last = StockClient.ticks;
-        plans.clear();
-        views.clear();
+        plans.keySet().retainAll(pins);
+        views.keySet().retainAll(pins);
         error = "";
         baseline = target.planCache.solve(target, Map.of(), true);
         for (var t : goals) plans.put(t, Orders.visual(t, t == target ? stock : available(t)));
@@ -146,6 +164,7 @@ final class Tracker {
       }
       plan = plans.get(target);
       view = views.get(target);
+      if (force && Options.on("modern")) updatePinnedRows();
       if (force) Pin71.remember();
     } catch (RuntimeException | LinkageError ex) {
       if (error.isEmpty()) Client.LOG.warn("CraftGraph HUD", ex);
@@ -153,6 +172,19 @@ final class Tracker {
       plan = null;
       view = null;
       views.clear();
+    }
+  }
+
+  static void updatePinnedRows() {
+    for (var pin : pins) {
+      if (pin == target) continue;
+      try {
+        var pinned = Orders.visual(pin, available(pin));
+        plans.put(pin, pinned);
+        views.put(pin, HudRows.make(pinned, Profiles.data.preset, pin.c.incomplete));
+      } catch (RuntimeException | LinkageError ex) {
+        Client.LOG.warn("CraftGraph pinned goal", ex);
+      }
     }
   }
 
