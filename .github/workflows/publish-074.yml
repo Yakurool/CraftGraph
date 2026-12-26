@@ -1,4 +1,4 @@
-name: Publish CraftGraph 0.7.4
+name: Organize CraftGraph 0.7.4 release assets
 on:
   push:
     branches: [downloads]
@@ -6,36 +6,52 @@ on:
 permissions:
   contents: write
 jobs:
-  publish:
-    if: github.repository == 'Yakurool/CraftGraph' && github.event.before == '700936a6e09673ea0cad1f74d1a0f7a542aea627'
+  package:
+    if: github.repository == 'Yakurool/CraftGraph' && github.event.before == '2bd7eec77937152bd730a488959910dc6dffcd1b'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Verify the tested artifacts and publish the development commit
+      - name: Check the release, archive its screenshots and remove the verified duplicates
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          SOURCE: '25cbbaa645f6f4701f6ce03cd044af201cb85d97'
-          FILES: '088f5a28fb74591b775c6ea6d5d56630fec64463'
         run: |
           set -euo pipefail
-          if gh release view v0.7.4 >/dev/null 2>&1; then
-            echo "CraftGraph 0.7.4 already exists"
-            exit 1
-          fi
-          for file in CraftGraph-0.7.4-mc1.21.1-neoforge.jar CraftGraph-0.7.4-sources.zip CHANGELOG-0.7.4.md SHA256SUMS.txt; do
-            echo "Downloading $file"
-            curl --fail --silent --show-error --location --retry 3 "https://raw.githubusercontent.com/$GH_REPO/$FILES/0.7.4/$file" --output "$file"
-          done
-          echo 'f615212aa34503b0ebdb5bc52189d2b174c5261fea49b1e11f406ef7375d7ce9  SHA256SUMS.txt' | sha256sum --check
-          sha256sum --check SHA256SUMS.txt
-          unzip -tq CraftGraph-0.7.4-mc1.21.1-neoforge.jar
-          unzip -tq CraftGraph-0.7.4-sources.zip
-          for shot in aligned74 estimate74 jump74 settings74 synced74 continuum74; do
-            unzip -p CraftGraph-0.7.4-sources.zip "docs/gallery/$shot.png" > "$shot.png"
-          done
-          sed "s|(qa/README74.md)|(https://github.com/$GH_REPO/blob/$SOURCE/qa/README74.md)|g; s|(docs/gallery/|(https://github.com/$GH_REPO/blob/$SOURCE/docs/gallery/|g" CHANGELOG-0.7.4.md > notes.md
-          gh release create v0.7.4 --target "$SOURCE" --title "CraftGraph 0.7.4 · Синхронизация" \
-            --notes-file notes.md CraftGraph-0.7.4-mc1.21.1-neoforge.jar CraftGraph-0.7.4-sources.zip \
-            CHANGELOG-0.7.4.md SHA256SUMS.txt aligned74.png estimate74.png jump74.png settings74.png synced74.png continuum74.png
+          curl -fsSL --retry 3 "https://github.com/$GH_REPO/releases/download/v0.7.4/CraftGraph-0.7.4-sources.zip" -o sources.zip
+          python3 - <<'PYTHON'
+          import hashlib, json, pathlib, subprocess, zipfile
+          expected = {'aligned74.png': [945334752, 'sha256:90395bbe8667d6be7f15c6ca3102316d59008667a038a878a8afca52ff7e959d'], 'CHANGELOG-0.7.4.md': [945334758, 'sha256:254053c1f539d4f2aa0f0cc29850cb24fa6901b3df380613b4371f2f55494279'], 'continuum74.png': [945334838, 'sha256:86682071430ce161e8715837328ce0310eb61ae2b070635b8093adee225659e0'], 'CraftGraph-0.7.4-mc1.21.1-neoforge.jar': [945334753, 'sha256:bc6672f3e59b0b3fe57668312cc5d6178491fceb35ca8b4219b056d76ed30619'], 'CraftGraph-0.7.4-sources.zip': [945334755, 'sha256:4f347b08798afa7fa71ddf51180a93975699a295f4451ef86c335199816ec719'], 'estimate74.png': [945334815, 'sha256:05e4ba10a3e37c7da54a7a2596646058d900bcbe2d64cee275f2e623278d86dd'], 'jump74.png': [945334830, 'sha256:223700b459d39817a9f58019a929d62c57e7137dfe0f0900ab2efdf6f9fe8401'], 'settings74.png': [945334831, 'sha256:1dc7dd088b9d4edd57aebfdf5e28568570a2ff4a1c9d1a7d664e0afa203b65ff'], 'SHA256SUMS.txt': [945334756, 'sha256:f615212aa34503b0ebdb5bc52189d2b174c5261fea49b1e11f406ef7375d7ce9'], 'synced74.png': [945334828, 'sha256:8dac6e79775fb4cea5321bccf3f469e85c655cd523bdbf6d0d44a88f6c681635']}
+          keep = ['CraftGraph-0.7.4-mc1.21.1-neoforge.jar', 'CraftGraph-0.7.4-sources.zip']
+          archive = 'sha256:cffcee56a658312226a6a26f59312e8a61c87725933adc4e0698419a23d25059'
+          name = 'CraftGraph-0.7.4-screenshots.zip'
+          uri = 'repos/Yakurool/CraftGraph/releases'
+          def digest(b):
+              return 'sha256:' + hashlib.sha256(b).hexdigest()
+          def release():
+              data = json.loads(subprocess.check_output(['gh', 'api', uri + '/tags/v0.7.4']))
+              assert data['id'] == 498200026 and data['target_commitish'] == '25cbbaa645f6f4701f6ce03cd044af201cb85d97'
+              assert not data['draft'] and not data.get('immutable')
+              return {a['name']: [a['id'], a['digest']] for a in data['assets'] if a['state'] == 'uploaded'}
+          before = release()
+          assert before == expected
+          assert digest(pathlib.Path('sources.zip').read_bytes()) == expected['CraftGraph-0.7.4-sources.zip'][1]
+          pics = sorted(k for k in expected if k.endswith('.png'))
+          with zipfile.ZipFile('sources.zip') as src, zipfile.ZipFile(name, 'w') as out:
+              for k in pics:
+                  image = src.read('docs/gallery/' + k)
+                  assert digest(image) == expected[k][1]
+                  out.writestr(zipfile.ZipInfo(k), image)
+              assert digest(src.read('CHANGELOG-0.7.4.md')) == expected['CHANGELOG-0.7.4.md'][1]
+          assert digest(pathlib.Path(name).read_bytes()) == archive
+          subprocess.run(['gh','release','upload','v0.7.4',name], check=True)
+          after = release()
+          assert after[name][1] == archive and after == dict(expected, **{name: after[name]})
+          print('Verified screenshots ZIP on GitHub', archive, flush=True)
+          for k in pics + ['CHANGELOG-0.7.4.md', 'SHA256SUMS.txt']:
+              subprocess.run(['gh','api','--method','DELETE',uri + '/assets/' + str(expected[k][0])], check=True)
+              print('Removed separate asset', k, flush=True)
+          final = release()
+          assert final == {k:after[k] for k in keep + [name]}
+          print('Release assets:', sorted(final))
+          PYTHON
