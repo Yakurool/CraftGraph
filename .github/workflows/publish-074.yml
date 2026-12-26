@@ -1,0 +1,40 @@
+name: Publish CraftGraph 0.7.4
+on:
+  push:
+    branches: [downloads]
+    paths: ['.github/workflows/publish-074.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'Yakurool/CraftGraph' && github.event.before == '088f5a28fb74591b775c6ea6d5d56630fec64463'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the tested artifacts and publish the development commit
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SOURCE: '25cbbaa645f6f4701f6ce03cd044af201cb85d97'
+          FILES: '088f5a28fb74591b775c6ea6d5d56630fec64463'
+        run: |
+          set -euo pipefail
+          if gh release view v0.7.4 >/dev/null 2>&1; then
+            echo "CraftGraph 0.7.4 already exists"
+            exit 1
+          fi
+          for file in CraftGraph-0.7.4-mc1.21.1-neoforge.jar CraftGraph-0.7.4-sources.zip CHANGELOG-0.7.4.md SHA256SUMS.txt; do
+            gh api "repos/$GH_REPO/contents/0.7.4/$file?ref=$FILES" -H "Accept: application/vnd.github.raw+json" > "$file"
+          done
+          echo 'f615212aa34503b0ebdb5bc52189d2b174c5261fea49b1e11f406ef7375d7ce9  SHA256SUMS.txt' | sha256sum --check
+          sha256sum --check SHA256SUMS.txt
+          unzip -tq CraftGraph-0.7.4-mc1.21.1-neoforge.jar
+          unzip -tq CraftGraph-0.7.4-sources.zip
+          for shot in aligned74 estimate74 jump74 settings74 synced74 continuum74; do
+            unzip -p CraftGraph-0.7.4-sources.zip "docs/gallery/$shot.png" > "$shot.png"
+          done
+          sed "s|(qa/README74.md)|(https://github.com/$GH_REPO/blob/$SOURCE/qa/README74.md)|g; s|(docs/gallery/|(https://github.com/$GH_REPO/blob/$SOURCE/docs/gallery/|g" CHANGELOG-0.7.4.md > notes.md
+          gh release create v0.7.4 --target "$SOURCE" --title "CraftGraph 0.7.4 · Синхронизация" \
+            --notes-file notes.md CraftGraph-0.7.4-mc1.21.1-neoforge.jar CraftGraph-0.7.4-sources.zip \
+            CHANGELOG-0.7.4.md SHA256SUMS.txt aligned74.png estimate74.png jump74.png settings74.png synced74.png continuum74.png
