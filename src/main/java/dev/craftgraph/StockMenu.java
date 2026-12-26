@@ -122,7 +122,7 @@ final class StockMenu extends Screen {
                             : "Учитываются открытые вами контейнеры рядом";
     line(g, status, x + 10, y + 57, w - 20, TEAL);
     int third = (w - 24) / 3;
-    boolean same = tree != null && tree == Tracker.target;
+    boolean same = tree != null && Tracker.pins.contains(tree) && tree == Tracker.target;
     button(
         g,
         x + 8,

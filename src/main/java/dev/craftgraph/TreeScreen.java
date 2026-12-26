@@ -20,7 +20,7 @@ final class TreeScreen extends Screen {
       TEAL = 0xff73eafc,
       DARK = 0xff080f20;
   static final int TOP = 32, BOTTOM = 18;
-  final Screen previous;
+  Screen previous;
   final Catalog c;
   final Icons icons;
   final Machines machines = new Machines();
@@ -310,7 +310,7 @@ final class TreeScreen extends Screen {
       previousStock = Tracker.available(this);
       p = Orders.visual(this, previousStock);
       if (selected != null && !p.need.containsKey(selected)) selected = null;
-      if (Tracker.pins.contains(this)) Tracker.update(true);
+      if (Tracker.tracks(this)) Tracker.update(true);
     } catch (RuntimeException e) {
       Client.LOG.warn("CraftGraph calculation", e);
       p = new Plan();
@@ -344,7 +344,9 @@ final class TreeScreen extends Screen {
     for (String k : p.need.keySet()) primary.putIfAbsent(p.node(k), k);
     traced = null;
     flow.observe();
-    layout();
+    if (!firstShow && !edit.quiet && edit.preserve.isEmpty() && !cards.isEmpty())
+      layoutStable74();
+    else layout();
   }
 
   void center() {
@@ -703,12 +705,14 @@ final class TreeScreen extends Screen {
       }
     }
     edit.preserve = keep;
+    edit.aligning = true;
     try {
       layout();
     } finally {
+      edit.aligning = false;
       edit.preserve = Map.of();
     }
-    if (branch == null) center();
+    Mini.dirty = true;
     flow.finishLayout();
     edit.commit(old);
   }
@@ -1014,10 +1018,7 @@ final class TreeScreen extends Screen {
     if (Tracker.target == t && !tabs.isEmpty())
       Tracker.follow(this == t ? tabs.get(max(0, i - 1)) : this);
     if (Tracker.pins.contains(t)) Tracker.remove(t);
-    if (tabs.isEmpty() && Tracker.target != null && Tracker.target.tabs == tabs) {
-      Tracker.stop();
-      Pin71.remember();
-    }
+    if (tabs.isEmpty()) Tracker.update(true);
     Session73.save(tabs.isEmpty() ? this : this == t ? tabs.get(max(0, i - 1)) : this);
     if (tabs.isEmpty()) minecraft.setScreen(previous);
     else if (this == t) minecraft.setScreen(tabs.get(max(0, i - 1)));

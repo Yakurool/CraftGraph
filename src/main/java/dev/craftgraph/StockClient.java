@@ -72,6 +72,7 @@ public final class StockClient {
     contents = List.of();
     sources = List.of();
     ticks = arrival = 0;
+    Session73.live = null;
     Pin71.leave();
     Tracker.stop();
     Locator.clear();

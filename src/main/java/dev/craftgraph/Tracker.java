@@ -37,11 +37,23 @@ final class Tracker {
       update(true);
       return;
     }
-    if (target != null && !pins.contains(t)) pins.remove(target);
-    pins.remove(t);
-    pins.addFirst(t);
+    // The active tab is transient. Switching tabs must never evict a saved goal.
+    target = t;
     Mini.clear();
     update(true);
+  }
+
+  static boolean tracks(TreeScreen t) {
+    return target == t || pins.contains(t);
+  }
+
+  static List<TreeScreen> visibleGoals() {
+    var goals = new ArrayList<>(pins);
+    if (target != null) {
+      goals.remove(target);
+      goals.addFirst(target);
+    }
+    return goals;
   }
 
   static void pin(TreeScreen t) {
@@ -60,6 +72,7 @@ final class Tracker {
 
   static void remove(TreeScreen t) {
     pins.remove(t);
+    if (target == t) target = null;
     if (pins.isEmpty()) Pin71.remember();
     update(true);
   }
@@ -67,7 +80,8 @@ final class Tracker {
   static void promote(TreeScreen t) {
     if (pins.remove(t)) {
       pins.addFirst(t);
-      update(true);
+      follow(t);
+      Session73.save(t);
     }
   }
 
@@ -88,11 +102,15 @@ final class Tracker {
 
   static void update(boolean force) {
     if (pins.removeIf(t -> t.tabs.isEmpty() || !t.combined && !t.tabs.contains(t))) force = true;
-    if (pins.isEmpty()) {
-      stop();
-      return;
+    if (target == null || target.tabs.isEmpty() || !target.combined && !target.tabs.contains(target)) {
+      if (pins.isEmpty()) {
+        stop();
+        return;
+      }
+      target = pins.getFirst();
+      force = true;
     }
-    target = pins.getFirst();
+    var goals = visibleGoals();
     try {
       var stock = Orders.interactive(target) ? Orders.inventory(target) : target.c.inventory();
       if (force
@@ -105,9 +123,9 @@ final class Tracker {
         views.clear();
         error = "";
         baseline = target.planCache.solve(target, Map.of(), true);
-        for (var t : pins) plans.put(t, Orders.visual(t, t == target ? stock : available(t)));
+        for (var t : goals) plans.put(t, Orders.visual(t, t == target ? stock : available(t)));
       }
-      for (var t : pins) {
+      for (var t : goals) {
         var v =
             HudRows.make(
                 plans.get(t),
@@ -151,10 +169,10 @@ final class Tracker {
       return;
     }
     List<TreeScreen> visible =
-        pins.stream().filter(t -> !prefs.hideDone || views.get(t).percent() < 100).toList();
+        visibleGoals().stream().filter(t -> !prefs.hideDone || views.get(t).percent() < 100).toList();
     if (visible.isEmpty()) {
       if (!preview) return;
-      visible = pins;
+      visible = visibleGoals();
     }
     TreeScreen target = visible.getFirst();
     var plan = plans.get(target);

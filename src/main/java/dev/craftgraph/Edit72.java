@@ -13,7 +13,7 @@ final class Edit72 {
   final Map<String, Card> base = new LinkedHashMap<>(), drag = new LinkedHashMap<>();
   final Map<String, Integer> levels = new HashMap<>();
   Map<String, Card> preserve = Map.of();
-  boolean box, restored, quiet;
+  boolean box, restored, quiet, aligning;
   double startX, startY, endX, endY;
   int dir = -1;
 
@@ -136,7 +136,7 @@ final class Edit72 {
       t.stationPicker.invalidate();
       t.rebuild();
       camera(s.camera);
-      if (progress || Tracker.pins.contains(t)) Tracker.update(true);
+      if (progress || Tracker.tracks(t)) Tracker.update(true);
       Mini.dirty = true;
       from.pop();
       (back ? t.redo : t.undo).push(a);
@@ -183,15 +183,16 @@ final class Edit72 {
       list.sort(
           Comparator.comparingInt(
               c ->
-                  pins.containsKey(c.id())
-                      ? 0
+                  aligning && preserve.containsKey(c.id()) ? -1
+                      : pins.containsKey(c.id()) ? 0
                       : preserve.containsKey(c.id()) ? 1 : t.offsets.containsKey(c.id()) ? 2 : 3));
       for (Card c : list) {
-        if (!pins.containsKey(c.id())) {
+        // Only an explicit alignment may displace a pin. Outside the branch is immutable.
+        if (aligning ? !preserve.containsKey(c.id()) : !pins.containsKey(c.id())) {
           var delta = index.nearest(List.of(rect(c)), 0, 0, 8);
           c = at(c, c.x() + delta.x(), c.y() + delta.y());
           t.cards.put(c.id(), c);
-          if (!preserve.isEmpty()) store(c);
+          if (!preserve.isEmpty() || aligning && pins.containsKey(c.id())) store(c);
         }
         index.add(rect(c));
       }

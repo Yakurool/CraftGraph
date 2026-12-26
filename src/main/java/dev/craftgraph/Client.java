@@ -87,15 +87,16 @@ public final class Client {
           }
           boolean clear = recipe.id().equals(Profiles.values().get(root));
           Profiles.choose(root, clear ? null : recipe.id());
-          if (Tracker.target != null) {
-            var t = Tracker.target;
-            for (var tab : t.tabs) if (tab.root.equals(root)) tab.initial = null;
-            t.c.project.overrides.remove(root);
-            t.rebuild();
-            Session73.save(t);
+          var current = Session73.live != null ? Session73.live : Tracker.target;
+          if (current != null) {
+            for (var tab : current.tabs) if (tab.root.equals(root)) tab.initial = null;
+            current.c.project.overrides.remove(root);
+            if (current.amount != null) current.rebuild();
+            Session73.save(current);
           }
           message((clear ? "Выбор снят • " : "Выбран рецепт • ") + c.name(root));
         } else {
+          if (c.locked(recipe) == null) Profiles.choose(root, recipe.id());
           mc.setScreen(Session73.resume(new TreeScreen(parent, c, root, recipe)));
         }
       } catch (RuntimeException | LinkageError e) {

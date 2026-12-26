@@ -77,7 +77,7 @@ final class Orders {
     }
     chain.remove(id);
     t.expanded.addAll(chain);
-    t.layout();
+    t.layoutStable74();
     var a = t.cards.get(id);
     if (a != null) {
       t.dx = (t.area + TreeScreen.LEFT) / 2.0 - (a.x() + a.w() / 2.) * t.zoom;

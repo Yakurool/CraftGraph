@@ -1,0 +1,17 @@
+set -eu
+d=$1
+python3 ctrl72 "$d" pin70 'pause 0.6' hotkey 'pause 0.6' 'key 258' 'pause 0.5' 'frame70 chestHud' status71 'key 258' 'pause 0.6' 'frame70 pistonHud' status71
+read x y < <(python3 - "$d" <<'PY'
+import json,sys
+def frame(name):return json.load(open(sys.argv[1]+'/'+name+'.json'))
+a=frame("pistonHud")
+assert frame("chestHud")["plan"]["root"]=="minecraft:chest" and a["plan"]["root"]=="minecraft:piston"
+b=next(b for b in a['areas'] if b['key']=='minecraft:piston')
+print(round((b['x']+b['w']/2)*a['scale']),round((b['y']+b['h']/2)*a['scale']))
+PY
+)
+python3 ctrl72 "$d" "tap $x $y 1" 'menu73 Изменить_количество' 'goal74 6' 'pause 0.6' "tap $x $y 1" 'menu73 Закрепить_положение' 'pause 0.6' "pull $x $y $((x+20)) $((y+16))" 'pause 0.6' 'frame70 dragHud' back inventory74 'pause 0.5' invoke74 dump
+cp "$d/plan.json" "$d/dragged.json"
+python3 ctrl72 "$d" 'history undo' 'history undo' 'history undo' dump
+cp "$d/plan.json" "$d/undone.json"
+python3 ctrl72 "$d" collide74 'pause 0.6' 'shot spaced' 'tab minecraft:ladder' 'tab minecraft:lever' 'tab minecraft:hopper' four74

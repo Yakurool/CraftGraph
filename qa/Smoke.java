@@ -421,6 +421,50 @@ public class Smoke {
                   v[1].equals("all") ? null : ((Planner.Plan) get(m.screen, "p")).node(v[1]));
           case "jump74" -> call(m.screen, "jump74", v[1]);
           case "settings74" -> call(m.screen, "group", 12);
+          case "collide74" -> {
+            var t = m.screen;
+            var edit = get(t, "edit");
+            var pins = (Map<String, Object>) get(edit, "pins");
+            var plan = (Planner.Plan) get(t, "p");
+            String first = plan.node("minecraft:iron_ingot"), second = plan.node("minecraft:iron_ore");
+            if (!pins.containsKey(first)) call(edit, "pin", first);
+            if (!pins.containsKey(first)) throw new AssertionError("missing node");
+            Object anchor = pins.get(first);
+            pins.put(second, anchor);
+            call(t, "layout");
+            if (!anchor.equals(pins.get(second))) throw new AssertionError("automatic displacement");
+            call(t, "align74", first);
+            var cards = (Map<?, ?>) get(t, "cards");
+            var r = call(edit, "rect", cards.get(first));
+            if (pins.size() != 2 || (boolean) call(r, "hits", call(edit, "rect", cards.get(second)), 0, 0))
+              throw new AssertionError("overlapping pins");
+            call(edit, "shift", true);
+            if (!anchor.equals(pins.get(first)) || !anchor.equals(pins.get(second)))
+              throw new AssertionError("pin undo");
+            call(edit, "shift", false);
+            if (pins.get(first).equals(pins.get(second))) throw new AssertionError("pin redo");
+            log("PASS collide74");
+          }
+          case "four74" -> {
+            var tracker = Class.forName("dev.craftgraph.Tracker");
+            var t = m.screen;
+            List<?> tabs = (List<?>) get(t, "tabs");
+            if (tabs.size() != 5) throw new AssertionError(tabs.size());
+            call(tracker, "pin", tabs.getFirst());
+            for (int i = 1; i < 4; i++) call(tracker, "add", tabs.get(i));
+            call(tracker, "follow", tabs.getLast());
+            if (!tabs.subList(0, 4).equals(get(tracker, "pins")) || get(tracker, "target") != t)
+              throw new AssertionError("lost HUD goal");
+            log("PASS four74");
+          }
+          case "goal74" -> {
+            var box = (net.minecraft.client.gui.components.EditBox) get(m.screen, "input");
+            box.setValue(v[1]);
+            m.screen.keyPressed(257, 0, 0);
+            var t = get(Class.forName("dev.craftgraph.Tracker"), "target");
+            if ((int) get(t, "count") != Integer.parseInt(v[1])) throw new AssertionError("HUD quantity");
+            log("PASS goal74");
+          }
           case "sync74" -> {
             var cl = Class.forName("dev.craftgraph.Mini");
             call(cl, "sync");
@@ -739,7 +783,9 @@ public class Smoke {
           boolean tested = false;
           for (var a : actions) {
             if (!(boolean) get(a, "star")) continue;
-            for (boolean selected : new boolean[] {true, false, true}) {
+            boolean wasFavorite = (boolean) call(a, "favorite74");
+            for (boolean selected : wasFavorite ? new boolean[] {false, true}
+                                                : new boolean[] {true, false, true}) {
               NeoForge.EVENT_BUS.post(
                   new ScreenEvent.MouseButtonPressed.Pre(
                       m.screen, (int) get(a, "x") + 3, (int) get(a, "y") + 3, 0));

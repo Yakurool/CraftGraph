@@ -41,6 +41,22 @@ final class Mini extends Screen {
   static String lastKey;
   static int zoom = 100, panX, panY;
 
+  private Card dragged;
+  private double grabX, grabY;
+  private static boolean detailed;
+
+  void switchTab(int step) {
+    if (t == null || t.tabs.isEmpty() || drag >= 0) return;
+    var tabs = t.tabs;
+    int index = tabs.indexOf(t);
+    TreeScreen next = tabs.get(Math.floorMod(index < 0 && step < 0 ? -1 : index + step, tabs.size()));
+    if (next == t) return;
+    next.init(minecraft, width, height);
+    Tracker.follow(next);
+    sync();
+    persist74();
+  }
+
   Mini(Screen parent) {
     super(Component.literal("Дерево и этапы"));
     this.parent = parent;
@@ -51,6 +67,7 @@ final class Mini extends Screen {
   }
 
   public void onClose() {
+    finishDrag();
     drag = -1;
     persist74();
     store();
@@ -120,12 +137,14 @@ final class Mini extends Screen {
     if (t != Tracker.target) {
       clear();
       t = Tracker.target;
-      panX = get("panX", 0);
-      panY = get("panY", 0);
+      panX = panY = 0;
       zoom = Math.clamp(get("magnify", 100), 40, 600);
     }
     if (t == null || Tracker.plan == null) return;
-    if (t.p != Tracker.plan && t.amount != null) t.rebuild();
+    if (t.p != Tracker.plan && t.amount != null) {
+      if (t.moving != null) return;
+      t.rebuild();
+    }
     if (p == Tracker.plan && !dirty && Objects.equals(selection, t.selected)) return;
     if (dirty
         || p == null
@@ -241,15 +260,19 @@ final class Mini extends Screen {
             (Options.get("opacity") * 255 / 100 << 24) | (DARK & 0xffffff));
         B2.title(g, l, y, w[i], head, true);
         B2.icon(g, i == 0 ? 21 : 14, l + 3, y + 2, INK);
-        String pct = i == 1 ? percent + "%" : "";
+        boolean tabs = i == 0 && (t.combined || t.tabs.size() > 1);
+        String pct = i == 1 ? percent + "%" : tabs ? "‹   ›" : "";
         text(
             g,
-            i == 0 ? "Дерево крафта" : "Этапы крафта",
+            i == 0 ? (tabs ? Tracker.title(t) : "Дерево крафта") : "Этапы крафта",
             l + 19,
             y + 5,
-            w[i] - 37 - font().width(pct),
+            w[i] - (tabs ? 53 : 37) - font().width(pct),
             INK);
-        text(g, pct, x - 18 - font().width(pct), y + 5, 32, INK);
+        if (tabs) {
+          text(g, "<", x - 46, y + 5, 10, INK);
+          text(g, ">", x - 30, y + 5, 10, INK);
+        } else text(g, pct, x - 18 - font().width(pct), y + 5, 32, INK);
         text(g, h[i] == head ? "+" : "−", x - 12, y + 5, 10, INK);
         if (h[i] > head) {
           g.enableScissor(l + 1, y + head, x - 1, y + h[i] - 1);
@@ -302,6 +325,7 @@ final class Mini extends Screen {
 
   static void graph(GuiGraphics g, int left, int top, int w, int h) {
     Wires72.frame();
+    detailed = false;
     if (positions.isEmpty()) return;
     if (t.area <= LEFT || t.height <= TOP + BOTTOM) return;
     ratio74 = min((w - 6.) / (t.area - LEFT), (h - 6.) / (t.height - TOP - BOTTOM));
@@ -314,6 +338,7 @@ final class Mini extends Screen {
       String id = p.node(key);
       var recipe = p.steps.get(id);
       if (recipe != null && !p.locked.containsKey(id)) {
+        detailed = true;
         detail(g, left, top, w, h, id, key, recipe);
         return;
       }
@@ -322,8 +347,11 @@ final class Mini extends Screen {
     int rad = Math.clamp((int) round(29 * z * ratio74), 4, 13);
     xy.keySet().retainAll(positions.keySet());
     float f = Options.on("miniMotion") ? Flow72.ease(changedAt, Options.get("slide")) : 1;
+    t.flow.frame();
     for (var e : positions.entrySet()) {
       var a = t.cards.get(e.getKey());
+      if (a == null) { dirty = true; return; }
+      if (Options.on("miniMotion")) a = t.flow.card(a);
       int[] pt = xy.computeIfAbsent(e.getKey(), k -> new int[2]);
       pt[0] =
           left
@@ -427,6 +455,7 @@ final class Mini extends Screen {
           g.pose().popPose();
         }
       }
+      if (t.edit.pins.containsKey(id)) g.fill(x + d - 3, y, x + d, y + 3, GOLD);
       areas.add(new Box(x, y, d, d, k));
     }
   }
@@ -535,6 +564,11 @@ final class Mini extends Screen {
       resizeX = x < panel.x + 7;
       resizeY = y > panel.y + panel.h - 6;
       if (y < panel.y + 17 && b == 0) {
+        double right = panel.x + panel.w - x;
+        if (i == 0 && (t.combined || t.tabs.size() > 1) && right >= 18 && right < 50) {
+          switchTab(right < 34 ? 1 : -1);
+          return true;
+        }
         drag = i;
         action = 1;
         return true;
@@ -563,6 +597,9 @@ final class Mini extends Screen {
       if (b == 0) {
         drag = i;
         action = i == 0 ? 3 : 4;
+        dragged = i == 0 && node != null && !detailed ? t.cards.get(p.node(node.key)) : null;
+        grabX = x;
+        grabY = y;
         return true;
       }
     }
@@ -583,19 +620,43 @@ final class Mini extends Screen {
       if (resizeX)
         put("w" + drag, Math.clamp((int) round(100 * (panel.x + panel.w - x) / sw), 12, 75));
       if (resizeY) put("h" + drag, Math.clamp((int) round(100 * (y - panel.y) / sh), 10, 65));
+    } else if (drag == 0 && dragged != null) {
+      if (action != 7 && hypot(x - grabX, y - grabY) < 2) return true;
+      if (action != 7) {
+        t.edit.drag.clear();
+        t.edit.drag.put(dragged.id(), dragged);
+        t.moving = dragged.id();
+        t.moved = false;
+        t.edit.startX = t.edit.startY = 0;
+        action = 7;
+      }
+      t.edit.move((x - grabX) / ratio74, (y - grabY) / ratio74);
     } else if (drag == 0) {
       t.dx += rx / scale / ratio74;
       t.dy += ry / scale / ratio74;
-      panX += round(rx / scale);
-      panY += round(ry / scale);
+      if (detailed) {
+        panX += round(rx / scale);
+        panY += round(ry / scale);
+      }
       action = 6;
     }
     return true;
   }
 
+  private void finishDrag() {
+    if (dragged != null && action == 7 && t != null && dragged.id().equals(t.moving)) {
+      if (t.moved && t.cards.containsKey(t.moving)) t.edit.drop();
+      t.moving = null;
+      t.edit.drag.clear();
+      persist74();
+    }
+    dragged = null;
+  }
+
   public boolean mouseReleased(double mx, double my, int b) {
     if (drag < 0) return false;
     int i = drag;
+    finishDrag();
     drag = -1;
     if (action == 1) put("fold" + i, Options.on("fold" + i) ? 0 : 1);
     if (action == 3 || action == 4) {
@@ -623,6 +684,11 @@ final class Mini extends Screen {
     if (panels[1] != null && panels[1].has(x, y))
       scroll = Math.clamp(scroll - (int) signum(v), 0, limit);
     else if (panels[0] != null && panels[0].has(x, y)) {
+      if (drag >= 0) return true;
+      if (y < panels[0].y + 17) {
+        switchTab(v > 0 ? -1 : 1);
+        return true;
+      }
       double old = t.zoom;
       t.zoom = Math.clamp(old * pow(1 + Options.get("wheel") * .01, v), .10, 3.);
       double cx = (t.area + LEFT) * .5, cy = (t.height + TOP - BOTTOM) * .5;
@@ -647,7 +713,11 @@ final class Mini extends Screen {
   }
 
   public boolean keyPressed(int k, int s, int m) {
-    if (active() && hasControlDown() && (k == 90 || k == 89)) {
+    if (active() && k == 258 && drag < 0) {
+      switchTab(hasShiftDown() ? -1 : 1);
+      return true;
+    }
+    if (active() && drag < 0 && hasControlDown() && (k == 90 || k == 89)) {
       t.edit.shift(k == 90);
       persist74();
       return true;

@@ -16,7 +16,7 @@ final class NodeMenu extends Screen {
   final boolean mini;
   int x, y, w, h;
   final long opened = Options.clock();
-  boolean counted = true;
+  boolean counted = true, goal;
   EditBox input;
 
   record Action(String name, Runnable action) {}
@@ -58,7 +58,12 @@ final class NodeMenu extends Screen {
               t.selected = selected ? null : key;
               onClose();
             }));
-    if (!mini && t.cards.containsKey(id)) {
+    if (mini && !t.combined && key.equals(t.root))
+      entries.add(new Action("Изменить количество цели", () -> {
+        goal = true;
+        ask(false);
+      }));
+    if (t.cards.containsKey(id)) {
       entries.add(
           new Action(
               t.edit.pins.containsKey(id) ? "Открепить положение" : "Закрепить положение",
@@ -163,9 +168,9 @@ final class NodeMenu extends Screen {
     input = new EditBox(font, 0, 0, 130, 16, Component.literal("Готово"));
     position();
     input.setPosition(x + 9, y + 43);
-    input.setMaxLength(19);
+    input.setMaxLength(goal ? 7 : 19);
     input.setFilter(s -> s.matches("[0-9]*"));
-    input.setValue("" + (auto ? suggested : n));
+    input.setValue("" + (goal ? t.count : auto ? suggested : n));
     addWidget(input);
     setFocused(input);
     input.setHighlightPos(0);
@@ -180,6 +185,13 @@ final class NodeMenu extends Screen {
   }
 
   void apply(long n) {
+    if (goal) {
+      if (n > 0 && n <= 9999999) {
+        t.amount.setValue(Long.toString(n));
+        onClose();
+      }
+      return;
+    }
     if (n >= 0 && n <= cap() && !plan().locked.containsKey(plan().node(key))) {
       Orders.record(t, key, n, counted);
       onClose();
@@ -212,30 +224,36 @@ final class NodeMenu extends Screen {
           need = plan().need.getOrDefault(key, 0L);
       g.drawString(font, font.plainSubstrByWidth(t.c.name(key), w - 18), x + 9, y + 8, TEAL);
       g.drawString(font, "Нужно " + need + "  •  В инвентаре " + bag, x + 9, y + 20, INK);
-      g.drawString(
-          font,
-          "Готово всего • ранее " + Orders.progress(t).marked.getOrDefault(key, 0L),
-          x + 9,
-          y + 31,
-          MUTED);
-      input.render(g, mx, my, dt);
-      g.drawString(
-          font, (counted ? "[+] " : "[ ] ") + "Включая предметы в инвентаре", x + 9, y + 66, TEAL);
-      var estimate = new Progress();
-      estimate.set(key, Math.max(0, n), bag, counted);
-      var storage = new HashMap<String, Long>();
-      StockClient.merge(t.c, storage);
-      var combined =
-          estimate.combined(Profiles.data.inventory ? Map.of(key, bag) : Map.of(), storage);
+      if (goal) {
+        g.drawString(font, "Количество цели", x + 9, y + 31, MUTED);
+        input.render(g, mx, my, dt);
+        g.drawString(font, "Введите от 1 до 9999999", x + 9, y + 68, GOLD);
+      } else {
+        g.drawString(
+            font,
+            "Готово всего • ранее " + Orders.progress(t).marked.getOrDefault(key, 0L),
+            x + 9,
+            y + 31,
+            MUTED);
+        input.render(g, mx, my, dt);
+        g.drawString(
+            font, (counted ? "[+] " : "[ ] ") + "Включая предметы в инвентаре", x + 9, y + 66, TEAL);
+        var estimate = new Progress();
+        estimate.set(key, Math.max(0, n), bag, counted);
+        var storage = new HashMap<String, Long>();
+        StockClient.merge(t.c, storage);
+        var combined =
+            estimate.combined(Profiles.data.inventory ? Map.of(key, bag) : Map.of(), storage);
 
-      g.drawString(
-          font,
-          n < 0 || n > cap()
-              ? "Введите от 0 до " + cap()
-              : "Останется изготовить " + Math.max(0, need - combined.getOrDefault(key, 0L)),
-          x + 9,
-          y + 82,
-          GOLD);
+        g.drawString(
+            font,
+            n < 0 || n > cap()
+                ? "Введите от 0 до " + cap()
+                : "Останется изготовить " + Math.max(0, need - combined.getOrDefault(key, 0L)),
+            x + 9,
+            y + 82,
+            GOLD);
+      }
       B2.title(g, x + 6, y + 99, w / 2 - 8, 20, true);
       B2.title(g, x + w / 2 + 2, y + 99, w / 2 - 8, 20, false);
       g.drawString(font, "Применить", x + 15, y + 105, INK);
@@ -254,7 +272,7 @@ final class NodeMenu extends Screen {
       if (i >= 0 && i < entries.size()) entries.get(i).action.run();
       return true;
     }
-    if (b >= y + 61 && b < y + 79) {
+    if (!goal && b >= y + 61 && b < y + 79) {
       counted = !counted;
       return true;
     }

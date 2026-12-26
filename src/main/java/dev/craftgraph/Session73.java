@@ -16,6 +16,9 @@ final class Session73 {
       List<Set<String>> collapsed,
       List<String> selections) {}
 
+  // Retain undo/redo and object identity while the same world is open.
+  static TreeScreen live;
+
   static Path path() {
     return FMLPaths.CONFIGDIR
         .get()
@@ -28,6 +31,7 @@ final class Session73 {
   }
 
   static boolean save(TreeScreen t) {
+    live = enabled() && !t.tabs.isEmpty() ? t : null;
     if (!enabled()) return true;
     try {
       Path dest = path();
@@ -74,6 +78,37 @@ final class Session73 {
   static TreeScreen resume(TreeScreen fresh) {
     if (!enabled()) return fresh;
     try {
+      if (live != null && !live.tabs.isEmpty()) {
+        var current = live;
+        for (var tab : current.tabs) tab.previous = fresh.previous;
+        current.previous = fresh.previous;
+        if (current.c.project.board != null) current.c.project.board.previous = fresh.previous;
+        if (fresh.root.isEmpty()) return current;
+        var match = current.root.equals(fresh.root) && !current.combined ? current
+            : current.tabs.stream().filter(tab -> tab.root.equals(fresh.root)).findFirst().orElse(null);
+        if (match == null && current.tabs.size() >= 24) {
+          Client.message("Открыто 24 вкладки • закройте одну для новой цели");
+          return current;
+        }
+        var c = current.c;
+        c.items.putAll(fresh.c.items);
+        c.fluids.putAll(fresh.c.fluids);
+        c.extra.putAll(fresh.c.extra);
+        c.pinned.putAll(fresh.c.pinned);
+        c.industry.putAll(fresh.c.industry);
+        c.variants.putAll(fresh.c.variants);
+        c.layouts.putAll(fresh.c.layouts);
+        c.costs.putAll(fresh.c.costs);
+        c.cache.remove(fresh.root);
+        if (match == null) {
+          match = new TreeScreen(fresh.previous, c, fresh.root, fresh.initial);
+          match.tabs = current.tabs;
+          current.tabs.add(match);
+        } else if (fresh.initial != null) {
+          match.initial = fresh.initial;
+        }
+        return match;
+      }
       var file = path();
       if (!Files.isRegularFile(file, LinkOption.NOFOLLOW_LINKS) || Files.size(file) > Project.LIMIT)
         return fresh;
