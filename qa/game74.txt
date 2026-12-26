@@ -1,0 +1,111 @@
+SHA256 bc6672f3e59b0b3fe57668312cc5d6178491fceb35ca8b4219b056d76ed30619
+PASS b74_jei exact JAR
+PASS b74_jei viewer and shutdown
+PASS b74_jei no CraftGraph integration errors
+PASS b74_jei star74
+PASS b74_jei inventory74 minecraft:chest
+PASS b74_jei active74 minecraft:piston
+PASS b74_jei active74 minecraft:chest
+PASS b74_jei favorite74 minecraft:iron_ingot
+PASS b74_jei sync74 7
+PASS b74_jei one piston
+PASS b74_jei four pistons
+PASS b74_jei planks and dust
+PASS b74_jei batches and preferred furnace
+PASS b74_jei selection and materials to HUD
+PASS b74_jei session and tab order
+PASS b74_jei HUD fold and expand
+PASS b74_jei detail threshold and selection
+PASS b74_jei HUD to tree camera
+PASS b74_jei animated frames differ
+PASS b74_jei settings screenshot
+PASS b74_jei estimate screenshot
+PASS b74_jei inventory screenshot
+PASS b74_jei synced screenshot
+PASS b74_jei aligned screenshot
+PASS b74_jei jump screenshot
+PASS b74_jei restored screenshot
+PASS b74_emi exact JAR
+PASS b74_emi viewer and shutdown
+PASS b74_emi no CraftGraph integration errors
+PASS b74_emi star74
+PASS b74_emi inventory74 minecraft:chest
+PASS b74_emi active74 minecraft:piston
+PASS b74_emi active74 minecraft:chest
+PASS b74_emi favorite74 minecraft:iron_ingot
+PASS b74_emi sync74 7
+PASS b74_emi one piston
+PASS b74_emi four pistons
+PASS b74_emi planks and dust
+PASS b74_emi batches and preferred furnace
+PASS b74_emi selection and materials to HUD
+PASS b74_emi session and tab order
+PASS b74_emi HUD fold and expand
+PASS b74_emi animated frames differ
+PASS b74_emi settings screenshot
+PASS b74_emi estimate screenshot
+PASS b74_emi inventory screenshot
+PASS b74_emi synced screenshot
+PASS b74_emi aligned screenshot
+PASS b74_emi jump screenshot
+PASS b74_emi restored screenshot
+PASS b74_both exact JAR
+PASS b74_both viewer and shutdown
+PASS b74_both no CraftGraph integration errors
+PASS b74_both star74
+PASS b74_both inventory74 minecraft:chest
+PASS b74_both active74 minecraft:piston
+PASS b74_both active74 minecraft:chest
+PASS b74_both favorite74 minecraft:iron_ingot
+PASS b74_both sync74 7
+PASS b74_both one piston
+PASS b74_both four pistons
+PASS b74_both planks and dust
+PASS b74_both batches and preferred furnace
+PASS b74_both selection and materials to HUD
+PASS b74_both session and tab order
+PASS b74_both HUD fold and expand
+PASS b74_both animated frames differ
+PASS b74_both settings screenshot
+PASS b74_both estimate screenshot
+PASS b74_both inventory screenshot
+PASS b74_both synced screenshot
+PASS b74_both aligned screenshot
+PASS b74_both jump screenshot
+PASS b74_both restored screenshot
+SHA256 bc6672f3e59b0b3fe57668312cc5d6178491fceb35ca8b4219b056d76ed30619
+PASS r73_swap74_emi client JAR matches build
+PASS r73_swap74_emi viewer button, no CraftGraph test errors, shutdown
+PASS r73_swap74_emi 7 game screenshots 1800x1024
+PASS r73_swap74_emi reopened piston, tabs and choices across clients
+PASS r73_swap74_emi exact JAR
+PASS r73_swap74_emi clean test shutdown
+PASS migrated_emi exact JAR
+PASS migrated_emi clean test shutdown
+PASS Tab from HUD and back
+PASS new quantity from HUD and updated iron demand
+PASS pinned and dragged goal visible at the same position in full tree
+PASS three undos across views restore quantity, layout, pins and cost
+PASS goal74
+PASS collide74
+PASS four74
+PASS original 0.7.3 backup
+PASS old project and wheel setting
+PASS eight theme captures
+PASS combined movement frames, direction 0
+PASS combined movement frames, direction 1
+PASS combined movement frames, direction 2
+PASS combined movement frames, direction 3
+SHA256 bc6672f3e59b0b3fe57668312cc5d6178491fceb35ca8b4219b056d76ed30619
+PASS pack_release74 client JAR matches build
+PASS pack_release74 viewer button, no CraftGraph test errors, shutdown
+PASS pack_release74 33 game screenshots 1800x1024
+PASS pack_release74 Reality Casing, stage locked, unlocked, relocked
+PASS pack_release74 64k item storage cell via MI assembler
+PASS pack_release74 TFMG motor
+PASS pack_release74 direct JEI Block Drops button
+PASS pack_release74 raw_iron via iron_ore chance 1
+PASS pack_release74 gravel does not give vanilla flint in this pack
+PASS pack_release74 12% for two flint shards in FTB
+PASS pack_release74 clay_ball via clay chance 1
+PASS pack_release74 oak_sapling via oak_leaves chance -1

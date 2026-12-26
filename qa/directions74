@@ -1,0 +1,4 @@
+set -eu
+d=$1
+python3 ctrl72 "$d" inventory74 'pause 0.6' invoke74 'pause 0.8' 'opts72 travel 3 curve 1' 'align74 all' 'pause 0.6' 'shot aligned'
+for dir in 0 1 2 3; do python3 ctrl72 "$d" "opts72 direction $dir travel 3" 'align74 all' 'pause 0.7' "shot dir$dir" 'pause 0.5' "shot moving$dir" dump; cp "$d/plan.json" "$d/direction$dir.json"; done
