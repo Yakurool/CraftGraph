@@ -1,0 +1,40 @@
+Profile jei emi
+PASS single inventory button
+PASS inventory icon paint
+PASS outside click passes
+PASS RecipesGui recipe + favorite
+PASS hit region matches RecipesGui
+PASS WrappedJei recipe + favorite
+PASS hit region matches WrappedJei
+PASS RecipeScreen recipe + favorite
+PASS hit region matches RecipeScreen
+PASS WrappedEmi recipe + favorite
+PASS hit region matches WrappedEmi
+PASS JEI survives EMI layout error
+PASS inherited JEI search
+PASS session fallback
+PASS inventory option respected
+PASS other screens unchanged
+Profile jei
+PASS single inventory button
+PASS inventory icon paint
+PASS outside click passes
+PASS RecipesGui recipe + favorite
+PASS hit region matches RecipesGui
+PASS WrappedJei recipe + favorite
+PASS hit region matches WrappedJei
+PASS inherited JEI search
+PASS session fallback
+PASS inventory option respected
+PASS other screens unchanged
+Profile emi
+PASS single inventory button
+PASS inventory icon paint
+PASS outside click passes
+PASS RecipeScreen recipe + favorite
+PASS hit region matches RecipeScreen
+PASS WrappedEmi recipe + favorite
+PASS hit region matches WrappedEmi
+PASS session fallback
+PASS inventory option respected
+PASS other screens unchanged

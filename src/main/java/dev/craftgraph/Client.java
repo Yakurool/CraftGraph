@@ -14,7 +14,7 @@ import net.neoforged.neoforge.client.event.*;
 @net.neoforged.fml.common.EventBusSubscriber(modid = "craftgraph", value = Dist.CLIENT)
 public final class Client {
   static final org.slf4j.Logger LOG = LogUtils.getLogger();
-  static final boolean jei = ModList.get().isLoaded("jei"), emi = ModList.get().isLoaded("emi");
+  static boolean jei = ModList.get().isLoaded("jei"), emi = ModList.get().isLoaded("emi");
   static final Minecraft mc = Minecraft.getInstance();
 
   interface Factory {
@@ -135,6 +135,11 @@ public final class Client {
 
   @SubscribeEvent
   public static void login(ClientPlayerNetworkEvent.LoggingIn e) {
+    jei = ModList.get().isLoaded("jei");
+    emi = ModList.get().isLoaded("emi");
+    reported.clear();
+    LOG.info("CraftGraph 0.7.5.1 viewers: JEI=" + jei + ", EMI=" + emi
+        + ", inventoryButton=" + Options.on("inventoryButton"));
     B2.refresh();
     stars74.clear();
     Profiles.migrate74();
@@ -146,33 +151,86 @@ public final class Client {
   }
 
   static Object field(Object o, String name) {
-    try {
-      var f = o.getClass().getDeclaredField(name);
-      f.setAccessible(true);
-      return f.get(o);
-    } catch (ReflectiveOperationException e) {
-      throw new IllegalStateException(e);
+    for (Class<?> type = o.getClass(); type != null; type = type.getSuperclass()) {
+      try {
+        var field = type.getDeclaredField(name);
+        field.setAccessible(true);
+        return field.get(o);
+      } catch (NoSuchFieldException ignored) {
+        // A modded subclass may inherit the viewer's private layout.
+      } catch (IllegalAccessException ex) {
+        throw new IllegalStateException(ex);
+      }
     }
+    throw new IllegalStateException(o.getClass().getName() + "." + name);
   }
 
-  static boolean warned;
+  private static final Set<String> reported = new HashSet<>();
+
+  private static void warnOnce(String part, Throwable problem) {
+    if (reported.add(part)) LOG.warn("CraftGraph viewer layout unavailable: " + part, problem);
+  }
+
+  private static boolean fits(Screen screen, Action a) {
+    return a != null && a.width > 0 && a.height > 0
+        && a.x >= 0 && a.y >= 0 && a.x <= screen.width - a.width && a.y <= screen.height - a.height;
+  }
+
+  private static Action inventory(Screen screen) {
+    if (emi) {
+      try {
+        Action a = EmiBridge.inventory74();
+        if (fits(screen, a)) return a;
+      } catch (RuntimeException | LinkageError ex) {
+        warnOnce("EMI inventory", ex);
+      }
+    }
+    if (jei) {
+      try {
+        Action a = JeiBridge.inventory74();
+        if (fits(screen, a)) return a;
+      } catch (RuntimeException | LinkageError ex) {
+        warnOnce("JEI inventory", ex);
+      }
+    }
+    return null;
+  }
+
+  // The fallback opens the session. It must never choose a guessed recipe or set a favorite.
+  private static void fallback(Screen s, List<Action> actions) {
+    if (s.width < 24 || s.height < 24) return;
+    if (reported.add("fallback:" + s.getClass().getName()))
+      LOG.info("CraftGraph session button at 4,4 on " + s.getClass().getName());
+    actions.add(new Action(4, 4, 16, 16));
+  }
 
   static List<Action> actions(Screen s) {
     List<Action> result = new ArrayList<>();
-    try {
-      if (s instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>
-          && Options.on("inventoryButton")) {
-        Action button = emi ? EmiBridge.inventory74() : null;
-        if (button == null && jei) button = JeiBridge.inventory74();
-        if (button != null) result.add(button);
+    if (s == null || (!jei && !emi)) return result;
+    var type = s.getClass();
+    boolean recipesEmi = emi && Viewer75.isType(type, "dev.emi.emi.screen.RecipeScreen");
+    boolean recipesJei = jei && Viewer75.isType(type, "mezz.jei.gui.recipes.RecipesGui");
+    if (recipesEmi || recipesJei) {
+      try {
+        if (recipesEmi) EmiBridge.buttons(s, result);
+        else JeiBridge.buttons(s, result);
+      } catch (RuntimeException | LinkageError ex) {
+        warnOnce(recipesEmi ? "EMI recipes" : "JEI recipes", ex);
       }
-      if (emi && s.getClass().getName().equals("dev.emi.emi.screen.RecipeScreen"))
-        EmiBridge.buttons(s, result);
-      if (jei && s.getClass().getName().equals("mezz.jei.gui.recipes.RecipesGui"))
-        JeiBridge.buttons(s, result);
-    } catch (RuntimeException | LinkageError e) {
-      if (!warned) LOG.error("CraftGraph viewer layout unavailable", e);
-      warned = true;
+      // Keep recipe actions (including their factories) inside a narrow or shifted viewport.
+      result.removeIf(a -> a.star && !fits(s, a));
+      result.replaceAll(a -> fits(s, a) ? a : new Action(
+          Viewer75.inside(a.x, a.width, s.width), Viewer75.inside(a.y, a.height, s.height),
+          a.star, a.factory, a.identity, a.width, a.height));
+      result.removeIf(a -> !fits(s, a));
+      if (result.stream().noneMatch(a -> !a.star)) fallback(s, result);
+    } else if (s instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>
+        && Options.on("inventoryButton")) {
+      Action button = inventory(s);
+      if (button != null) result.add(button);
+      else if (Viewer75.isType(type, "net.minecraft.client.gui.screens.inventory.InventoryScreen")
+          || Viewer75.isType(type, "net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen"))
+        fallback(s, result);
     }
     return result;
   }
@@ -180,23 +238,28 @@ public final class Client {
   @SubscribeEvent(priority = EventPriority.LOWEST)
   public static void render(ScreenEvent.Render.Post e) {
     var g = e.getGuiGraphics();
-    for (Action a : actions(e.getScreen())) {
+    Screen screen = e.getScreen();
+    var buttons = actions(screen);
+    if (!buttons.isEmpty() && reported.add(screen.getClass().getName())) {
+      var first = buttons.getFirst();
+      LOG.info("CraftGraph buttons: " + screen.getClass().getName() + ", count=" + buttons.size()
+          + ", first=" + first.x + "," + first.y + ", recipe=" + (first.factory != null));
+    }
+    for (Action a : buttons) {
       boolean over = a.hit(e.getMouseX(), e.getMouseY());
       g.pose().pushPose();
-      g.pose().translate(0, 0, 320);
-      a.draw(g, over);
-      if (over)
-        g.renderTooltip(
-            mc.font,
-            Component.literal(
-                a.star
-                    ? (a.favorite74()
-                        ? "CraftGraph • Снять выбор"
-                        : "CraftGraph • Выбрать основным")
-                    : "CraftGraph • Открыть дерево"),
-            e.getMouseX(),
-            e.getMouseY());
-      g.pose().popPose();
+      try {
+        g.pose().translate(0, 0, 320);
+        a.draw(g, over);
+        if (over) {
+          String label = a.factory == null ? "Открыть последнее дерево" : "Открыть дерево";
+          if (a.star) label = a.favorite74() ? "Снять выбор" : "Выбрать основным";
+          g.renderTooltip(mc.font, Component.literal("CraftGraph • " + label),
+              e.getMouseX(), e.getMouseY());
+        }
+      } finally {
+        g.pose().popPose();
+      }
     }
   }
 
